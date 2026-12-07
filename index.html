@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formora — the scale is a poor narrator</title>
+<meta name="description" content="Formora keeps your weight, your measurements and your progress photos together, and shows what is behind the number: the phase of your cycle, the dose you were on, the waist that moved while the scale stood still. iPhone, no account.">
+<meta name="theme-color" content="#eae8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0a18" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://krispo95.github.io/formora-site/">
+<link rel="icon" href="assets/favicon.png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<!-- Marks the page as scripted before the first paint, so the reveal
+     animations start hidden instead of flashing in and back out. -->
+<script>document.documentElement.classList.add('js')</script>
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Formora — the scale is a poor narrator">
+<meta property="og:description" content="Weight, measurements and progress photos in one place — with the reason next to the number.">
+<meta property="og:url" content="https://krispo95.github.io/formora-site/">
+<meta property="og:image" content="https://krispo95.github.io/formora-site/assets/og.en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body>
+<div class="aurora" aria-hidden="true">
+  <span class="aurora__ribbon aurora__ribbon--a"></span>
+  <span class="aurora__ribbon aurora__ribbon--b"></span>
+  <span class="aurora__ribbon aurora__ribbon--c"></span>
+  <span class="aurora__glow"></span>
+</div>
+
+<header class="top" id="top">
+  <a class="brand" href="#top">
+    <span class="brand__mark" aria-hidden="true"></span><span class="visually-hidden">F</span><span class="brand__word">ormora</span>
+  </a>
+
+  <div class="top__right">
+    <nav class="lang" data-lang-switch hidden aria-label="Language"></nav>
+    <a class="btn btn--ghost top__cta" href="#" data-store data-i18n="cta.short">App&nbsp;Store</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ─────────────────────────── hero ─────────────────────────── -->
+  <section class="hero">
+    <div class="hero__text">
+      <p class="eyebrow reveal" data-i18n="hero.eyebrow">Body tracking for iPhone</p>
+      <h1 class="reveal" data-i18n="hero.title">The scale is a poor narrator.</h1>
+      <p class="lead reveal" data-i18n="hero.lead">Formora keeps your weight, your measurements and your photos together — and puts the reason next to the number: the phase of your cycle, the dose you were on, the waist that moved while the scale stood still.</p>
+      <p class="reveal">
+        <a class="btn btn--store" href="#" data-store>
+          <span class="btn__glyph" aria-hidden="true"></span>
+          <span class="btn__lines">
+            <span class="btn__small" data-i18n="cta.pre">Download on the</span>
+            <span class="btn__big" data-i18n="cta.store">App Store</span>
+          </span>
+        </a>
+      </p>
+      <p class="fineprint reveal" data-i18n="hero.fineprint">iPhone, iOS 17 and up · Free to start · No account</p>
+    </div>
+
+    <div class="phone phone--hero reveal" data-tilt>
+      <img src="assets/screen-home.en.webp" width="660" height="1434"
+           alt="The Formora home screen: today's weight, a streak, a goal ring and a card headed “Formora noticed”."
+           data-shot="home" fetchpriority="high" decoding="async">
+    </div>
+  </section>
+
+  <div class="hero__sentinel" aria-hidden="true"></div>
+
+  <!-- ─────────────────────────── cycle ────────────────────────── -->
+  <section class="feature">
+    <div class="feature__text">
+      <p class="eyebrow reveal" data-i18n="cycle.eyebrow">Your cycle, on every chart</p>
+      <h2 class="reveal" data-i18n="cycle.title">Before your period the weight goes up. Most of that is water.</h2>
+      <p class="reveal" data-i18n="cycle.body">Formora draws your cycle phases straight onto the charts, so a jump has its reason beside it instead of ruining your week. It also points out the phase where two weigh-ins compare fairly. Phases come from Apple Health, or you mark day one yourself.</p>
+      <p class="aside reveal" data-i18n="cycle.aside">Only the period days are taken as fact. The rest is an estimate from your average cycle length — and the app says so, in those words.</p>
+    </div>
+    <div class="phone reveal" data-tilt>
+      <img src="assets/screen-cycle.en.webp" width="660" height="1434" loading="lazy" decoding="async"
+           alt="A weight chart with the cycle phases drawn underneath it as coloured bands."
+           data-shot="cycle">
+    </div>
+  </section>
+
+  <!-- ───────────────────────── measurements ───────────────────── -->
+  <section class="feature feature--flip">
+    <div class="feature__text">
+      <p class="eyebrow reveal" data-i18n="measure.eyebrow">Measurements</p>
+      <h2 class="reveal" data-i18n="measure.title">Left and right are kept apart.</h2>
+      <p class="reveal" data-i18n="measure.body">Biceps, forearms, thighs and calves are separate metrics, not an average. Neck, shoulders, chest, waist, abdomen and hips are there too, and anything else you want to follow you can add with its own icon and colour.</p>
+      <p class="aside reveal" data-i18n="measure.aside">The value is set on a ruler with a tick every millimetre of tape — wide enough that 88.0 is somewhere your finger can actually land. Impossible numbers and suspicious jumps are caught on save.</p>
+    </div>
+    <div class="phone reveal" data-tilt>
+      <img src="assets/screen-measure.en.webp" width="660" height="1434" loading="lazy" decoding="async"
+           alt="The new-record form, with the left and right biceps on separate rows."
+           data-shot="measure">
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── the tape ─────────────────────── -->
+  <section class="tape reveal">
+    <div class="card tape__card">
+      <p class="eyebrow" data-i18n="tape.eyebrow">How to hold the tape</p>
+      <h2 class="tape__title" data-i18n="tape.title">Taken the same way twice, a tape beats a scale.</h2>
+
+      <div class="tape__meter" aria-hidden="true">
+        <div class="tape__strip"></div>
+        <div class="tape__needle"></div>
+      </div>
+      <p class="tape__readout">
+        <span class="tape__value" data-count-from="81.4" data-count-to="74.0">74.0</span><span class="tape__unit">cm</span>
+        <span class="tape__caption" data-i18n="tape.caption">waist · six months apart</span>
+      </p>
+
+      <ul class="tape__tips">
+        <li><strong data-i18n="tape.where.label">Where</strong><span data-i18n="tape.where">The tape goes around the narrowest part of your waist, usually just above the belly button.</span></li>
+        <li><strong data-i18n="tape.how.label">How</strong><span data-i18n="tape.how">Stand straight and breathe out gently. The tape lies flat against the skin without digging in.</span></li>
+        <li><strong data-i18n="tape.avoid.label">Not that</strong><span data-i18n="tape.avoid">Don't suck your stomach in, and don't measure right after a meal.</span></li>
+      </ul>
+
+      <p class="aside" data-i18n="tape.aside">Every measurement in the app carries these three lines and a silhouette showing where the tape sits. Repeating a measurement the same way matters more than getting it exactly right.</p>
+    </div>
+  </section>
+
+  <!-- ──────────────────────── what it notices ─────────────────── -->
+  <section class="notices">
+    <div class="notices__head">
+      <p class="eyebrow reveal" data-i18n="notice.eyebrow">What it notices</p>
+      <h2 class="reveal" data-i18n="notice.title">Statistics on your own records — not a motivational quote.</h2>
+      <p class="reveal" data-i18n="notice.body">Formora runs the numbers and tells you what came out: whether the weight is holding while the waist drops, whether this is a plateau or just your usual range, whether the pace has slowed, how far the goal is on the current trend. Every observation says how many records it was built from, so you can disagree with it.</p>
+    </div>
+
+    <ul class="notices__list">
+      <li class="card note reveal">
+        <p class="note__kicker" data-i18n="notice.card.title">Formora noticed</p>
+        <p class="note__line" data-i18n="notice.card1">Weight is holding still while the waist has come down</p>
+        <p class="note__evidence" data-i18n="notice.card1.evidence">Based on 23 records over the last 12 weeks.</p>
+      </li>
+      <li class="card note reveal">
+        <p class="note__kicker" data-i18n="notice.card.title">Formora noticed</p>
+        <p class="note__line" data-i18n="notice.card2">Your weight has held for a month. That's a plateau, not the usual range</p>
+        <p class="note__evidence" data-i18n="notice.card2.evidence">Based on 18 records over the last 8 weeks.</p>
+      </li>
+      <li class="card note reveal">
+        <p class="note__kicker" data-i18n="notice.card.title">Formora noticed</p>
+        <p class="note__line" data-i18n="notice.card3">The lowest number in three months. A good day</p>
+        <p class="note__evidence" data-i18n="notice.card3.evidence">Based on 41 records over the last 13 weeks.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ─────────────────────────── photos ───────────────────────── -->
+  <section class="feature">
+    <div class="feature__text">
+      <p class="eyebrow reveal" data-i18n="photo.eyebrow">Progress photos</p>
+      <h2 class="reveal" data-i18n="photo.title">Your last shot sits over the camera, so the new one lines up.</h2>
+      <p class="reveal" data-i18n="photo.body">A grid, a level and a timer set to 3, 5 or 10 seconds — enough to take the photo without asking anyone for help. Import a batch from your library and Formora sorts the shots into front, side and back. Any two compare with a slider.</p>
+      <p class="aside reveal" data-i18n="photo.aside">Before you share one, faces are pixelated rather than blurred — a blur can be partly undone.</p>
+    </div>
+    <div class="phone reveal" data-tilt>
+      <img src="assets/screen-photo.en.webp" width="660" height="1434" loading="lazy" decoding="async"
+           alt="The camera with the previous photo showing faintly over the live view, so the pose can be matched."
+           data-shot="photo">
+    </div>
+  </section>
+
+  <!-- ─────────────────────── medication (GLP-1) ───────────────── -->
+  <section class="feature feature--flip">
+    <div class="feature__text">
+      <p class="eyebrow reveal" data-i18n="meds.eyebrow">If you're on a GLP-1</p>
+      <h2 class="reveal" data-i18n="meds.title">The dose you were on, under the weight you had.</h2>
+      <p class="reveal" data-i18n="meds.body">Log your doses and Formora shows how much is still working today — a curve built from the half-life in the prescribing information, with your next dose marked on the same chart. The dose runs as a band under your weight, so you can see which dose moved what.</p>
+      <p class="aside reveal" data-i18n="meds.aside">Semaglutide, tirzepatide, liraglutide and dulaglutide, injections and tablets. The dose log itself is free — it's a medical record, not a hostage.</p>
+    </div>
+    <div class="phone reveal" data-tilt>
+      <img src="assets/screen-meds.en.webp" width="660" height="1434" loading="lazy" decoding="async"
+           alt="The medication screen: a curve of how much is still working, the current dose and the weight since the first dose."
+           data-shot="meds">
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── privacy ──────────────────────── -->
+  <section class="feature feature--privacy">
+    <div class="feature__text">
+      <p class="eyebrow reveal" data-i18n="privacy.eyebrow">Where it all lives</p>
+      <h2 class="reveal" data-i18n="privacy.title">On your phone. In your iCloud. Nowhere else.</h2>
+      <p class="reveal" data-i18n="privacy.body">There is no account to make. Your measurements, your cycle and your doses never touch a server of ours. Everything is encrypted on the phone and goes to your own iCloud with a key we never see; a new phone restores in one tap, and two iPhones stay in sync.</p>
+      <p class="aside reveal" data-i18n="privacy.aside">A week of daily backups and a month of weekly ones are kept alongside, listed by date — so a mistake you notice on Thursday isn't already in the only copy. Analytics stay off until you turn them on.</p>
+    </div>
+    <div class="phone reveal" data-tilt>
+      <img src="assets/screen-dark.en.webp" width="660" height="1434" loading="lazy" decoding="async"
+           alt="Formora in dark mode, showing the medication screen."
+           data-shot="dark">
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── faq ──────────────────────────── -->
+  <section class="faq">
+    <h2 class="reveal" data-i18n="faq.title">Before you download</h2>
+
+    <details class="card faq__item reveal">
+      <summary data-i18n="faq.q1">Is it free?</summary>
+      <p data-i18n="faq.a1">Free gives you 5 measurements, 90 days of history, photos, charts and cycle phases. Pro opens your whole history, unlimited measurements and photos, body fat and the advanced metrics, correlations, the cycle breakdown and CSV and PDF export. There is no paywall before your first measurement.</p>
+    </details>
+
+    <details class="card faq__item reveal">
+      <summary data-i18n="faq.q2">Do I have to track my cycle?</summary>
+      <p data-i18n="faq.a2">No. Say no in onboarding and the app never brings it up again. Everything else works the same, which is why it also works for men.</p>
+    </details>
+
+    <details class="card faq__item reveal">
+      <summary data-i18n="faq.q3">What happens to my data?</summary>
+      <p data-i18n="faq.a3">It stays on your iPhone, and in your own iCloud if you switch backup on, encrypted with a key we don't have. No account, no server of ours. You can export everything as CSV or a PDF, or wipe it all, whenever you like.</p>
+    </details>
+
+    <details class="card faq__item reveal">
+      <summary data-i18n="faq.q4">What if I measure badly?</summary>
+      <p data-i18n="faq.a4">Then measure badly the same way every time. Repeating a measurement the same way matters more than getting it exactly right — the app only ever compares you with you. Every metric carries three lines on where the tape goes, and obviously impossible values get caught on save.</p>
+    </details>
+
+    <details class="card faq__item reveal">
+      <summary data-i18n="faq.q5">Is there an Android version?</summary>
+      <p data-i18n="faq.a5">No — iPhone only, iOS 17 and up. The cycle layer, the widgets and Apple Health are what the app is built on, and a half version of that is not worth shipping.</p>
+    </details>
+
+    <details class="card faq__item reveal">
+      <summary data-i18n="faq.q6">Is any of this medical advice?</summary>
+      <p data-i18n="faq.a6">No. The “estimated amount working” curve comes from the published half-life and does not show the level of a drug in your blood. Talk to your doctor about your dose and your schedule. Where the app states a health fact — a BMI band, a waist-to-hip threshold — it names the publisher and links the document.</p>
+    </details>
+  </section>
+
+  <!-- ─────────────────────────── last cta ─────────────────────── -->
+  <section class="final reveal">
+    <!-- assets/author.webp is a placeholder: a square, 600×600 or larger.
+         Drop a real portrait in at the same path and nothing moves. -->
+    <img class="final__portrait" src="assets/author.webp" width="600" height="600"
+         loading="lazy" decoding="async" alt="" aria-hidden="true">
+    <h2 data-i18n="final.title">Made by one person, who answers the support mail herself.</h2>
+    <p data-i18n="final.body">If something is broken, you're writing to the person who broke it.</p>
+    <p>
+      <a class="btn btn--store" href="#" data-store>
+        <span class="btn__glyph" aria-hidden="true"></span>
+        <span class="btn__lines">
+          <span class="btn__small" data-i18n="cta.pre">Download on the</span>
+          <span class="btn__big" data-i18n="cta.store">App Store</span>
+        </span>
+      </a>
+    </p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__brand"><span class="brand__mark" aria-hidden="true"></span><span class="visually-hidden">F</span><span class="brand__word">ormora</span></p>
+  <nav class="foot__links" aria-label="Formora links">
+    <a href="https://krispo95.github.io/formora-legal/privacy.html" data-i18n="foot.privacy">Privacy</a>
+    <a href="https://krispo95.github.io/formora-legal/terms.html" data-i18n="foot.terms">Terms</a>
+    <a href="mailto:krispo.dev@gmail.com" data-i18n="foot.support">Support</a>
+    <a href="https://krispo95.github.io/" data-i18n="foot.author">Kristina</a>
+  </nav>
+  <p class="foot__note" data-i18n="foot.note">Formora is not affiliated with or endorsed by Novo Nordisk, Eli Lilly or any other manufacturer.</p>
+</footer>
+
+<div class="dock" data-dock hidden>
+  <a class="btn btn--store btn--block" href="#" data-store>
+    <span class="btn__glyph" aria-hidden="true"></span>
+    <span class="btn__lines">
+      <span class="btn__small" data-i18n="cta.pre">Download on the</span>
+      <span class="btn__big" data-i18n="cta.store">App Store</span>
+    </span>
+  </a>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
