@@ -247,6 +247,11 @@ section {
 
 .top__right { display: flex; align-items: center; gap: 10px; }
 
+/* On a phone the header shows the language switch and nothing else: the
+   call to action down by the thumb is already there, and three things in
+   a 375px bar wrap the button onto two lines. */
+.top__right .top__cta { display: none; }
+
 .brand {
   display: inline-flex;
   align-items: baseline;
@@ -599,6 +604,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
   .faq { max-width: 760px; }
 
   .dock { display: none; }
+  .top__right .top__cta { display: inline-flex; }
   .foot { padding-bottom: 48px; }
 }
 

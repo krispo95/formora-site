@@ -1,8 +1,8 @@
 # formora-site
 
 The landing page for [Formora](https://apps.apple.com/app/id6781046163) — the page
-the Instagram bio points at. Static HTML/CSS/JS, no build step, served by GitHub
-Pages from `main` at the repository root:
+the Instagram bio points at. English, Russian and Spanish. Static HTML/CSS/JS,
+no build step, served by GitHub Pages from `main` at the repository root:
 **https://krispo95.github.io/formora-site/**
 
 Why a repository of its own rather than a folder in `krispo95.github.io`: the bio
@@ -17,7 +17,7 @@ or retired without touching the app's landing.
 | --- | --- |
 | `index.html` | The whole page. English is the source language and lives in the markup, so it reads correctly with JavaScript off. |
 | `styles.css` | Design tokens at the top, then mobile-first layout. Light and dark, following the system. |
-| `app.js` | Language, the App Store link, and the motion. No dependencies. |
+| `app.js` | The three dictionaries, the App Store link, and the motion. No dependencies. |
 | `assets/` | Screenshots (WebP), the icon, the author portrait, the Open Graph cards. |
 | `tools/build-assets.sh` | Rebuilds `assets/screen-*.webp` from the App Store screenshot cuts. |
 | `deploy.sh` | Commit and push, which is the deploy. |
@@ -42,25 +42,35 @@ python3 -m http.server 4321
 
 ## Language
 
-The page ships in English. Translations are whole dictionaries in `app.js`:
+English, Russian and Spanish. The English strings also live in the markup, so
+the page reads correctly with JavaScript off; `app.js` swaps in the other two
+from `STRINGS`:
 
 ```js
 const STRINGS = {
   en: { … },
-  ru: { … },   // add this and the switch appears by itself
+  ru: { … },
+  es: { … },
 };
 ```
 
-The keys are the `data-i18n` attributes in `index.html`. Nothing else has to change:
-`buildLangSwitch()` only draws the EN/RU/ES switch once there is more than one
-language, and the screenshots follow the language through `data-shot` —
-`assets/screen-cycle.ru.webp` is picked up automatically. The Russian and Spanish
-screenshots are already in `assets/`, so a translation is text and nothing else.
+All three dictionaries carry the same keys — the `data-i18n` attributes in
+`index.html`, plus `data-i18n-alt` for the screenshots' alt text (it gets read
+aloud, so it is translated like anything else) and `doc.description` for the
+meta description. Adding a fourth language is one more dictionary and nothing
+else: `buildLangSwitch()` draws a button per language it finds, and the
+screenshots follow through `data-shot` — `assets/screen-cycle.ru.webp` is
+picked up on its own.
 
-`?lang=ru` in the address bar wins over everything — it is the author of the link
-deciding which language a visitor lands in, which is how the two Instagram accounts
-can point at the same page. After that comes the saved choice, then the browser's
-language, then English.
+The legal links differ per language too (`url.privacy`, `url.terms`): the pages
+live in `formora-legal` as `privacy.html` / `privacy.ru.html` / `privacy.es.html`.
+
+`?lang=ru` in the address bar wins over everything — it is the author of the
+link deciding which language a visitor lands in, which is how the two Instagram
+accounts can point at the same page. After that comes the saved choice, then
+the browser's language, then English. Clicking the switch rewrites the
+parameter with `history.replaceState`, so a copied URL carries what is on
+screen, and the other parameters are left alone.
 
 ## The App Store link
 
