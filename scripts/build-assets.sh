@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild assets/screen-*.webp from the bare App Store screenshot cuts.
+# Rebuild public/assets/screen-*.webp from the bare App Store screenshot cuts.
 #
 # The source is the same folder fastlane builds the store screenshots from —
 # ../formora pics/marketing screens/shots/<lang>/<n>.png, 1320×2868, no caption
@@ -11,9 +11,9 @@
 # Needs cwebp:  brew install webp
 #
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../public"
 
-SRC="${1:-../formora pics/marketing screens/shots}"
+SRC="${1:-../../formora pics/marketing screens/shots}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 

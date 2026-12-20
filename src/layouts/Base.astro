@@ -1,0 +1,142 @@
+---
+/**
+ * Every generated page: head, header, footer. The landing page in public/
+ * is not built through here; its header and footer are matched by hand.
+ */
+import '../styles/site.css';
+import { href, storeUrl, PRIVACY_URL, TERMS_URL } from '../content/site';
+
+export interface Crumb { name: string; path: string }
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path inside the site, e.g. `tools/bmi-calculator/`. */
+  path: string;
+  pageType: 'tool' | 'guide' | 'hub' | 'compare' | 'other';
+  crumbs?: Crumb[];
+  /** Extra JSON-LD objects; BreadcrumbList is added from `crumbs`. */
+  jsonLd?: object[];
+  noindex?: boolean;
+  /** Campaign label for the header's App Store link. */
+  campaign?: string;
+}
+
+const { title, description, path, pageType, crumbs = [], jsonLd = [], noindex = false, campaign = 'site_tools_header' } = Astro.props;
+const site = Astro.site!;
+const canonical = new URL(href(path), site).href;
+const ogImage = new URL(href('assets/og.en.jpg'), site).href;
+const fullTitle = title.includes('Formora') ? title : `${title} · Formora`;
+
+const breadcrumbLd = crumbs.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Formora', path: '' }, ...crumbs].map((crumb, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: crumb.name,
+    item: new URL(href(crumb.path), site).href,
+  })),
+} : null;
+const ld = [...(breadcrumbLd ? [breadcrumbLd] : []), ...jsonLd];
+
+// No third-party origin is allowed to receive anything. connect-src 'self'
+// means even a script that wanted to post a photo somewhere could not.
+// frame-ancestors cannot be set from a meta tag; see docs/WEB_TOOLS.md.
+const csp = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+].join('; ');
+---
+<!doctype html>
+<html lang="en" data-page-type={pageType}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content={csp}>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+{noindex && <meta name="robots" content="noindex">}
+<link rel="canonical" href={canonical}>
+<meta name="theme-color" content="#eae8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0a18" media="(prefers-color-scheme: dark)">
+<link rel="icon" href={href('assets/favicon.png')} sizes="48x48">
+<link rel="apple-touch-icon" href={href('assets/apple-touch-icon.png')}>
+<link rel="stylesheet" href={href('styles.css')}>
+<meta property="og:type" content={pageType === 'guide' ? 'article' : 'website'}>
+<meta property="og:site_name" content="Formora">
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={fullTitle}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImage}>
+{ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+</head>
+<body>
+<div class="aurora" aria-hidden="true">
+  <span class="aurora__ribbon aurora__ribbon--a"></span>
+  <span class="aurora__ribbon aurora__ribbon--b"></span>
+  <span class="aurora__ribbon aurora__ribbon--c"></span>
+  <span class="aurora__glow"></span>
+</div>
+
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top site-top">
+  <a class="brand" href={href('')}>
+    <span class="brand__mark" aria-hidden="true"></span><span class="visually-hidden">F</span><span class="brand__word">ormora</span>
+  </a>
+  <nav class="site-nav" aria-label="Site">
+    <a href={href('tools/')} aria-current={path.startsWith('tools/') ? 'page' : undefined}>Tools</a>
+    <a href={href('guides/')} aria-current={path.startsWith('guides/') ? 'page' : undefined}>Guides</a>
+    <a class="btn btn--ghost site-nav__store" href={storeUrl(campaign)} data-store-link data-placement="header">App&nbsp;Store</a>
+  </nav>
+</header>
+
+<main id="content" class="page">
+  {crumbs.length > 0 && (
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href={href('')}>Formora</a></li>
+        {crumbs.map((crumb, i) => (
+          <li>{i === crumbs.length - 1
+            ? <span aria-current="page">{crumb.name}</span>
+            : <a href={href(crumb.path)}>{crumb.name}</a>}</li>
+        ))}
+      </ol>
+    </nav>
+  )}
+  <slot />
+</main>
+
+<footer class="foot">
+  <p class="foot__brand"><span class="brand__mark" aria-hidden="true"></span><span class="visually-hidden">F</span><span class="brand__word">ormora</span></p>
+  <nav class="foot__links" aria-label="Formora links">
+    <a href={href('tools/')}>Free tools</a>
+    <a href={href('guides/')}>Guides</a>
+    <a href={storeUrl('site_tools_footer')} data-store-link data-placement="page_footer">App Store</a>
+    <a href={PRIVACY_URL}>Privacy</a>
+    <a href={TERMS_URL}>Terms</a>
+    <a href="mailto:krispo.dev@gmail.com">Support</a>
+  </nav>
+  <p class="foot__note">The free tools give general information, not medical advice. Formora is not affiliated with or endorsed by Novo Nordisk, Eli Lilly or any other manufacturer.</p>
+</footer>
+<script>
+  import '../lib/store-links';
+</script>
+</body>
+</html>

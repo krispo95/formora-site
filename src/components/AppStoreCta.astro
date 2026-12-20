@@ -1,0 +1,23 @@
+---
+import { storeUrl } from '../content/site';
+
+interface Props {
+  campaign: string;
+  placement: 'after_result' | 'page_footer';
+  /** One honest line on what the app does with this kind of data. */
+  line: string;
+  hidden?: boolean;
+}
+const { campaign, placement, line, hidden = false } = Astro.props;
+---
+<aside class="cta card" data-cta={placement} hidden={hidden}>
+  <p class="cta__title">Track your progress with Formora</p>
+  <p class="cta__line">{line}</p>
+  <a class="btn btn--store" href={storeUrl(campaign)} data-store-link data-placement={placement}>
+    <span class="btn__glyph" aria-hidden="true"></span>
+    <span class="btn__lines">
+      <span class="btn__small">Download on the</span>
+      <span class="btn__big">App Store</span>
+    </span>
+  </a>
+</aside>

@@ -1,0 +1,19 @@
+---
+import { THEMES } from '../lib/export/canvas';
+
+interface Props { name: string; label?: string }
+const { name, label = 'Colours' } = Astro.props;
+const labelId = `${name}-label`;
+---
+<div class="field">
+  <span class="field__label" id={labelId}>{label}</span>
+  <div class="swatches" role="radiogroup" aria-labelledby={labelId} data-swatches>
+    {THEMES.map((t, i) => (
+      <label class="swatch">
+        <input type="radio" name={name} value={t.id} checked={i === 0}>
+        <span class="swatch__chip" data-swatch={t.id} aria-hidden="true"><span class="swatch__dot"></span></span>
+        <span class="swatch__name">{t.name}</span>
+      </label>
+    ))}
+  </div>
+</div>

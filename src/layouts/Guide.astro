@@ -1,0 +1,47 @@
+---
+import Base from './Base.astro';
+import AppStoreCta from '../components/AppStoreCta.astro';
+import Related, { type RelatedLink } from '../components/Related.astro';
+import { GUIDES, guidePath } from '../content/guides';
+import { formatDate, parseCalendarDate } from '../lib/dates';
+
+interface Props {
+  slug: string;
+  /** Title tag, if it should differ from the H1. */
+  metaTitle?: string;
+  related: RelatedLink[];
+  ctaLine: string;
+}
+const { slug, metaTitle, related, ctaLine } = Astro.props;
+const guide = GUIDES.find((g) => g.slug === slug);
+if (!guide) throw new Error(`Guide ${slug} is not in the registry`);
+const path = guidePath(guide);
+const updated = parseCalendarDate(guide.updated)!;
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.title,
+  description: guide.summary,
+  dateModified: guide.updated,
+  author: { '@type': 'Organization', name: 'Formora' },
+  publisher: { '@type': 'Organization', name: 'Formora' },
+  mainEntityOfPage: new URL(`${import.meta.env.BASE_URL}${path}`, Astro.site).href,
+}];
+---
+<Base
+  title={metaTitle ?? guide.title}
+  description={guide.summary}
+  path={path}
+  pageType="guide"
+  crumbs={[{ name: 'Guides', path: 'guides/' }, { name: guide.title, path }]}
+  jsonLd={jsonLd}
+  campaign={`site_guide_${slug.replace(/-/g, '_')}`.slice(0, 40)}
+>
+  <article class="prose">
+    <h1>{guide.title}</h1>
+    <p class="updated">Updated <time datetime={guide.updated}>{formatDate(updated)}</time></p>
+    <slot />
+  </article>
+  <Related links={related} heading="Use it" />
+  <AppStoreCta campaign={`site_guide_${slug.replace(/-/g, '_')}`.slice(0, 40)} placement="page_footer" line={ctaLine} />
+</Base>

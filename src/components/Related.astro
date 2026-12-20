@@ -1,0 +1,19 @@
+---
+import { href } from '../content/site';
+export interface RelatedLink { path: string; title: string; note: string }
+interface Props { links: RelatedLink[]; heading?: string }
+const { links, heading = 'Related' } = Astro.props;
+---
+{links.length > 0 && (
+  <section class="related" aria-labelledby="related-h">
+    <h2 id="related-h">{heading}</h2>
+    <ul class="related__list">
+      {links.map((link) => (
+        <li class="card related__item">
+          <a href={href(link.path)}>{link.title}</a>
+          <p>{link.note}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

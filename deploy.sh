@@ -1,44 +1,36 @@
 #!/usr/bin/env bash
-# Deploy the Formora landing page: commit, push, done. GitHub Pages serves
-# `main` at the repository root, so there is no build and no gh-pages branch.
+# Deploy the Formora site: check everything locally, then push main.
+# GitHub Actions builds dist/ and publishes it to Pages (.github/workflows/
+# deploy.yml), so there is no gh-pages branch and nothing built is committed.
 #
 #   ./deploy.sh "What changed"
 #
+# Requires Pages to be set to "GitHub Actions" as its source. While it still
+# serves the branch directly, pushing main would publish the repository root,
+# which no longer holds the page — see docs/WEB_TOOLS.md.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-REPO="krispo95/formora-site"
-SITE="https://krispo95.github.io/formora-site/"
 MESSAGE="${1:-Update the site}"
+SITE="https://krispo95.github.io/formora-site/"
 
-if [ ! -d .git ]; then
-  echo "Not a git repository yet. Run: git init -b main"
+if [ "$(git branch --show-current)" != "main" ]; then
+  echo "Deploys go from main. You are on $(git branch --show-current)."
   exit 1
 fi
 
-# First run: there is nothing to push to. Offer to create the repository and
-# switch Pages on, rather than doing either of those behind your back.
-if ! git remote get-url origin >/dev/null 2>&1; then
-  echo "No 'origin' yet. This would create the PUBLIC repository $REPO"
-  echo "from this folder, push it, and serve it at $SITE"
-  printf "Go ahead? [y/N] "
-  read -r answer
-  [ "$answer" = "y" ] || [ "$answer" = "Y" ] || { echo "Nothing done."; exit 1; }
-
-  git add -A
-  git commit -m "$MESSAGE"
-  gh repo create "$REPO" --public --source=. --remote=origin --push
-  gh api -X POST "repos/$REPO/pages" -f "source[branch]=main" -f "source[path]=/" >/dev/null
-  echo "Created and pushed. First build takes a minute or two: $SITE"
-  exit 0
+source_type="$(gh api repos/krispo95/formora-site/pages --jq .build_type 2>/dev/null || echo unknown)"
+if [ "$source_type" != "workflow" ]; then
+  echo "GitHub Pages is not building from Actions yet (build_type: $source_type)."
+  echo "Pushing now would take the live page down. See docs/WEB_TOOLS.md first."
+  exit 1
 fi
+
+npm run verify
 
 git add -A
-if git diff --cached --quiet; then
-  echo "Nothing changed — nothing to deploy."
-  exit 0
+if ! git diff --cached --quiet; then
+  git commit -m "$MESSAGE"
 fi
-
-git commit -m "$MESSAGE"
 git push origin main
-echo "Pushed. Pages rebuilds in about half a minute: $SITE"
+echo "Pushed. The Deploy workflow publishes in a minute or two: $SITE"

@@ -1,0 +1,65 @@
+import { expect, test } from '@playwright/test';
+import { watchConsole, watchNetwork } from './helpers';
+
+const PAGES = [
+  'tools/',
+  'tools/before-after-photo-maker/',
+  'tools/body-measurement-comparison/',
+  'guides/',
+  'guides/take-progress-photos/',
+  'guides/compare-progress-pictures/',
+];
+
+for (const path of PAGES) {
+  test(`${path} opens directly and is complete without JavaScript`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    const response = await page.goto(`${baseURL}${path}`);
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveCount(1);
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+    expect(canonical).toBe(`https://krispo95.github.io/formora-site/${path}`);
+    expect(await page.locator('meta[name="description"]').getAttribute('content')).toBeTruthy();
+    expect(await page.locator('meta[property="og:title"]').getAttribute('content')).toBeTruthy();
+    // Substantial text is in the HTML, not drawn by script.
+    expect((await page.locator('main').innerText()).length).toBeGreaterThan(400);
+    await context.close();
+  });
+
+  test(`${path} has no errors and loads nothing from elsewhere`, async ({ page }) => {
+    const errors = watchConsole(page);
+    const net = watchNetwork(page);
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    expect(errors()).toEqual([]);
+    expect(net.problems()).toEqual([]);
+  });
+}
+
+test('the landing page is untouched and still loads', async ({ page }) => {
+  await page.goto('');
+  await expect(page.locator('h1')).toContainText('The scale is a poor narrator');
+});
+
+test('internal links all resolve', async ({ page, request }) => {
+  const seen = new Set<string>();
+  for (const path of PAGES) {
+    await page.goto(path);
+    const hrefs = await page.locator('a[href]').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+    for (const href of hrefs) {
+      if (!href.startsWith('http://127.0.0.1:4330/')) continue;
+      const clean = href.split('#')[0]!;
+      if (seen.has(clean)) continue;
+      seen.add(clean);
+      const r = await request.get(clean);
+      expect(r.status(), clean).toBe(200);
+    }
+  }
+});
+
+test('the sitemap lists canonical URLs only', async ({ request }) => {
+  const xml = await (await request.get('sitemap.xml')).text();
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  expect(locs.length).toBeGreaterThan(5);
+  for (const loc of locs) expect(loc).toMatch(/^https:\/\/krispo95\.github\.io\/formora-site\/([a-z0-9-]+\/)*$/);
+});

@@ -1,8 +1,9 @@
 # formora-site
 
 The landing page for [Formora](https://apps.apple.com/app/id6781046163) — the page
-the Instagram bio points at. English, Russian and Spanish. Static HTML/CSS/JS,
-no build step, served by GitHub Pages from `main` at the repository root:
+the Instagram bio points at, in English, Russian and Spanish — and, under
+`/tools/` and `/guides/`, free browser tools and guides in English. A static
+site built with Astro and served by GitHub Pages:
 **https://krispo95.github.io/formora-site/**
 
 Why a repository of its own rather than a folder in `krispo95.github.io`: the bio
@@ -13,32 +14,39 @@ or retired without touching the app's landing.
 
 ## Files
 
-| File | What it is |
+| Path | What it is |
 | --- | --- |
-| `index.html` | The whole page. English is the source language and lives in the markup, so it reads correctly with JavaScript off. |
-| `styles.css` | Design tokens at the top, then mobile-first layout. Light and dark, following the system. |
-| `app.js` | The three dictionaries, the App Store link, and the motion. No dependencies. |
-| `assets/` | Screenshots (WebP), the icon, the author portrait, the Open Graph cards. |
-| `tools/build-assets.sh` | Rebuilds `assets/screen-*.webp` from the App Store screenshot cuts. |
-| `deploy.sh` | Commit and push, which is the deploy. |
+| `public/` | The landing page exactly as before: `index.html`, `styles.css`, `app.js`, `assets/`. Copied to the site root untouched. English is the source language and lives in the markup, so it reads correctly with JavaScript off. |
+| `src/` | The free tools, guides and hubs, built with Astro into static HTML. See `docs/WEB_TOOLS.md`. |
+| `tests/` | Unit tests (Vitest), end-to-end tests (Playwright), synthetic fixtures. |
+| `scripts/build-assets.sh` | Rebuilds `public/assets/screen-*.webp` from the App Store screenshot cuts. |
+| `scripts/serve-dist.mjs` | Serves `dist/` the way GitHub Pages does, for tests. |
+| `deploy.sh` | Verify, commit and push `main`; GitHub Actions publishes. |
 | `SHOTS.md` | What still needs photographing, and where each file goes. |
 
+## Running it
+
+Node 24 (`nvm use`), then:
+
+```bash
+npm ci
+npm run dev        # http://localhost:4321/formora-site/
+npm run verify     # lint, types, unit tests, build, end-to-end
+```
+
+The end-to-end tests need the browsers once: `npx playwright install chromium webkit`.
+
 ## Deploy
+
+**Read "Switching Pages to the build" in `docs/WEB_TOOLS.md` first** — Pages
+still serves the repository root, which no longer holds the page.
 
 ```bash
 ./deploy.sh "What changed"
 ```
 
-That commits everything, pushes to `main`, and GitHub Pages rebuilds in about half a
-minute. The first run has no `origin` yet, so the script offers to create the
-repository and turn Pages on, then does the same thing.
-
-To look at it locally, open `index.html` in a browser — it works from `file://`.
-A server is only needed if you want Lighthouse numbers:
-
-```bash
-python3 -m http.server 4321
-```
+Checks everything, pushes `main`, and the Deploy workflow builds `dist/` and
+publishes it to GitHub Pages.
 
 ## Language
 

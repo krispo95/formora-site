@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { GUIDES, guidePath } from '../../content/guides';
+import { href } from '../../content/site';
+---
+<Base
+  title="Body Progress Guides"
+  description="Practical guides to tracking body progress: taking consistent progress photos, comparing them fairly, and reading what changed."
+  path="guides/"
+  pageType="hub"
+  crumbs={[{ name: 'Guides', path: 'guides/' }]}
+>
+  <h1>Guides</h1>
+  <p class="intro">How to track progress so the comparisons mean something — written to answer one question each, with a tool to go with it.</p>
+  <ul class="hub-grid">
+    {GUIDES.map((g) => (
+      <li class="card">
+        <h2><a href={href(guidePath(g))}>{g.title}</a></h2>
+        <p>{g.summary}</p>
+      </li>
+    ))}
+  </ul>
+</Base>

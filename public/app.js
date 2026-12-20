@@ -96,6 +96,8 @@ const STRINGS = {
 
     "foot.privacy": "Privacy",
     "foot.terms": "Terms",
+    "foot.tools": "Free tools",
+    "foot.guides": "Guides",
     "foot.support": "Support",
     "foot.author": "Kristina",
     "foot.note": "Formora is not affiliated with or endorsed by Novo Nordisk, Eli Lilly or any other manufacturer.",
@@ -193,6 +195,8 @@ const STRINGS = {
 
     "foot.privacy": "Конфиденциальность",
     "foot.terms": "Условия",
+    "foot.tools": "Бесплатные инструменты (на англ.)",
+    "foot.guides": "Статьи (на англ.)",
     "foot.support": "Поддержка",
     "foot.author": "Кристина",
     "foot.note": "Formora не связана с Novo Nordisk, Eli Lilly и другими производителями и не одобрена ими.",
@@ -288,6 +292,8 @@ const STRINGS = {
 
     "foot.privacy": "Privacidad",
     "foot.terms": "Términos",
+    "foot.tools": "Herramientas gratis (en inglés)",
+    "foot.guides": "Guías (en inglés)",
     "foot.support": "Soporte",
     "foot.author": "Kristina",
     "foot.note": "Formora no está afiliada a Novo Nordisk, Eli Lilly ni a ningún otro fabricante, ni cuenta con su respaldo.",

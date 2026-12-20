@@ -1,0 +1,186 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppStoreCta from '../../components/AppStoreCta.astro';
+import PrivacyNote from '../../components/PrivacyNote.astro';
+import Related from '../../components/Related.astro';
+import Faq from '../../components/Faq.astro';
+import ThemeSwatches from '../../components/ThemeSwatches.astro';
+import { tool, toolPath } from '../../content/tools';
+import { SITES } from '../../lib/measurements';
+
+const entry = tool('T02');
+const path = toolPath(entry);
+const faq = [
+  {
+    q: 'Why is there no total of "inches lost"?',
+    a: 'Adding the waist to the calf to the neck produces a number that belongs to no part of the body, and one large change can hide several small ones going the other way. Each site is shown on its own so you can see what actually moved.',
+  },
+  {
+    q: 'Why is a change not marked as good or bad?',
+    a: 'Whether a smaller waist or a larger upper arm is the outcome you want depends on your goal, which the tool does not know. It reports the change and leaves the meaning to you.',
+  },
+  {
+    q: 'Does switching between centimetres and inches change the result?',
+    a: 'No. Values are kept in centimetres and kilograms with full precision and only rounded for display, so the change and the percentage are the same in either unit.',
+  },
+  {
+    q: 'What if I only measured some sites on one of the dates?',
+    a: 'Only sites with a value on both dates are compared. The others are listed as not measured on both dates — never treated as zero.',
+  },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: entry.title,
+  url: new URL(`${import.meta.env.BASE_URL}${path}`, Astro.site).href,
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Any (web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Formora' },
+}];
+---
+<Base
+  title="Body Measurement Comparison: See What Changed Between Two Dates"
+  description={entry.summary}
+  path={path}
+  pageType="tool"
+  crumbs={[{ name: 'Tools', path: 'tools/' }, { name: entry.title, path }]}
+  jsonLd={jsonLd}
+  campaign="site_tool_t02_header"
+>
+  <div data-tool-id={entry.id}>
+    <h1>{entry.title}</h1>
+    <p class="intro">Enter your measurements from two dates and see the change at each site — in centimetres or inches, and as a percentage of where you started.</p>
+
+    <form class="tool card" data-mc novalidate>
+      <div class="mc-head">
+        <div class="segmented" role="group" aria-label="Units">
+          <button type="button" data-units="metric" aria-pressed="true">cm · kg</button>
+          <button type="button" data-units="us" aria-pressed="false">in · lb</button>
+        </div>
+        <span class="sample-badge" data-sample-badge hidden>Sample data</span>
+      </div>
+
+      <div class="mc-dates">
+        <label class="field" for="mc-date-a"><span class="field__label">Earlier date</span>
+          <input class="input" type="date" id="mc-date-a" name="date-a" data-date="a"></label>
+        <label class="field" for="mc-date-b"><span class="field__label">Later date</span>
+          <input class="input" type="date" id="mc-date-b" name="date-b" data-date="b"></label>
+      </div>
+
+      <div class="mc-grid">
+        <span class="mc-grid__head">Measurement</span>
+        <span class="mc-grid__head" aria-hidden="true">Earlier</span>
+        <span class="mc-grid__head" aria-hidden="true">Later</span>
+
+        {SITES.map((site) => (
+          <>
+            <label for={`mc-${site.id}-a`} id={`mc-${site.id}-label`}>
+              {site.label}<span class="unit" data-unit-label={site.quantity}>{site.quantity === 'mass' ? 'kg' : 'cm'}</span>
+            </label>
+            <input class="input input--num" id={`mc-${site.id}-a`} inputmode="decimal" autocomplete="off"
+              aria-labelledby={`mc-${site.id}-label mc-col-a`} data-site={site.id} data-side="a">
+            <input class="input input--num" id={`mc-${site.id}-b`} inputmode="decimal" autocomplete="off"
+              aria-labelledby={`mc-${site.id}-label mc-col-b`} data-site={site.id} data-side="b">
+          </>
+        ))}
+      </div>
+      <span id="mc-col-a" class="visually-hidden">earlier</span>
+      <span id="mc-col-b" class="visually-hidden">later</span>
+      <p class="error" data-form-error role="alert" hidden></p>
+
+      <div class="btn-row">
+        <button type="button" class="btn--quiet" data-action="sample">Use sample data</button>
+        <button type="button" class="btn--quiet" data-action="clear">Clear</button>
+      </div>
+      <PrivacyNote what="Your measurements" />
+    </form>
+
+    <section class="result card" data-result hidden aria-live="polite">
+      <h2 class="visually-hidden">Result</h2>
+      <p class="result__summary" data-summary></p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption data-caption></caption>
+          <thead>
+            <tr><th scope="col">Measurement</th><th scope="col">Change</th><th scope="col">%</th></tr>
+          </thead>
+          <tbody data-rows></tbody>
+        </table>
+      </div>
+      <h3>Change as a share of the earlier value</h3>
+      <ul class="bars" data-bars aria-hidden="true"></ul>
+      <p class="result__note" data-missing></p>
+
+      <h3>Image to save</h3>
+      <div class="mc-card">
+        <canvas class="mc-card__preview" data-card-preview role="img"
+          aria-label="Preview of the image that will be downloaded"></canvas>
+        <div class="mc-card__options">
+          <ThemeSwatches name="mc-theme" />
+          <fieldset class="field">
+            <legend class="field__label">Measurements on the image</legend>
+            <div class="mc-card__sites" data-card-sites></div>
+          </fieldset>
+          <fieldset class="field">
+            <legend class="field__label">Also show</legend>
+            <div class="mc-card__show">
+              <label class="check"><input type="checkbox" data-card-show="dates" checked> Dates</label>
+              <label class="check"><input type="checkbox" data-card-show="values" checked> Earlier → later values</label>
+              <label class="check"><input type="checkbox" data-card-show="percent" checked> Percent change</label>
+              <label class="check"><input type="checkbox" data-card-show="signature" checked> Formora mark</label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <p class="error" data-card-empty hidden>Tick at least one measurement to make an image.</p>
+      <div class="btn-row">
+        <button type="button" class="btn" data-action="png">Download image</button>
+        <button type="button" class="btn--quiet" data-action="csv">Download CSV</button>
+      </div>
+    </section>
+
+    <AppStoreCta
+      campaign="site_tool_t02"
+      placement="after_result"
+      line="Formora keeps every measurement with its date and draws each site's line over months — weight, waist and the rest side by side, on your iPhone, with no account."
+      hidden
+    />
+
+    <section class="prose">
+      <h2>How the comparison works</h2>
+      <p>For each site measured on both dates, the change is the later value minus the earlier one. The percentage is that change divided by the earlier value, times 100: a waist that goes from 80 cm to 77 cm has changed by −3 cm, or −3.75%.</p>
+      <p>Values are stored in kilograms and centimetres. Pounds and inches are converted with the exact definitions (1 lb = 0.45359237 kg, 1 in = 2.54 cm) and rounded only on screen, so the result does not depend on the units you typed in.</p>
+      <p>Sites are never added together. A total of "inches lost" mixes parts of the body that change for different reasons and at different rates, and can hide changes that went the other way.</p>
+
+      <h2>Making two sets of measurements comparable</h2>
+      <ul>
+        <li>Use the same tape, pulled to the same snugness — firm on the skin without pressing in.</li>
+        <li>Measure at the same time of day and in similar conditions, for example in the morning before eating.</li>
+        <li>Find each site the same way every time. For the waist, decide on one landmark — the narrowest point, the navel, or midway between the lowest rib and the top of the hip bone — and keep it.</li>
+        <li>Measure left and right limbs separately. They are rarely identical, and switching sides between dates looks like a change.</li>
+      </ul>
+      <p>A difference of a few millimetres is within what two careful measurements of the same body can produce. Look at changes across several dates before reading much into one.</p>
+    </section>
+
+    <Faq items={faq} />
+
+    <Related links={[
+      { path: 'tools/before-after-photo-maker/', title: 'Before and After Photo Maker', note: 'Put two progress photos side by side and download one image.' },
+      { path: 'guides/compare-progress-pictures/', title: 'How to Compare Progress Pictures', note: 'Photos and measurements together tell more than either alone.' },
+    ]} />
+
+    <AppStoreCta
+      campaign="site_tool_t02_footer"
+      placement="page_footer"
+      line="Measurements, weight and progress photos in one private place on your iPhone."
+    />
+  </div>
+</Base>
+
+<script>
+  import { mountMeasurementComparison } from '../../components/tools/measurement-comparison';
+  const form = document.querySelector<HTMLFormElement>('[data-mc]');
+  if (form) mountMeasurementComparison(form);
+</script>

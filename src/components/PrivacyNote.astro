@@ -1,0 +1,8 @@
+---
+interface Props { what: string }
+const { what } = Astro.props;
+---
+<p class="privacy-note">
+  <span class="privacy-note__icon" aria-hidden="true"></span>
+  <span>{what} stay in this browser tab. Nothing is uploaded, and closing the tab clears them.</span>
+</p>

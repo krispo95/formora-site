@@ -1,0 +1,208 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppStoreCta from '../../components/AppStoreCta.astro';
+import PrivacyNote from '../../components/PrivacyNote.astro';
+import Related from '../../components/Related.astro';
+import Faq from '../../components/Faq.astro';
+import ThemeSwatches from '../../components/ThemeSwatches.astro';
+import { tool, toolPath } from '../../content/tools';
+import { FORMATS } from '../../lib/image/layout';
+
+const entry = tool('T01');
+const path = toolPath(entry);
+const faq = [
+  {
+    q: 'Are my photos uploaded anywhere?',
+    a: 'No. The photos are opened and drawn by your browser on your device. The page has no server to send them to, and its security policy does not allow it to contact any other site.',
+  },
+  {
+    q: 'Does the exported image keep the location or camera details?',
+    a: 'No. The image is drawn fresh, so it carries none of the original files’ metadata — no location, no camera, no original timestamp.',
+  },
+  {
+    q: 'Can it make the photos look different?',
+    a: 'Only in position and size. You can move and zoom each photo to line them up; nothing is retouched, reshaped or generated.',
+  },
+  {
+    q: 'Why does the slider not download?',
+    a: 'A slider needs someone to drag it, which a picture cannot offer. It is for looking at the two photos on screen; the download is side by side or stacked.',
+  },
+  {
+    q: 'Can I remove the Formora mark?',
+    a: 'Yes. Untick “Add a small Formora mark” before downloading.',
+  },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: entry.title,
+  url: new URL(`${import.meta.env.BASE_URL}${path}`, Astro.site).href,
+  applicationCategory: 'PhotographyApplication',
+  operatingSystem: 'Any (web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Formora' },
+}];
+---
+<Base
+  title="Before and After Photo Maker: Side-by-Side Progress Photos"
+  description={entry.summary}
+  path={path}
+  pageType="tool"
+  crumbs={[{ name: 'Tools', path: 'tools/' }, { name: entry.title, path }]}
+  jsonLd={jsonLd}
+  campaign="site_tool_t01_header"
+>
+  <div data-tool-id={entry.id}>
+    <h1>{entry.title}</h1>
+    <p class="intro">Put two progress photos side by side, line them up, add dates or labels, and download one image sized for a post or a story.</p>
+
+    <div class="tool card" data-ba>
+      <div class="ba-slots">
+        {[0, 1].map((i) => (
+          <div class="ba-slot" data-slot={i}>
+            <span class="ba-slot__title">{i === 0 ? 'First photo' : 'Second photo'}</span>
+            <span class="ba-slot__file" data-slot-status>Drop a photo here, or</span>
+            <label class="btn--quiet ba-slot__pick">
+              <span data-pick-label>Choose photo</span>
+              <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" data-file={i}>
+            </label>
+            <button type="button" class="btn--quiet" data-remove={i} hidden>Remove</button>
+          </div>
+        ))}
+      </div>
+      <p class="error" data-error role="alert" hidden></p>
+
+      <div class="btn-row">
+        <button type="button" class="btn--quiet" data-action="swap">Swap photos</button>
+        <button type="button" class="btn--quiet" data-action="sample">Use sample photos</button>
+        <button type="button" class="btn--quiet" data-action="reset">Start over</button>
+        <span class="sample-badge" data-sample-badge hidden>Sample photos</span>
+      </div>
+
+      <div class="ba-stage">
+        <div class="ba-slider" data-slider hidden>
+          <canvas data-slider-bottom role="img" aria-label="Second photo"></canvas>
+          <div class="ba-slider__top" data-slider-clip><canvas data-slider-top role="img" aria-label="First photo"></canvas></div>
+          <label class="visually-hidden" for="ba-slider-range">Reveal the first photo</label>
+          <input id="ba-slider-range" type="range" min="0" max="100" value="50" data-slider-range>
+        </div>
+        <p class="ba-saved-label" data-saved-label hidden></p>
+        <canvas class="ba-canvas" data-preview tabindex="0"
+          role="img" aria-label="Preview of the image that will be downloaded. Drag a photo to move it."></canvas>
+        <p class="field__hint" data-stage-hint>Drag a photo in the preview to move it, or use the controls below.</p>
+      </div>
+
+      <div class="ba-options">
+        <div class="field">
+          <span class="field__label" id="ba-view-label">View</span>
+          <div class="segmented" role="group" aria-labelledby="ba-view-label">
+            <button type="button" data-layout="side" aria-pressed="true">Side by side</button>
+            <button type="button" data-layout="stacked" aria-pressed="false">Stacked</button>
+            <button type="button" data-layout="slider" aria-pressed="false">Slider</button>
+          </div>
+        </div>
+        <label class="field">
+          <span class="field__label">Size</span>
+          <select class="select" data-format>
+            {FORMATS.map((f) => <option value={f.id}>{f.label}</option>)}
+          </select>
+        </label>
+        <label class="field">
+          <span class="field__label">Captions</span>
+          <select class="select" data-captions>
+            <option value="before-after">Before / After</option>
+            <option value="dates">Dates</option>
+            <option value="custom">My own words</option>
+            <option value="none">None</option>
+          </select>
+        </label>
+      </div>
+
+      <ThemeSwatches name="ba-theme" />
+
+      <div class="ba-options" data-caption-fields>
+        {[0, 1].map((i) => (
+          <fieldset class="field" data-caption-set={i}>
+            <legend class="field__label">{i === 0 ? 'First photo' : 'Second photo'}</legend>
+            <label class="field" data-show-for="dates">
+              <span class="field__hint">Date</span>
+              <input class="input" type="date" data-date={i}>
+            </label>
+            <label class="field" data-show-for="custom">
+              <span class="field__hint">Caption</span>
+              <input class="input" type="text" maxlength="40" autocomplete="off" data-custom={i}>
+            </label>
+            <label class="field">
+              <span class="field__hint">Second line (optional), e.g. a measurement</span>
+              <input class="input" type="text" maxlength="40" autocomplete="off" data-note={i}>
+            </label>
+          </fieldset>
+        ))}
+      </div>
+
+      <div class="ba-adjust">
+        {[0, 1].map((i) => (
+          <fieldset>
+            <legend>{i === 0 ? 'First photo' : 'Second photo'}: position</legend>
+            <label class="field"><span class="field__hint">Zoom</span>
+              <input type="range" min="1" max="3" step="0.01" value="1" data-adjust="zoom" data-index={i}></label>
+            <label class="field"><span class="field__hint">Left – right</span>
+              <input type="range" min="-1" max="1" step="0.01" value="0" data-adjust="panX" data-index={i}></label>
+            <label class="field"><span class="field__hint">Up – down</span>
+              <input type="range" min="-1" max="1" step="0.01" value="0" data-adjust="panY" data-index={i}></label>
+            <button type="button" class="btn--quiet" data-reset-position={i}>Reset position</button>
+          </fieldset>
+        ))}
+      </div>
+
+      <label class="check"><input type="checkbox" checked data-signature> Add a small Formora mark</label>
+
+      <div class="btn-row">
+        <button type="button" class="btn" data-export="png" disabled>Download PNG</button>
+        <button type="button" class="btn--quiet" data-export="jpeg" disabled>Download JPEG</button>
+        <button type="button" class="btn--quiet" data-share hidden disabled>Share…</button>
+      </div>
+      <p class="field__hint" data-export-hint>Add two photos to download.</p>
+      <p class="field__hint">On iPhone: after Download, tap the download icon in Safari’s address bar, open the image and choose Save to Photos.</p>
+      <PrivacyNote what="Your photos" />
+    </div>
+
+    <AppStoreCta
+      campaign="site_tool_t01"
+      placement="after_result"
+      line="Formora keeps progress photos with their dates and measurements, and lines up any two dates for you — privately, on your iPhone."
+      hidden
+    />
+
+    <section class="prose">
+      <h2>What this tool does — and does not do</h2>
+      <p>It places two photos you choose next to each other, crops both to the same shape, and writes your captions on them. You decide where each photo sits and how close it is. It never changes a body, smooths skin, or adjusts proportions; the only edits are position and size.</p>
+      <p>The image is drawn by your browser. The photos are not uploaded, not stored, and gone when you close the tab or press Start over. The downloaded file is made from scratch, so it carries none of the original photos’ metadata.</p>
+
+      <h2>Getting a fair comparison</h2>
+      <p>A before-and-after only means something when the two photos were taken the same way: the same place, light, distance, camera height and pose. Different light alone can make the same body look different. The guide below goes through what to keep the same.</p>
+      <p>When lining photos up, match something that does not change between the dates — the top of the head, the line of the shoulders, a door frame behind you — rather than the part of the body you are looking at.</p>
+    </section>
+
+    <Faq items={faq} />
+
+    <Related links={[
+      { path: 'guides/take-progress-photos/', title: 'How to Take Consistent Progress Photos', note: 'Light, distance, pose and timing — what to keep the same.' },
+      { path: 'guides/compare-progress-pictures/', title: 'How to Compare Progress Pictures', note: 'Lining photos up, and what a photo can and cannot show.' },
+      { path: 'tools/body-measurement-comparison/', title: 'Body Measurement Comparison', note: 'Put numbers next to the photos: compare two sets of measurements.' },
+    ]} />
+
+    <AppStoreCta
+      campaign="site_tool_t01_footer"
+      placement="page_footer"
+      line="Progress photos, measurements and weight in one private place on your iPhone."
+    />
+  </div>
+</Base>
+
+<script>
+  import { mountBeforeAfter } from '../../components/tools/before-after';
+  const root = document.querySelector<HTMLElement>('[data-ba]');
+  if (root) mountBeforeAfter(root);
+</script>

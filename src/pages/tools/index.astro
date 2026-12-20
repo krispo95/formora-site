@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { liveTools, toolPath } from '../../content/tools';
+import { href } from '../../content/site';
+const tools = liveTools();
+---
+<Base
+  title="Free Body Progress Tools"
+  description="Free, private tools for tracking body progress: before-and-after photos and measurement comparisons that run in your browser, with nothing uploaded."
+  path="tools/"
+  pageType="hub"
+  crumbs={[{ name: 'Tools', path: 'tools/' }]}
+>
+  <h1>Free body progress tools</h1>
+  <p class="intro">Small tools for the jobs that come up when you track how your body changes. They run in your browser: no account, no upload, nothing kept after you close the tab.</p>
+  <ul class="hub-grid">
+    {tools.map((t) => (
+      <li class="card">
+        <h2><a href={href(toolPath(t))}>{t.title}</a></h2>
+        <p>{t.summary}</p>
+      </li>
+    ))}
+  </ul>
+</Base>
