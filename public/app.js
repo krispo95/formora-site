@@ -96,6 +96,8 @@ const STRINGS = {
 
     "foot.privacy": "Privacy",
     "foot.terms": "Terms",
+    "nav.tools": "Tools",
+    "nav.guides": "Guides",
     "foot.tools": "Free tools",
     "foot.guides": "Guides",
     "foot.support": "Support",
@@ -195,6 +197,8 @@ const STRINGS = {
 
     "foot.privacy": "Конфиденциальность",
     "foot.terms": "Условия",
+    "nav.tools": "Инструменты",
+    "nav.guides": "Статьи",
     "foot.tools": "Бесплатные инструменты (на англ.)",
     "foot.guides": "Статьи (на англ.)",
     "foot.support": "Поддержка",
@@ -292,6 +296,8 @@ const STRINGS = {
 
     "foot.privacy": "Privacidad",
     "foot.terms": "Términos",
+    "nav.tools": "Herramientas",
+    "nav.guides": "Guías",
     "foot.tools": "Herramientas gratis (en inglés)",
     "foot.guides": "Guías (en inglés)",
     "foot.support": "Soporte",

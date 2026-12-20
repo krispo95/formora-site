@@ -247,6 +247,26 @@ section {
 
 .top__right { display: flex; align-items: center; gap: 10px; }
 
+/* Tools and Guides, as on every other page of the site. The tools are in
+   English only; the labels follow the page language so the bar reads as
+   one language. On a narrow phone the links take their own row under the
+   wordmark rather than squeezing the language switch. */
+.top__nav { display: flex; align-items: center; gap: 2px; margin-right: auto; margin-left: 8px; }
+.top__nav a {
+  display: inline-flex; align-items: center;
+  min-height: 44px; padding: 0 12px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 999px;
+}
+.top__nav a:hover { color: var(--ink); background: var(--card); }
+@media (max-width: 520px) {
+  .top { flex-wrap: wrap; row-gap: 0; }
+  .top__nav { order: 3; width: 100%; margin: 0 0 -6px -12px; }
+  .top__nav a { min-height: 40px; }
+}
+
 /* On a phone the header shows the language switch and nothing else: the
    call to action down by the thumb is already there, and three things in
    a 375px bar wrap the button onto two lines. */
