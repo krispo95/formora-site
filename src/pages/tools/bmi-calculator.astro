@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppStoreCta from '../../components/AppStoreCta.astro';
+import Related from '../../components/Related.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import CalcShell from '../../components/calc/CalcShell.astro';
+import Length from '../../components/calc/Length.astro';
+import { tool, toolPath } from '../../content/tools';
+import { href } from '../../content/site';
+
+const entry = tool('T14');
+const path = toolPath(entry);
+const faq = [
+  { q: 'Is BMI accurate for muscular people?', a: 'Less so. BMI cannot tell muscle from fat, so it can read high for people with a lot of muscle; NICE advises interpreting it with caution for them and for people over 65.' },
+  { q: 'Can I use it for my child?', a: 'No. Adult classes do not apply to children and teens, who are assessed with BMI-for-age percentiles.' },
+  { q: 'Is my data sent anywhere?', a: 'No. The calculation runs in your browser; nothing is uploaded or stored.' },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: entry.title,
+  url: new URL(`${import.meta.env.BASE_URL}${path}`, Astro.site).href,
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Any (web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Formora' },
+}];
+---
+<Base
+  title="BMI Calculator for Adults: kg/m², With the Working Shown"
+  description={entry.summary}
+  path={path}
+  pageType="tool"
+  crumbs={[{ name: 'Tools', path: 'tools/' }, { name: entry.title, path }]}
+  jsonLd={jsonLd}
+  campaign="site_tool_t14_header"
+>
+  <div data-tool-id={entry.id} data-calculator="bmi">
+    <h1>{entry.title}</h1>
+    <p class="intro">Body mass index from your weight and height, with the formula, the WHO classes for adults and what BMI does not tell you. No goal weights, nothing stored.</p>
+    <CalcShell title={entry.title}>
+      <label class="field"><span class="field__label">Weight (<span data-mass-unit>kg</span>)</span><input class="input input--num" inputmode="decimal" autocomplete="off" data-in="weight"></label>
+      <Length name="height" label="Height" />
+      <fieldset class="field">
+        <legend class="field__label">Thresholds</legend>
+        <label class="check"><input type="checkbox" data-lower-thresholds> Use NICE’s lower thresholds for people of South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean family background</label>
+      </fieldset>
+    </CalcShell>
+
+    <AppStoreCta campaign="site_tool_t14" placement="after_result" line="Formora tracks your weight trend on your iPhone next to your waist and other measurements — numbers that BMI alone can’t show." hidden />
+
+    <section class="prose">
+      <h2>The formula</h2>
+      <p>BMI = weight in kilograms ÷ (height in metres)². Pounds and inches are converted first, so 64 kg at 1.60 m is 25.0 whichever units you use.</p>
+      <h2>The classes</h2>
+      <ul>
+        <li>Under 18.5: underweight</li>
+        <li>18.5 to 24.9: normal range</li>
+        <li>25 to 29.9: overweight (pre-obese)</li>
+        <li>30 to 34.9, 35 to 39.9, 40 or more: obesity classes I, II and III</li>
+      </ul>
+      <p>These are WHO’s adult classes, the same for both sexes and all adult ages; the CDC uses them from age 20, and children and teens are assessed with BMI-for-age percentiles instead. NICE uses lower thresholds — overweight from 23, obesity from 27.5 — for people of South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean family background, and advises caution with a lot of muscle and over 65.</p>
+      <h2>What BMI can’t tell you</h2>
+      <p>BMI is a screening number. It does not measure body fat and cannot tell fat, muscle and bone apart, and it says nothing about where fat is carried — which is why NICE pairs it with the <a href={href('tools/waist-to-height-ratio-calculator/')}>waist-to-height ratio</a>. It is not a diagnosis, and this page sets no target weight.</p>
+    </section>
+
+    <Faq items={faq} />
+
+    <Related links={[
+  { path: 'tools/waist-to-height-ratio-calculator/', title: 'Waist-to-Height Ratio Calculator', note: 'Where the weight is carried, which BMI misses.' },
+  { path: 'tools/weight-trend-calculator/', title: 'Weight Trend Calculator', note: 'The trend under your daily weigh-ins.' },
+]} />
+
+    <Sources ids={['who-trs-894', 'cdc-adult-bmi', 'cdc-about-bmi', 'nice-ng246']} />
+
+    <AppStoreCta campaign="site_tool_t14_footer" placement="page_footer" line="Weight, measurements and progress photos in one private place on your iPhone." />
+  </div>
+</Base>
+
+<script>
+  import { mountCalculator, type CalculatorKind } from '../../components/tools/calculator';
+  const root = document.querySelector<HTMLElement>('[data-calculator]');
+  if (root) mountCalculator(root, root.dataset.calculator as CalculatorKind);
+</script>

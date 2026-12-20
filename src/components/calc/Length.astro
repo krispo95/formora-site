@@ -1,0 +1,20 @@
+---
+/** A length field in cm or inches; `height` also gets feet + inches for US units. */
+interface Props { name: 'waist' | 'hip' | 'neck' | 'height'; label: string; hint?: string; hidden?: boolean }
+const { name, label, hint, hidden } = Astro.props;
+---
+{name === 'height' ? (
+  <div class="calc__height">
+    <label class="field" data-metric-only><span class="field__label">{label} (cm)</span><input class="input input--num" inputmode="decimal" autocomplete="off" data-in="height-cm"></label>
+    <div class="calc__ftin" data-us-only hidden>
+      <label class="field"><span class="field__label">{label} (ft)</span><input class="input input--num" inputmode="numeric" autocomplete="off" data-in="height-ft"></label>
+      <label class="field"><span class="field__label">(in)</span><input class="input input--num" inputmode="decimal" autocomplete="off" data-in="height-in"></label>
+    </div>
+  </div>
+) : (
+  <label class="field" data-hip-row={name === 'hip' ? '' : undefined} hidden={hidden}>
+    <span class="field__label"><span data-waist-label={name === 'waist' ? '' : undefined}>{label}</span> (<span data-len-unit>cm</span>)</span>
+    <input class="input input--num" inputmode="decimal" autocomplete="off" data-in={name}>
+    {hint && <span class="field__hint">{hint}</span>}
+  </label>
+)}

@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppStoreCta from '../../components/AppStoreCta.astro';
+import Related from '../../components/Related.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import CalcShell from '../../components/calc/CalcShell.astro';
+import Length from '../../components/calc/Length.astro';
+import { tool, toolPath } from '../../content/tools';
+import { href } from '../../content/site';
+
+const entry = tool('T12');
+const path = toolPath(entry);
+const faq = [
+  { q: 'What is a good waist-to-height ratio?', a: 'NICE describes 0.4 to 0.49 as healthy central adiposity for adults with a BMI under 35. It names no band below 0.4.' },
+  { q: 'Does it work for children?', a: 'This calculator is for adults. NICE also uses the ratio from age 5, but this page is not set up or worded for children.' },
+  { q: 'Is my data sent anywhere?', a: 'No. The calculation runs in your browser; nothing is uploaded or stored.' },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: entry.title,
+  url: new URL(`${import.meta.env.BASE_URL}${path}`, Astro.site).href,
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Any (web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Formora' },
+}];
+---
+<Base
+  title="Waist-to-Height Ratio Calculator, With NICE’s Bands"
+  description={entry.summary}
+  path={path}
+  pageType="tool"
+  crumbs={[{ name: 'Tools', path: 'tools/' }, { name: entry.title, path }]}
+  jsonLd={jsonLd}
+  campaign="site_tool_t12_header"
+>
+  <div data-tool-id={entry.id} data-calculator="whtr">
+    <h1>{entry.title}</h1>
+    <p class="intro">Divide your waist by your height and see where the ratio sits in the bands NICE uses for adults — with the working shown and nothing stored.</p>
+    <CalcShell title={entry.title}>
+      <Length name="waist" label="Waist" hint="Midway between the bottom of your ribs and the top of your hips, after breathing out naturally." />
+      <Length name="height" label="Height" />
+    </CalcShell>
+
+    <AppStoreCta campaign="site_tool_t12" placement="after_result" line="Formora keeps every waist measurement with its date on your iPhone, so you can watch the ratio over months." hidden />
+
+    <section class="prose">
+      <h2>How it is measured</h2>
+      <p>NICE’s method: find the bottom of your ribs and the top of your hips, and measure around your middle midway between them — often just above the belly button — after breathing out naturally. Use the same unit for waist and height.</p>
+      <h2>The bands</h2>
+      <ul>
+        <li><strong>0.4 to 0.49:</strong> healthy central adiposity, no increased health risk.</li>
+        <li><strong>0.5 to 0.59:</strong> increased health risk.</li>
+        <li><strong>0.6 or more:</strong> high — further increased health risk.</li>
+      </ul>
+      <p>These are NICE’s bands for adults with a BMI under 35, for all sexes and ethnicities and including people with a lot of muscle; above a BMI of 35 the ratio is almost always high and less useful. NICE names no band below 0.4, so none is shown there. NICE’s short version: keep your waist to less than half your height. This is not a diagnosis — it is one number, best watched over time. See <a href={href('guides/measure-your-waist/')}>how to measure your waist consistently</a>.</p>
+    </section>
+
+    <Faq items={faq} />
+
+    <Related links={[
+  { path: 'tools/waist-to-hip-ratio-calculator/', title: 'Waist-to-Hip Ratio Calculator', note: 'Waist against hips instead of height.' },
+  { path: 'guides/measure-your-waist/', title: 'How to Measure Your Waist Consistently', note: 'The few rules that make the number comparable.' },
+]} />
+
+    <Sources ids={['nice-ng246']} />
+
+    <AppStoreCta campaign="site_tool_t12_footer" placement="page_footer" line="Weight, measurements and progress photos in one private place on your iPhone." />
+  </div>
+</Base>
+
+<script>
+  import { mountCalculator, type CalculatorKind } from '../../components/tools/calculator';
+  const root = document.querySelector<HTMLElement>('[data-calculator]');
+  if (root) mountCalculator(root, root.dataset.calculator as CalculatorKind);
+</script>

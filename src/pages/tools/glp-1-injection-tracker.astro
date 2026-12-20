@@ -1,0 +1,169 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppStoreCta from '../../components/AppStoreCta.astro';
+import Related from '../../components/Related.astro';
+import Faq from '../../components/Faq.astro';
+import { tool, toolPath } from '../../content/tools';
+import { DOSE_UNITS, SITES, NAME_MAX, NOTE_MAX } from '../../lib/glp1/log';
+import { href } from '../../content/site';
+
+const entry = tool('T10');
+const path = toolPath(entry);
+const faq = [
+  {
+    q: 'Does it tell me what dose to take?',
+    a: 'No. It records what you injected, exactly as you type it. It does not suggest, calculate, convert or check doses, plan a schedule or say what to do about a missed dose. Your prescriber’s instructions are what count.',
+  },
+  {
+    q: 'Which dose should I enter?',
+    a: 'The dose you injected, in the unit on your prescription — for most GLP-1 pens that is milligrams. A multi-dose pen’s label shows the total in the pen (for example “2 mg/3 mL”), which is not the dose of one injection.',
+  },
+  {
+    q: 'Is my log sent anywhere?',
+    a: 'No. It stays in this browser tab, and on this device only if you tick “Remember on this device”. Nothing is uploaded, there is no account, and this page sends no analytics at all.',
+  },
+  {
+    q: 'Can I show it to my doctor?',
+    a: 'Yes — print it, or download the CSV. The printout lists the entries exactly as you typed them.',
+  },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: entry.title,
+  url: new URL(`${import.meta.env.BASE_URL}${path}`, Astro.site).href,
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Any (web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Formora' },
+}];
+---
+<Base
+  title="GLP-1 Injection Log: A Private, Printable Record of Your Doses"
+  description={entry.summary}
+  path={path}
+  pageType="tool"
+  crumbs={[{ name: 'Tools', path: 'tools/' }, { name: entry.title, path }]}
+  jsonLd={jsonLd}
+  campaign="site_tool_t10_header"
+>
+  <div data-tool-id={entry.id} data-glp1-log>
+    <h1>{entry.title}</h1>
+    <p class="intro">Write down each injection you take — the date, the dose and its unit, where you injected — and print the log or save it as a CSV. Private: it runs in your browser and nothing is uploaded.</p>
+    <p class="gl-notice"><strong>A record, not advice.</strong> This log keeps what you type. It does not suggest, calculate or convert doses, plan a schedule, or replace your prescriber’s instructions.</p>
+
+    <form class="tool card" data-form novalidate aria-labelledby="gl-form-title">
+      <h2 class="tr-h" id="gl-form-title">Add an injection</h2>
+      <div class="gl-grid">
+        <label class="field"><span class="field__label">Date</span><input class="input" type="date" data-field="date" required></label>
+        <label class="field"><span class="field__label">Time (optional)</span><input class="input" type="time" data-field="time"></label>
+        <label class="field gl-wide"><span class="field__label">Medicine (optional)</span><input class="input" type="text" maxlength={NAME_MAX} autocomplete="off" data-field="medicine"></label>
+        <label class="field"><span class="field__label">Dose injected</span><input class="input input--num" inputmode="decimal" autocomplete="off" data-field="dose" aria-describedby="gl-dose-hint"></label>
+        <label class="field"><span class="field__label">Unit</span>
+          <select class="select" data-field="unit">
+            <option value="">Choose…</option>
+            {DOSE_UNITS.map((u) => <option value={u}>{u}</option>)}
+          </select>
+        </label>
+        <label class="field"><span class="field__label">Site (optional)</span>
+          <select class="select" data-field="site">
+            <option value="">—</option>
+            {SITES.map((s) => <option value={s}>{s}</option>)}
+          </select>
+        </label>
+        <label class="field gl-wide"><span class="field__label">Note (optional)</span><input class="input" type="text" maxlength={NOTE_MAX} autocomplete="off" data-field="note"></label>
+      </div>
+      <p class="field__hint" id="gl-dose-hint">The dose you injected, as on your prescription or the pen’s dose counter — a multi-dose pen’s label shows what is in the whole pen, not one dose. Nothing is converted between units.</p>
+      <p class="error" data-form-error role="alert" hidden></p>
+      <div class="btn-row">
+        <button type="submit" class="btn" data-submit>Add to log</button>
+        <button type="button" class="btn--quiet" data-action="cancel-edit" hidden>Cancel</button>
+      </div>
+      <p class="tr-status" data-status role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="result card" aria-labelledby="gl-log-title" data-print-log>
+      <div class="mc-head">
+        <h2 class="tr-h" id="gl-log-title">Your log</h2>
+        <span class="gl-print-only">Printed <span data-print-date></span> · <span data-print-count></span></span>
+      </div>
+      <p class="tr-empty" data-empty>No injections logged yet.</p>
+      <div class="table-wrap" data-history hidden>
+        <table class="data-table gl-table stack-table">
+          <thead><tr><th scope="col">Date</th><th scope="col">Medicine</th><th scope="col">Dose</th><th scope="col">Site</th><th scope="col">Note</th><th scope="col" class="gl-noprint"><span class="visually-hidden">Actions</span></th></tr></thead>
+          <tbody data-rows></tbody>
+        </table>
+      </div>
+      <p class="gl-print-only gl-print-note">Entries as typed by the person keeping this log. Not a prescription or medical record.</p>
+      <div class="btn-row gl-noprint">
+        <button type="button" class="btn--quiet" data-action="print" data-needs-entries disabled>Print the log</button>
+        <button type="button" class="btn--quiet" data-action="csv" data-needs-entries disabled>Download CSV</button>
+      </div>
+    </section>
+
+    <section class="card tool" aria-labelledby="gl-weight-title">
+      <div class="mc-head">
+        <h2 class="tr-h" id="gl-weight-title">Weight (optional)</h2>
+        <div class="segmented" role="group" aria-label="Units">
+          <button type="button" data-units="metric" aria-pressed="true">kg</button>
+          <button type="button" data-units="us" aria-pressed="false">lb</button>
+        </div>
+      </div>
+      <p class="field__hint">If you like, keep your weight here too. The chart marks injection days along the bottom; it does not say what caused any change.</p>
+      <form class="wt-add" data-weight-form novalidate>
+        <label class="field"><span class="field__label">Date</span><input class="input" type="date" data-weight-date></label>
+        <label class="field"><span class="field__label">Weight (<span data-unit-label>kg</span>)</span><input class="input input--num" inputmode="decimal" autocomplete="off" data-weight></label>
+        <button type="submit" class="btn">Add</button>
+      </form>
+      <p class="error" data-weight-error role="alert" hidden>Pick a date and enter a weight within a plausible range for an adult.</p>
+      <div class="tr-chart" data-weight-chart></div>
+      <p class="field__hint" data-weight-chart-note hidden>Small marks along the bottom are injection days.</p>
+      <details class="wt-readings">
+        <summary>Weights (<span data-weight-count>0</span>)</summary>
+        <ul class="cy-list" data-weight-list></ul>
+      </details>
+      <div class="btn-row"><button type="button" class="btn--quiet" data-action="weights-csv" data-needs-entries disabled>Download weights CSV</button></div>
+    </section>
+
+    <section class="card tool" aria-labelledby="gl-keep-title">
+      <h2 class="tr-h" id="gl-keep-title">Keep on this device</h2>
+      <p class="gl-warning"><strong>On a shared computer, leave this off.</strong> Anyone who uses this browser will be able to open the log, and it shows what medicine you take.</p>
+      <label class="check"><input type="checkbox" data-remember> Remember on this device</label>
+      <p class="field__hint">Off by default: closing the tab clears the log. When on, it is kept in this browser on this device only — there is no sync and no account, and clearing the browser’s data deletes it. Turning it off deletes what was kept.</p>
+      <div class="btn-row"><button type="button" class="btn--quiet" data-action="clear" data-needs-entries disabled>Delete the whole log</button></div>
+      <div class="tr-clash" data-confirm-clear hidden>
+        <p>Delete every injection and weight in this log? This can’t be undone.</p>
+        <div class="btn-row">
+          <button type="button" class="btn--quiet tr-danger" data-action="confirm-clear">Yes, delete everything</button>
+          <button type="button" class="btn--quiet" data-action="cancel-clear">Keep my log</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2>What this log is for</h2>
+      <p>A plain record you control: which day you injected, how much, and where — useful for remembering whether this week’s dose is done, for rotating sites, and for showing your history to your doctor. Some pen instructions come with a paper calendar or table for the same reason.</p>
+      <p>It doesn’t know about medicines, schedules or doses, and it never will: there are no suggestions, reminders, conversions between mg, mL and units, or estimates of how much medicine is active. For anything about your treatment — including a missed dose — follow your prescriber and the instructions that came with your medicine. <a href={href('guides/glp-1-progress-tracking/')}>Tracking progress beyond the scale on GLP-1</a> covers what else is worth measuring.</p>
+    </section>
+
+    <Faq items={faq} />
+
+    <Related links={[
+      { path: 'guides/glp-1-progress-tracking/', title: 'Tracking Progress Beyond the Scale on GLP-1', note: 'Waist, measurements and photos alongside weight.' },
+      { path: 'tools/body-measurement-tracker/', title: 'Body Measurement Tracker', note: 'Your waist and other measurements over time.' },
+    ]} />
+
+    <AppStoreCta
+      campaign="site_tool_t10_footer"
+      placement="page_footer"
+      line="Formora keeps your GLP-1 dose history on your iPhone next to your weight, measurements and photos — no account."
+    />
+  </div>
+</Base>
+
+<script>
+  import { mountGlp1Log } from '../../components/tools/glp1-log';
+  const root = document.querySelector<HTMLElement>('[data-glp1-log]');
+  if (root) mountGlp1Log(root);
+</script>

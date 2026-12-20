@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { liveTools, toolPath } from '../content/tools';
 import { GUIDES, guidePath } from '../content/guides';
+import { COMPARISONS, CHECKED } from '../content/compare';
 
 /**
  * Canonical URLs only. `lastmod` is given where the page records a real
@@ -16,6 +17,8 @@ export const GET: APIRoute = ({ site }) => {
     ...liveTools().map((t) => ({ loc: url(toolPath(t)) })),
     { loc: url('guides/') },
     ...GUIDES.map((g) => ({ loc: url(guidePath(g)), lastmod: g.updated })),
+    { loc: url('compare/') },
+    ...COMPARISONS.map((c) => ({ loc: url(`compare/${c.slug}/`), lastmod: CHECKED })),
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

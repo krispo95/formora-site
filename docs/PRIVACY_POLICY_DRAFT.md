@@ -27,6 +27,11 @@ Trend Calculator and the Apple Health Data Analyzer — run entirely in your web
   the option is on), so they are there next time. They are not uploaded or
   synced. Turning the option off, or using "Delete all entries", deletes
   them; clearing your browser's data deletes them too.
+- **The GLP-1 Injection Log can be kept on your device, if you ask.** Like
+  the tracker, it has a "Remember on this device" option, off by default,
+  that saves the log in your browser's storage on that device only. Turning
+  it off, or deleting the log, removes it. The cycle tracker and the
+  injection log send no usage statistics of any kind.
 - **Apple Health exports are read on your device.** The Apple Health Data
   Analyzer opens the file you choose inside your browser. It reads only
   weight, waist, body fat, step and workout records — keeping their date,

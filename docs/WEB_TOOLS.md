@@ -58,7 +58,12 @@ Node 24 (`.nvmrc`); Astro 7 needs ≥ 22.12.
 | T06 | `/tools/weight-trend-calculator/` | **Built** | Manual entry, CSV import (several readings a day allowed and averaged), sample, "use weights from my tracker" when T05 remembers. Daily means → trailing 7-day mean over weighed days only (≥3 of 7), optional 14 (≥7) and 30 (≥15); lines break where a window is short. Trend claim only between two 7-day points ≥7 days apart. Monthly mean/days/min/max, coverage, longest gap, kg/lb, results CSV. No forecast, no calories. |
 | T07 | `/tools/body-progress-analyzer/` | **Built** | "Formora Noticed" rule engine, no model: `src/lib/noticed/` (`rules.ts` pure functions → `{id, templateId, facts, period, limitations, priority}`; `templates.ts` the only English). Two-dates mode or CSV history (with optional `steps`, `workouts_count`, `workout_minutes`) or tracker entries. Main insight + ≤3 more, evidence cards with dates, values, observation counts and a sparkline, "what this can't tell you". PNG report (preview = download) and one-page PDF, copy text. |
 | T08 | `/tools/apple-health-data-analyzer/` | **Built** | Health `export.zip` / the XML inside / CSV. Reads in a Web Worker, streaming, with progress and Cancel. Keeps 5 kinds only (BodyMass, WaistCircumference, BodyFatPercentage, StepCount, Workout); preview of kept/skipped/units/sources/period; choose kinds; steps from one chosen source. Reuses T06's trend view and T07's insights. Cleaned daily CSV (no device names or times). |
-| T09–T14 | — | Planned | Stage 4. No page, no hub card, no sitemap entry until built. |
+| T09 | `/tools/period-weight-tracker/` | **Built** | Weigh-ins + recorded period starts (manual or CSV with `period_start`). Day 1 = a recorded start; a cycle closes at the next start; nothing before the first start gets a day. Overlay of the last 3/6 complete cycles (gaps stay gaps), timeline with start marks, cycle table, day-by-day comparison relative to each cycle's own mean only with ≥ 2 complete cycles of ≥ 5 weigh-ins; warnings for duplicates, < 2 cycles, lengths differing > 7 days, sparse cycles. "Observed patterns, not a medical assessment." No ovulation/fertility/prediction. Memory only, CSV export, no analytics. |
+| T10 | `/tools/glp-1-injection-tracker/` | **Built** | Date, optional time, optional medicine name (≤ 40), dose as typed + unit chosen (mg / mcg / units / mL — never converted), optional site and note (≤ 140). Edit, delete with undo, print view, CSV (free text defused). Optional weight list with a chart that only marks injection days. Opt-in "Remember on this device" with a shared-device warning (`src/lib/storage/opt-in.ts`, DB `formora-glp1-log`). No doses, schedules, missed-dose handling or estimates; no analytics. |
+| T11 | `/tools/waist-to-hip-ratio-calculator/` | **Built** | waist ÷ hip; WHO protocol for both sites; optional comparison with 0.90 / 0.85 shown as values *attributed to* WHO (Annex A), since the consultation set no cut-offs. |
+| T12 | `/tools/waist-to-height-ratio-calculator/` | **Built** | waist ÷ height; NICE NG246 1.9.14 bands for adults with BMI < 35; nothing named below 0.4. |
+| T13 | `/tools/body-fat-calculator/` | **Built** | US Navy (Hodgdon & Beckett 1984) in the DoDI 1308.3 inch form — the same as the app. Equation chosen explicitly (with an opt-out that gives no estimate); SEE 3.5 / 3.7 points shown; no bands (no source defines civilian ranges); results outside 2–60% withheld, never clamped. |
+| T14 | `/tools/bmi-calculator/` | **Built** | kg/m²; WHO TRS 894 classes; CDC scope (adults 20+); optional NICE lower thresholds (23 / 27.5); limitations; no target weight. |
 
 Guides live: take-progress-photos, compare-progress-pictures (stage 1);
 measure-your-waist, how-often-take-body-measurements,
@@ -69,6 +74,35 @@ guides list their sources at the end (`Sources.astro`), each claim linked to
 the document it rests on; sources were opened and checked on 20 Dec 2026.
 Claims the check could not support were dropped — notably "salt makes the
 scale go up" (a controlled study found no body-mass gain from high salt).
+
+Stage-4 guides: weight-fluctuations-before-period, weighing-and-menstrual-cycle,
+glp-1-progress-tracking. All 14 guides from the spec are live.
+
+### Compare pages
+
+`/compare/` with formora-vs-remeasure, formora-vs-happy-scale,
+formora-vs-methreesixty (`src/content/compare.ts`, one route). Facts from the
+US App Store listings and the developers' sites, checked 2026-12-20; "Not
+stated" where neither says, never "no"; no logos or screenshots; "We make
+Formora" on every page; a "which one fits" section instead of a verdict.
+Formora's Apple Health row comes from the app's code (`HealthKitSyncService`),
+not the listing, which doesn't mention it. **Check before relying on it:** the
+Formora listing fetched on the day showed version 1.3 notes alongside 3.0.
+
+### Calculator methods
+
+| Tool | Formula | Bands shown | Source |
+| --- | --- | --- | --- |
+| T11 | waist / hip | ≥ 0.90 men, ≥ 0.85 women — only on request, labelled "attributed to WHO" | WHO 2011 report, Annex A Table A1 |
+| T12 | waist / height | 0.4–0.49 / 0.5–0.59 / ≥ 0.6, adults with BMI < 35 | NICE NG246 1.9.14 |
+| T13 | 86.010·log(abd−neck) − 70.041·log(h) + 36.76; 163.205·log(w+hip−neck) − 97.684·log(h) − 78.387 (inches) | none | NHRC 84-11, 84-29; DoDI 1308.3 |
+| T14 | kg / m² | WHO classes; NICE 23 / 27.5 option | WHO TRS 894; CDC; NICE NG246 |
+
+Test vectors (unit tests): 72/96 = 0.75; 72/160 = 0.45; 64 kg / 1.60² = 25.0
+(classed as 25.0, not 24.999…: bands read the value as displayed); Navy man
+70/15/34 in → 17.51%; woman 65/13/28/38 in → 25.93% (hand-checked by the
+source review). The cm "body density" form of the same equations differs by up
+to ~1 point; the inch form is used everywhere so the site and the app agree.
 
 ### Noticed rules (T07)
 
@@ -177,6 +211,15 @@ priority (tested).
 - **T08 CTA** says only what the live app does: it reads weight, waist and
   body fat from Apple Health (`HealthKitSyncService` on `main`). Steps and
   workouts exist only on unmerged app branches, so they are not promised.
+- **T09 and T10 send no analytics at all** (`SILENT_TOOLS`), and their CTAs
+  only name what the app's listing states (cycle phases on charts; GLP-1 dose
+  log).
+- **T10 asks for "the dose you injected"**, not "what's printed on the pen":
+  multi-dose pens print the total contents (e.g. 2 mg/3 mL).
+- **T13 equation choice** is a radio with "I'd rather not choose" (no
+  estimate, pointer to WHtR) instead of a sex field.
+- **Landing header** got Tools / Guides links (translated labels), wrapping
+  under the wordmark on phones.
 - **T15 PDF** embeds the card as a JPEG rather than PDF text, because the
   standard PDF fonts cannot print Cyrillic and nothing is embedded.
 - **Faint text colour** on generated pages is darker than the landing's
@@ -193,6 +236,9 @@ priority (tested).
 - Photos, values, notes and file names stay in memory. Nothing is written to
   localStorage, cookies or the URL (checked in e2e). Photos are released on
   Start over and on leaving the page.
+- T10 has the same opt-in, in its own database `formora-glp1-log` (flag
+  `formora.glp1.remember`), behind a shared-device warning; e2e checks that
+  neither database exists unless opted in, and that unticking deletes it.
 - The one exception is T05's opt-in "Remember on this device": an IndexedDB
   database `formora-tracker` plus the flag `formora.tracker.remember` in
   localStorage, so the database is never opened (or created) for anyone who
@@ -242,10 +288,10 @@ this.
 | --- | --- | --- |
 | Lint | `npm run lint` | clean |
 | Types | `npm run check` | 0 errors |
-| Unit | `npm test` | 97 passed (stage 2 + weight trend incl. 65/66/64 → 65, gaps, leap day, kg = lb; Noticed rules incl. stable+waist, symmetry, two points, insufficient, date mismatch, no activity, activity in period; Health ZIP/XML/CSV sniffing, localised names, XXE, malformed, truncated, depth, zip bomb ×3, encrypted, overlapping step sources, lb/kg, body fat fraction/percent/mix, time zones) |
-| Build | `npm run build` | 23 pages + sitemap + worker |
-| E2E | `npm run e2e` | 340 passed: 85 tests × iPhone 390×844 (WebKit), iPhone 430×932 (WebKit), 768×1024 (Chromium), 1440×900 (Chromium) |
-| Lighthouse 12, mobile | see below | Stage 1: T01 95/100/100/100, T02 and guide 100s. Stage 2: performance 99–100, accessibility 100 after the colour fix, SEO 100, LCP 1.2–1.8 s, CLS 0. Stage 3 (T06, T07, T08, a guide): 99–100 / 100 / 79* / 100, LCP 1.2–2.0 s, CLS 0. Best practices showed 79 only because that run was over plain http on the LAN (`is-on-https`); nothing else failed. |
+| Unit | `npm test` | 115 passed (all of the above + cycle days, duplicate starts, before-first-start, < 2 cycles, relative-to-own-mean comparison without interpolation, length warning, sparse cycles; GLP-1 dose kept as typed, no unit conversion, validation, CSV defusing, stored-data check; WHR/WHtR/BMI/Navy test vectors, boundaries read as displayed, impossible inputs refused) |
+| Build | `npm run build` | 36 pages + sitemap + worker |
+| E2E | `npm run e2e` | 480 passed: 120 tests × iPhone 390×844 (WebKit), iPhone 430×932 (WebKit), 768×1024 (Chromium), 1440×900 (Chromium) |
+| Lighthouse 12, mobile | see below | Stage 1: T01 95/100/100/100, T02 and guide 100s. Stage 2: performance 99–100, accessibility 100 after the colour fix, SEO 100, LCP 1.2–1.8 s, CLS 0. Stage 3 (T06, T07, T08, a guide): 99–100 / 100 / 79* / 100, LCP 1.2–2.0 s, CLS 0. Stage 4 (T09, T10, T13, T14, a compare page, a guide): 99–100 / 100 / 79* / 100, LCP 1.2–1.8 s, CLS 0. Best practices showed 79 only because that run was over plain http on the LAN (`is-on-https`); nothing else failed. |
 
 The e2e suite covers, on top of stage 1: T03 one area at a time from chips,
 figure and keyboard, the men's wording, the full list; T04 portrait → landscape
@@ -270,6 +316,17 @@ cleaned CSV without device names), XXE / non-Health / truncated refused,
 Cancel on a 70 MB file keeps nothing, CSV straight to analysis. All with no
 console errors, no request to another origin, nothing in storage.
 
+Stage 4 e2e: WHR 0.75 with and without the comparison, reset; WHtR 0.45 in cm
+and in ft/in; BMI 25.0 and an implausible height refused; body fat refuses
+without an equation, then 25.9% for the women's vector in inches, and an
+impossible neck withholds the result; T09 sample overlay (4 cycles), label,
+CSV import with a duplicate start, one complete cycle only shown, a weigh-in
+before the first start without a day, CSV export; T10 unit required, dose
+kept as typed ("0,25" → 0.25 mg), edit, delete + undo, print view, CSV,
+remember across reload and forgetting on untick; compare pages' 14 rows,
+checked date and App Store sources. Phone-width tables (compare, T10) turn
+into labelled cards below 640 px.
+
 **Not done:** a real iPhone (WebKit in Playwright is the engine, not the
 device — memory limits with a 48 MP photo are untested), VoiceOver (only the
 accessibility tree and keyboard), printing on paper, Android Chrome on a
@@ -288,11 +345,11 @@ To look at the build on a phone on the same Wi-Fi:
 npm run build && node scripts/serve-dist.mjs 4340 "$(ipconfig getifaddr en0)"
 ```
 
-## Switching Pages to the build (needs the owner)
+## Publishing (done 20 Dec 2026)
 
-Today Pages publishes the `main` branch as it is. After this branch is merged,
-`main` has no `index.html` at its root, so **merging first would take the live
-page down.** Order:
+Pages now builds from GitHub Actions (switched on 20 Dec 2026, with the
+owner's go-ahead); every push to `main` runs the Deploy workflow. The order
+that was followed, kept for reference:
 
 1. GitHub → formora-site → Settings → Pages → Build and deployment → Source:
    **GitHub Actions**.

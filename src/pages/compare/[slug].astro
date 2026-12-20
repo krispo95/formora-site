@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppStoreCta from '../../components/AppStoreCta.astro';
+import Related from '../../components/Related.astro';
+import { COMPARISONS, CRITERIA, CHECKED, FORMORA, type Comparison } from '../../content/compare';
+import { formatDate, parseCalendarDate } from '../../lib/dates';
+
+export function getStaticPaths() {
+  return COMPARISONS.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+interface Props { c: Comparison }
+const { c } = Astro.props;
+const path = `compare/${c.slug}/`;
+const otherShort = c.other.name.split(':')[0]!;
+const title = `Formora vs ${otherShort}`;
+const checked = formatDate(parseCalendarDate(CHECKED)!);
+const campaign = `site_compare_${c.slug.replace('formora-vs-', '').replace(/-/g, '_')}`;
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  dateModified: CHECKED,
+  author: { '@type': 'Organization', name: 'Formora' },
+  publisher: { '@type': 'Organization', name: 'Formora' },
+  mainEntityOfPage: new URL(`${import.meta.env.BASE_URL}${path}`, Astro.site).href,
+}];
+---
+<Base
+  title={`${title}: What Each App Does (Checked ${checked})`}
+  description={c.intro}
+  path={path}
+  pageType="compare"
+  crumbs={[{ name: 'Compare', path: 'compare/' }, { name: title, path }]}
+  jsonLd={jsonLd}
+  campaign={campaign}
+>
+  <article class="prose compare">
+    <h1>{title}</h1>
+    <p class="updated">Checked <time datetime={CHECKED}>{checked}</time> on the US App Store and the developers’ own sites. We make Formora.</p>
+    <p>{c.intro}</p>
+
+    <h2>Side by side</h2>
+    <p class="field__hint">“Not stated” means neither the App Store listing nor the developer’s site mentions it — the app may still do it. Prices and features change; check the listings before you choose.</p>
+    <div class="table-wrap">
+      <table class="data-table compare__table stack-table">
+        <thead><tr><th scope="col"><span class="visually-hidden">Criterion</span></th><th scope="col">Formora</th><th scope="col">{otherShort}</th></tr></thead>
+        <tbody>
+          {CRITERIA.map((k) => (
+            <tr>
+              <th scope="row">{k.label}</th>
+              <td data-label="Formora">{FORMORA.facts[k.id]}</td>
+              <td data-label={otherShort} class={c.other.facts[k.id] === 'Not stated' ? 'compare__ns' : undefined}>{c.other.facts[k.id]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Which one fits</h2>
+    <ul>
+      <li>{c.whoFor.other}</li>
+      <li>{c.whoFor.formora}</li>
+    </ul>
+    <p>Neither is a verdict: the right app is the one whose way of tracking you will keep up.</p>
+
+    <h2>Where these facts come from</h2>
+    <ul class="compare__sources">
+      <li>{c.other.name}: <a href={c.other.store} rel="noopener">US App Store listing</a>{c.other.site && <>, <a href={c.other.site} rel="noopener">developer’s site</a></>} — {c.other.developer}.</li>
+      <li>Formora: <a href={FORMORA.store} rel="noopener">US App Store listing</a> and the app itself.</li>
+    </ul>
+    <p class="field__hint">App names belong to their developers. This page is not affiliated with or endorsed by them. Spotted something out of date? Write to krispo.dev@gmail.com.</p>
+  </article>
+
+  <Related links={[
+    { path: 'tools/', title: 'Free body progress tools', note: 'Try the measurement, photo and trend tools in your browser.' },
+    { path: 'compare/', title: 'All comparisons', note: 'Formora next to other body-tracking apps.' },
+  ]} />
+  <AppStoreCta campaign={campaign} placement="page_footer" line="Measurements, progress photos, cycle and GLP-1 context in one private place on your iPhone." />
+</Base>

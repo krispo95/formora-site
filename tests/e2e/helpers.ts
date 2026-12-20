@@ -45,6 +45,7 @@ export async function expectNoSecretsInStorage(page: Page): Promise<void> {
     databases: indexedDB.databases ? (await indexedDB.databases()).map((d) => d.name) : [],
   }));
   expect(dump).not.toContain('formora-tracker');
+  expect(dump).not.toContain('formora-glp1-log');
   for (const s of ['SECRETNOTE-7731', 'SECRET-PHOTO-9f3k', '77.77']) expect(dump).not.toContain(s);
 }
 

@@ -7,11 +7,13 @@ const groups = [
   { id: 'photos', title: 'Photos and cards' },
   { id: 'measurements', title: 'Measurements' },
   { id: 'trends', title: 'Weight trends and analysis' },
+  { id: 'calculators', title: 'Calculators' },
+  { id: 'logs', title: 'Private logs' },
 ].map((g) => ({ ...g, tools: tools.filter((t) => t.category === g.id) })).filter((g) => g.tools.length);
 ---
 <Base
   title="Free Body Progress Tools"
-  description="Free, private tools for tracking body progress: before-and-after photos, measuring guides and charts, a measurement tracker, a weight trend calculator and an Apple Health analyzer — in your browser, with nothing uploaded."
+  description="Free, private tools for tracking body progress: before-and-after photos, measuring guides and charts, a measurement tracker, a weight trend calculator, an Apple Health analyzer, body calculators and private cycle and GLP-1 logs — in your browser, with nothing uploaded."
   path="tools/"
   pageType="hub"
   crumbs={[{ name: 'Tools', path: 'tools/' }]}

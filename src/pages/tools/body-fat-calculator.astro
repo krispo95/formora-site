@@ -1,0 +1,89 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppStoreCta from '../../components/AppStoreCta.astro';
+import Related from '../../components/Related.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import CalcShell from '../../components/calc/CalcShell.astro';
+import Length from '../../components/calc/Length.astro';
+import { tool, toolPath } from '../../content/tools';
+import { href } from '../../content/site';
+import { NAVY_SEE } from '../../lib/calculations/body';
+const entry = tool('T13');
+const path = toolPath(entry);
+const faq = [
+  { q: 'Why does it ask which equation to use?', a: 'The method has one equation fitted to men and another to women, with different measurements. The page doesn’t guess; you can also choose not to pick one, in which case no estimate is made.' },
+  { q: 'How accurate is it?', a: `In the original studies the typical error against underwater weighing was about ${NAVY_SEE.male} percentage points for men and ${NAVY_SEE.female} for women.` },
+  { q: 'Is my data sent anywhere?', a: 'No. The calculation runs in your browser; nothing is uploaded or stored.' },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: entry.title,
+  url: new URL(`${import.meta.env.BASE_URL}${path}`, Astro.site).href,
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Any (web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Formora' },
+}];
+---
+<Base
+  title="Body Fat Calculator (US Navy Tape Method): An Estimate From Measurements"
+  description={entry.summary}
+  path={path}
+  pageType="tool"
+  crumbs={[{ name: 'Tools', path: 'tools/' }, { name: entry.title, path }]}
+  jsonLd={jsonLd}
+  campaign="site_tool_t13_header"
+>
+  <div data-tool-id={entry.id} data-calculator="bodyfat">
+    <h1>{entry.title}</h1>
+    <p class="intro">An estimate of body fat percentage from a tape measure and your height, using the US Navy circumference equations — with the equation, its error and its limits on the page.</p>
+    <CalcShell title={entry.title}>
+      <fieldset class="field">
+        <legend class="field__label">Equation</legend>
+        <label class="check"><input type="radio" name="bf-equation" value="male"> Men’s equation — neck, abdomen, height</label>
+        <label class="check"><input type="radio" name="bf-equation" value="female"> Women’s equation — neck, waist, hips, height</label>
+        <label class="check"><input type="radio" name="bf-equation" value="" checked> I’d rather not choose</label>
+        <span class="field__hint">The two equations were fitted separately to men and to women and use different measurements, so one has to be picked to get an estimate. If you’d rather not, the <a href={href('tools/waist-to-height-ratio-calculator/')}>waist-to-height ratio</a> needs neither.</span>
+      </fieldset>
+      <Length name="height" label="Height" />
+      <Length name="neck" label="Neck" hint="Just below the larynx (Adam’s apple)." />
+      <Length name="waist" label="Abdomen, at the navel" />
+      <Length name="hip" label="Hips" hint="At the greatest protrusion of the buttocks." hidden />
+    </CalcShell>
+
+    <AppStoreCta campaign="site_tool_t13" placement="after_result" line="Formora estimates body fat with the same equations from the measurements you already log on your iPhone, and keeps the history." hidden />
+
+    <section class="prose">
+      <h2>The equations</h2>
+      <p>Measurements are converted to inches and put into the Hodgdon &amp; Beckett equations in the form DoD Instruction 1308.3 gives:</p>
+      <ul>
+        <li><strong>Men:</strong> 86.010 × log10(abdomen − neck) − 70.041 × log10(height) + 36.76</li>
+        <li><strong>Women:</strong> 163.205 × log10(waist + hips − neck) − 97.684 × log10(height) − 78.387</li>
+      </ul>
+      <p>Where the tape goes: neck just below the larynx; for men the abdomen at the navel; for women the waist at its narrowest, about midway between the navel and the bottom of the breastbone, and the hips at the greatest protrusion of the buttocks.</p>
+      <h2>How good is the estimate?</h2>
+      <p>The equations were developed on US Navy personnel — 602 men aged 18 to 56 and 214 women aged 18 to 44 — and checked against underwater weighing, the reference method of the time. The typical error was about {NAVY_SEE.male} percentage points for men and {NAVY_SEE.female} for women: an estimate of 25% could reasonably be anywhere from the low 20s to the high 20s. For people unlike that population, it may be further off.</p>
+      <p>It is an estimate, not a measurement, and it has no "ideal" — none of the sources behind it defines healthy ranges for the general public, so none is shown. A result the equation was not built to give is withheld rather than squeezed into range. Repeated with the same tape positions, though, it is a reasonable way to see whether things are moving.</p>
+    </section>
+
+    <Faq items={faq} />
+
+    <Related links={[
+  { path: 'tools/body-measurement-guide/', title: 'How to Take Body Measurements', note: 'Neck, waist and hips, step by step.' },
+  { path: 'guides/track-body-recomposition/', title: 'How to Track Body Recomposition Progress', note: 'Why a trend beats a single estimate.' },
+]} />
+
+    <Sources ids={['hodgdon-1984-men', 'hodgdon-1984-women', 'dodi-1308-3']} />
+
+    <AppStoreCta campaign="site_tool_t13_footer" placement="page_footer" line="Weight, measurements and progress photos in one private place on your iPhone." />
+  </div>
+</Base>
+
+<script>
+  import { mountCalculator, type CalculatorKind } from '../../components/tools/calculator';
+  const root = document.querySelector<HTMLElement>('[data-calculator]');
+  if (root) mountCalculator(root, root.dataset.calculator as CalculatorKind);
+</script>

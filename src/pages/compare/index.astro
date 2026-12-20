@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { COMPARISONS, CHECKED } from '../../content/compare';
+import { href } from '../../content/site';
+import { formatDate, parseCalendarDate } from '../../lib/dates';
+const checked = formatDate(parseCalendarDate(CHECKED)!);
+---
+<Base
+  title="Formora Compared With Other Body-Tracking Apps"
+  description="Fact-checked comparisons of Formora with Remeasure, Happy Scale and MeThreeSixty: how each tracks the body, features, platforms, prices and privacy labels."
+  path="compare/"
+  pageType="hub"
+  crumbs={[{ name: 'Compare', path: 'compare/' }]}
+>
+  <h1>Formora compared</h1>
+  <p class="intro">How Formora differs from other body-tracking apps, from their App Store listings and developers’ sites — checked {checked}. We make Formora, so every row says where its facts come from.</p>
+  <ul class="hub-grid">
+    {COMPARISONS.map((c) => (
+      <li class="card">
+        <h2><a href={href(`compare/${c.slug}/`)}>Formora vs {c.other.name.split(':')[0]}</a></h2>
+        <p>{c.intro}</p>
+      </li>
+    ))}
+  </ul>
+</Base>

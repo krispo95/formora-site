@@ -89,6 +89,27 @@ export const GUIDES: readonly GuideEntry[] = [
     updated: '2026-12-20',
     tools: ['T08'],
   },
+  {
+    slug: 'weight-fluctuations-before-period',
+    title: 'Why Does Weight Fluctuate Around My Period?',
+    summary: 'What studies have measured about weight and fluid across the cycle, how big the change usually is, and how to read the scale in that week.',
+    updated: '2026-12-20',
+    tools: ['T09', 'T06'],
+  },
+  {
+    slug: 'weighing-and-menstrual-cycle',
+    title: 'Tracking Weight Across Your Cycle',
+    summary: 'How to log weigh-ins and period starts so cycles can be compared fairly, what cycle day means, and what a pattern can and can’t tell you.',
+    updated: '2026-12-20',
+    tools: ['T09'],
+  },
+  {
+    slug: 'glp-1-progress-tracking',
+    title: 'Tracking Progress Beyond the Scale on GLP-1',
+    summary: 'Why weight is only part of the picture on a GLP-1 medicine, what else is worth measuring, and how to keep a simple, private record.',
+    updated: '2026-12-20',
+    tools: ['T10', 'T07'],
+  },
 ];
 
 export function guidePath(entry: GuideEntry): string {

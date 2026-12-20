@@ -504,3 +504,70 @@ fieldset.field .input[type="date"] { max-width: 14rem; margin: 2px 0 6px 30px; }
 .sources__used, .sources__checked { color: var(--ink-faint); }
 .prose .note { color: var(--ink-soft); font-style: italic; }
 .ha-sub { display: block; font-size: .8rem; font-weight: 400; color: var(--ink-faint); margin-top: 2px; }
+
+/* ── T09 cycle tracker ─────────────────────────────────────────────── */
+.cy-forms { display: grid; gap: 8px 24px; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.cy-forms h3 { margin: 8px 0 0; font-size: 1rem; }
+.cy-start-add { grid-template-columns: 1fr auto; }
+.cy-list { list-style: none; padding: 0; margin: 8px 0 0; max-height: 18rem; overflow: auto; }
+.cy-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 0; border-bottom: 1px solid var(--hairline); }
+.cy-label { margin: 0 0 10px; font-size: .9rem; font-weight: 600; color: var(--ink-faint); }
+.cy-warnings { margin: 6px 0 14px; padding-left: 1.2em; color: var(--ink-soft); }
+.cy-line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.cy-start { stroke: #c0567a; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.cy-key { display: inline-block; width: 18px; height: 0; border-top: 3px solid; }
+.cy-c0 { stroke: #6b45e0; fill: #6b45e0; border-color: #6b45e0; }
+.cy-c1 { stroke: #c27c2c; fill: #c27c2c; border-color: #c27c2c; }
+.cy-c2 { stroke: #2f8f6a; fill: #2f8f6a; border-color: #2f8f6a; }
+.cy-c3 { stroke: #c0567a; fill: #c0567a; border-color: #c0567a; }
+.cy-c4 { stroke: #3d7fc4; fill: #3d7fc4; border-color: #3d7fc4; }
+.cy-c5 { stroke: #8a8a3a; fill: #8a8a3a; border-color: #8a8a3a; }
+.cy-line.cy-c0, .cy-line.cy-c1, .cy-line.cy-c2, .cy-line.cy-c3, .cy-line.cy-c4, .cy-line.cy-c5 { fill: none; }
+
+/* ── T10 injection log ─────────────────────────────────────────────── */
+.gl-notice { background: color-mix(in srgb, var(--accent) 9%, transparent); border-radius: 14px; padding: 12px 16px; max-width: 44rem; }
+.gl-warning { border-left: 4px solid #c0567a; padding: 6px 12px; margin: 4px 0 12px; }
+.gl-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); margin-top: 8px; }
+.gl-wide { grid-column: span 2; }
+@media (max-width: 420px) { .gl-wide { grid-column: 1 / -1; } }
+.gl-actions { white-space: nowrap; }
+.gl-tick { stroke: #c0567a; stroke-width: 2; }
+.gl-print-only { display: none; }
+@media print {
+  html.is-printing-log body * { visibility: hidden; }
+  html.is-printing-log [data-print-log], html.is-printing-log [data-print-log] * { visibility: visible; }
+  html.is-printing-log [data-print-log] { position: absolute; inset: 0 auto auto 0; width: 100%; margin: 0; box-shadow: none; background: #fff; color: #000; }
+  html.is-printing-log .gl-noprint, html.is-printing-log .gl-actions { display: none; }
+  html.is-printing-log .gl-print-only { display: block; font-size: .85rem; }
+  html.is-printing-log .table-wrap { overflow: visible; }
+}
+
+/* ── T11–T14 calculators ───────────────────────────────────────────── */
+.calc__fields { display: grid; gap: 12px 18px; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); margin: 8px 0; align-items: start; }
+.calc__height { display: contents; }
+.calc__ftin { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.calc__fields fieldset { grid-column: 1 / -1; }
+.calc__value { font-size: 2.6rem; font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; }
+.calc__band { border-left: 4px solid var(--accent); padding: 4px 12px; margin: 10px 0; }
+.calc__band-label { font-weight: 600; margin: 0; }
+.calc__band-meaning { margin: 2px 0 0; color: var(--ink-soft); }
+.calc__lines { padding-left: 1.2em; color: var(--ink-soft); }
+
+/* ── Compare pages ─────────────────────────────────────────────────── */
+.compare__table th[scope="row"] { font-weight: 600; min-width: 9rem; }
+.compare__table td, .compare__table th { white-space: normal; text-align: left; vertical-align: top; }
+.compare__table td { min-width: 12rem; }
+.compare__ns { color: var(--ink-faint); font-style: italic; }
+
+/* A table that turns into labelled cards on a phone: each row a block, each
+   cell with its column name before it. Used where cells hold sentences. */
+@media (max-width: 640px) {
+  .stack-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stack-table, .stack-table tbody, .stack-table tr, .stack-table th, .stack-table td { display: block; width: 100%; min-width: 0; }
+  .stack-table tr { padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+  .stack-table th[scope="row"] { padding: 0 0 4px; border: 0; }
+  .stack-table td, .stack-table th { white-space: normal; overflow-wrap: anywhere; }
+  .stack-table td { padding: 2px 0; border: 0; text-align: left; }
+  .stack-table td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; color: var(--ink-soft); }
+  .stack-table td:empty { display: none; }
+}

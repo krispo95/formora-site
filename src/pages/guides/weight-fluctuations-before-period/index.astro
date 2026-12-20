@@ -1,0 +1,45 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import Sources from '../../../components/Sources.astro';
+import { source } from '../../../content/sources';
+import { href } from '../../../content/site';
+const nhs = source('nhs-pms');
+const owh = source('owh-pms');
+const kan = source('kanellakis-2023');
+const white = source('white-2011');
+---
+<Guide
+  slug="weight-fluctuations-before-period"
+  metaTitle="Why Does Weight Fluctuate Around My Period? What Studies Measured"
+  related={[
+    { path: 'tools/period-weight-tracker/', title: 'Weight and Cycle Pattern Tracker', note: 'Your weigh-ins lined up by cycle day, cycle over cycle.' },
+    { path: 'tools/weight-trend-calculator/', title: 'Weight Trend Calculator', note: 'The 7-day average, which smooths a few heavier days.' },
+  ]}
+  ctaLine="Formora can show your cycle phases on your weight chart on your iPhone, so a heavier week has its context."
+>
+  <p>The scale can read a little higher around a period. The short answer is usually water; the longer one is what has actually been measured, and how big the change tends to be.</p>
+
+  <h2>Bloating is a common symptom</h2>
+  <p>Health services list bloating among the common physical symptoms in the days before a period (<a href={nhs.url} rel="noopener">NHS</a>; <a href={owh.url} rel="noopener">Office on Women’s Health</a>). These pages describe it as a symptom; they don’t give a number for how much weight it adds.</p>
+
+  <h2>What studies have measured</h2>
+  <ul>
+    <li>In a study of 42 women weighed twice a week, weight was about <strong>0.45 kg (1 lb)</strong> higher during menstruation than at the study’s comparison point, and the difference was matched by extra fluid outside the body’s cells (<a href={kan.url} rel="noopener">Kanellakis et al., 2023</a>).</li>
+    <li>In 62 women followed for a year (765 cycles), self-rated fluid retention was highest on the <strong>first day of bleeding</strong>, lowest in the middle of the first half of the cycle, with a smaller rise around mid-cycle (<a href={white.url} rel="noopener">White et al., 2011</a>). That study rated how bloated people felt; it did not weigh them.</li>
+  </ul>
+  <p>Put together: a change of a few hundred grams, sometimes more, mostly water, often largest around the start of a period. These are averages from small groups. Your own pattern may be bigger, smaller, or not visible at all.</p>
+
+  <h2>How to read the scale that week</h2>
+  <ul>
+    <li>A heavier reading around the start of a period fits what the studies above found: mostly water, and it moves with the cycle rather than staying.</li>
+    <li>Compare like with like: this cycle’s day 2 with last cycle’s day 2, not with mid-cycle.</li>
+    <li>Look at the trend over several weeks rather than at a single morning — the <a href={href('tools/weight-trend-calculator/')}>weight trend calculator</a> draws it for you.</li>
+  </ul>
+
+  <h2>See your own pattern</h2>
+  <p>The only way to know what your cycle does to your scale is to look at a few cycles of your own numbers. The <a href={href('tools/period-weight-tracker/')}>weight and cycle pattern tracker</a> lines up your weigh-ins by cycle day from the dates you record. <a href={href('guides/weighing-and-menstrual-cycle/')}>Tracking weight across your cycle</a> explains how to log so the comparison is fair.</p>
+
+  <p class="note">This is about reading a bathroom scale, not a medical assessment. If your symptoms or your weight worry you, talk to a doctor.</p>
+
+  <Sources ids={['nhs-pms', 'owh-pms', 'kanellakis-2023', 'white-2011']} />
+</Guide>

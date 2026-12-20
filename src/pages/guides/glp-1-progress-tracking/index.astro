@@ -1,0 +1,47 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import Sources from '../../../components/Sources.astro';
+import { source } from '../../../content/sources';
+import { href } from '../../../content/site';
+const wegovy = source('dailymed-wegovy');
+const zep = source('dailymed-zepbound');
+const look = source('look-2025');
+const wilding = source('wilding-2021-dxa');
+const ross = source('ross-2020');
+---
+<Guide
+  slug="glp-1-progress-tracking"
+  related={[
+    { path: 'tools/glp-1-injection-tracker/', title: 'GLP-1 Injection Log', note: 'A private record of each injection you take.' },
+    { path: 'tools/body-progress-analyzer/', title: 'Body Progress Analyzer', note: 'Weight and waist compared over the same dates.' },
+    { path: 'tools/body-measurement-tracker/', title: 'Body Measurement Tracker', note: 'Every measurement with its date.' },
+  ]}
+  ctaLine="Formora keeps your GLP-1 dose history on your iPhone next to your weight, measurements and photos — no account."
+>
+  <p>On a GLP-1 medicine such as semaglutide (Wegovy, Ozempic) or tirzepatide (Zepbound, Mounjaro), the scale is usually the number everyone watches. It is worth watching — but it is one number, and it doesn’t say what the weight was made of. A few other measurements fill in the picture.</p>
+
+  <h2>What the scale doesn’t show</h2>
+  <p>Not all weight lost is fat. In body-composition substudies of the large trials, measured with DXA scans:</p>
+  <ul>
+    <li>with tirzepatide (SURMOUNT-1, 160 people), about three quarters of the weight lost was fat and about a quarter lean mass — a split similar to the placebo group (<a href={look.url} rel="noopener">Look et al., 2025</a>);</li>
+    <li>with semaglutide (STEP 1, 140 people), fat mass fell by about 19% and lean mass by about 10% (<a href={wilding.url} rel="noopener">Wilding et al., 2021</a>, a conference report).</li>
+  </ul>
+  <p>Lean mass includes organs and water as well as muscle, so this is not the same as “muscle loss”, and both substudies are small. The point for tracking is simpler: the scale alone can’t tell you which kind of weight changed.</p>
+
+  <h2>What else to measure</h2>
+  <ul>
+    <li><strong>Waist.</strong> An international consensus recommends measuring waist alongside BMI, because it adds information that weight misses and can change with or without weight loss (<a href={ross.url} rel="noopener">Ross et al., 2020</a>). It isn’t specific to GLP-1 medicines, but it applies. <a href={href('guides/measure-your-waist/')}>How to measure your waist consistently</a>.</li>
+    <li><strong>Other circumferences</strong> — hips, thighs, upper arms — every two to four weeks, same landmarks each time.</li>
+    <li><strong>Photos</strong> in the same light and pose, once a month.</li>
+    <li><strong>Weight as a trend</strong>, not single mornings: the <a href={href('tools/weight-trend-calculator/')}>7-day average</a> evens out the daily swings.</li>
+  </ul>
+
+  <h2>Keeping a record of your doses</h2>
+  <p>The injection pens for these medicines are used once a week, under the skin, and their instructions say to change the injection site each time and to take the medicine exactly as your healthcare provider tells you (<a href={wegovy.url} rel="noopener">Wegovy</a>; <a href={zep.url} rel="noopener">Zepbound</a>). Some pen instructions even include a calendar or table for writing injections down.</p>
+  <p>A simple log — the date, the dose you injected and its unit, where you injected — helps you remember whether this week’s dose is done, rotate sites, and show your history to your doctor. The <a href={href('tools/glp-1-injection-tracker/')}>GLP-1 injection log</a> does exactly that and nothing more: it doesn’t suggest, convert or check doses.</p>
+
+  <h2>Reading the numbers together</h2>
+  <p>Put a few months of weight and waist side by side and you can see whether they moved together. The <a href={href('tools/body-progress-analyzer/')}>body progress analyzer</a> does this with the dates and numbers behind each line. It won’t tell you why something changed, and nothing here replaces your prescriber’s advice — for questions about your treatment, they are the person to ask.</p>
+
+  <Sources ids={['dailymed-wegovy', 'dailymed-zepbound', 'look-2025', 'wilding-2021-dxa', 'ross-2020']} />
+</Guide>

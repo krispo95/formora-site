@@ -1,0 +1,210 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppStoreCta from '../../components/AppStoreCta.astro';
+import Related from '../../components/Related.astro';
+import Faq from '../../components/Faq.astro';
+import { tool, toolPath } from '../../content/tools';
+import { MIN_CYCLES_TO_COMPARE, MIN_POINTS_PER_CYCLE } from '../../lib/cycle/cycles';
+import { href } from '../../content/site';
+
+const entry = tool('T09');
+const path = toolPath(entry);
+const faq = [
+  {
+    q: 'How is the cycle day counted?',
+    a: 'Day 1 is a first day of a period that you recorded. Every later date counts on from there until the next recorded start, which becomes day 1 again. A weigh-in before your first recorded start has no cycle day.',
+  },
+  {
+    q: 'Does it predict my period or ovulation?',
+    a: 'No. It works only with the dates you entered. It does not estimate ovulation, fertile days or your next period, and it should not be used for any of those.',
+  },
+  {
+    q: 'Why doesn’t it compare my cycles yet?',
+    a: `A cycle is complete when the next start is recorded. Comparing days across cycles needs at least ${MIN_CYCLES_TO_COMPARE} complete cycles with ${MIN_POINTS_PER_CYCLE} or more weigh-ins each; until then the page only shows the weigh-ins by cycle day.`,
+  },
+  {
+    q: 'Is anything sent or saved?',
+    a: 'No. Everything stays in this browser tab and is gone when you close it. Nothing is uploaded, there is no account, and this page sends no analytics at all.',
+  },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: entry.title,
+  url: new URL(`${import.meta.env.BASE_URL}${path}`, Astro.site).href,
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Any (web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Formora' },
+}];
+---
+<Base
+  title="Weight and Period Tracker: See Your Weigh-ins by Cycle Day"
+  description={entry.summary}
+  path={path}
+  pageType="tool"
+  crumbs={[{ name: 'Tools', path: 'tools/' }, { name: entry.title, path }]}
+  jsonLd={jsonLd}
+  campaign="site_tool_t09_header"
+>
+  <div data-tool-id={entry.id} data-cycle-tracker>
+    <h1>{entry.title}</h1>
+    <p class="intro">Record your weigh-ins and the days your period started, and see your weight lined up by cycle day, cycle over cycle. Observed patterns from your own dates — no predictions, nothing uploaded.</p>
+
+    <section class="tool card" aria-labelledby="cy-input-title">
+      <div class="mc-head">
+        <h2 class="tr-h" id="cy-input-title">Your dates</h2>
+        <div class="segmented" role="group" aria-label="Units">
+          <button type="button" data-units="metric" aria-pressed="true">kg</button>
+          <button type="button" data-units="us" aria-pressed="false">lb</button>
+        </div>
+      </div>
+      <div class="cy-forms">
+        <form data-weight-form novalidate>
+          <h3>Add a weigh-in</h3>
+          <div class="wt-add">
+            <label class="field"><span class="field__label">Date</span><input class="input" type="date" data-weight-date></label>
+            <label class="field"><span class="field__label">Weight (<span data-unit-label>kg</span>)</span><input class="input input--num" inputmode="decimal" autocomplete="off" data-weight></label>
+            <button type="submit" class="btn">Add</button>
+          </div>
+          <p class="error" data-weight-error role="alert" hidden></p>
+        </form>
+        <form data-start-form novalidate>
+          <h3>Add a period start</h3>
+          <div class="wt-add cy-start-add">
+            <label class="field"><span class="field__label">First day of a period</span><input class="input" type="date" data-start-date></label>
+            <button type="submit" class="btn">Add</button>
+          </div>
+          <p class="error" data-start-error role="alert" hidden></p>
+        </form>
+      </div>
+      <div class="btn-row">
+        <label class="btn--quiet ba-slot__pick">Import a CSV…<input type="file" accept=".csv,text/csv,text/plain" data-import-file></label>
+        <button type="button" class="btn--quiet" data-action="sample">Use sample data</button>
+        <button type="button" class="btn--quiet" data-action="clear" disabled>Clear all</button>
+      </div>
+      <p class="field__hint">A CSV needs a <code>date</code> column, plus <code>weight_kg</code> (or <code>weight_lb</code>) and/or <code>period_start</code> with <code>1</code> or <code>yes</code> on the days a period started.</p>
+      <p class="tr-status" data-status role="status" aria-live="polite"></p>
+
+      <div class="tr-import" data-import hidden>
+        <h3>Check the import</h3>
+        <p class="error" data-import-fatal role="alert" hidden></p>
+        <div data-import-body>
+          <ul class="tr-import__facts" data-import-facts></ul>
+          <label class="field" data-date-order hidden>
+            <span class="field__label">Dates such as 03/04/2026 mean</span>
+            <select class="select" data-date-order-select>
+              <option value="">Choose…</option>
+              <option value="mdy">Month / day / year (March 4)</option>
+              <option value="dmy">Day / month / year (3 April)</option>
+            </select>
+          </label>
+          <fieldset class="field">
+            <legend class="field__label">Import as</legend>
+            <label class="check"><input type="radio" name="cy-mode" value="add" checked> Add to what is here</label>
+            <label class="check"><input type="radio" name="cy-mode" value="replace"> Replace it</label>
+          </fieldset>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" data-action="confirm-import">Import</button>
+          <button type="button" class="btn--quiet" data-action="cancel-import">Cancel</button>
+        </div>
+      </div>
+
+      <details class="wt-readings">
+        <summary>Weigh-ins (<span data-weight-count>0</span>)</summary>
+        <ul class="cy-list" data-weight-list></ul>
+      </details>
+      <details class="wt-readings">
+        <summary>Period starts (<span data-start-count>0</span>)</summary>
+        <ul class="cy-list" data-start-list></ul>
+      </details>
+    </section>
+
+    <section class="result card" data-result hidden aria-labelledby="cy-result-title">
+      <div class="mc-head">
+        <h2 class="tr-h" id="cy-result-title">Your weight by cycle day</h2>
+        <span class="sample-badge" data-sample-badge hidden>Sample data</span>
+      </div>
+      <p class="cy-label">Observed patterns, not a medical assessment.</p>
+      <div class="ba-options">
+        <label class="field"><span class="field__label">Period</span>
+          <select class="select" data-range>
+            <option value="all">All dates</option>
+            <option value="182">Last 6 months</option>
+            <option value="365">Last 12 months</option>
+          </select>
+        </label>
+        <label class="field"><span class="field__label">Cycles to overlay</span>
+          <select class="select" data-cycles>
+            <option value="3">Last 3 complete</option>
+            <option value="6" selected>Last 6 complete</option>
+          </select>
+        </label>
+      </div>
+      <ul class="cy-warnings" data-warnings hidden></ul>
+
+      <div data-overlay-section>
+        <h3>Cycles side by side</h3>
+        <div class="tr-chart" data-overlay></div>
+        <ul class="wt-legend cy-legend" data-overlay-legend></ul>
+      </div>
+
+      <h3>Timeline</h3>
+      <div class="tr-chart" data-timeline></div>
+      <p class="field__hint">Dots are weighed days; vertical lines are the period starts you recorded.</p>
+
+      <h3>Cycles</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">Started</th><th scope="col">Length</th><th scope="col">Weigh-ins</th><th scope="col">Mean</th></tr></thead>
+          <tbody data-cycle-rows></tbody>
+        </table>
+      </div>
+      <p class="field__hint" data-before-first></p>
+
+      <details class="wt-days" data-days-section hidden>
+        <summary>Day by day, across cycles</summary>
+        <p class="field__hint">Each weigh-in is compared with the mean of its own cycle, so a slow change over months does not look like a cycle pattern. Only days that were weighed are listed; none is filled in.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Cycle day</th><th scope="col">Cycles weighed</th><th scope="col">Versus the cycle’s mean</th></tr></thead>
+            <tbody data-day-rows></tbody>
+          </table>
+        </div>
+      </details>
+      <div class="btn-row"><button type="button" class="btn--quiet" data-action="download">Download CSV</button></div>
+    </section>
+
+    <section class="prose">
+      <h2>How it works</h2>
+      <ul>
+        <li><strong>Day 1</strong> is a first day of a period you recorded; the count runs to the day before the next recorded start. Only dates you entered are used.</li>
+        <li>A cycle is <strong>complete</strong> once the next start is recorded. Up to six of the latest complete cycles are drawn on top of one another.</li>
+        <li>Several weigh-ins on one day become that day’s mean. Days you didn’t weigh are gaps — never filled in.</li>
+        <li>Days are compared across cycles only with at least {MIN_CYCLES_TO_COMPARE} complete cycles of {MIN_POINTS_PER_CYCLE} or more weigh-ins. When cycle lengths differ a lot, the same day number means a different point in each cycle, and the page says so.</li>
+      </ul>
+      <p>It does not estimate ovulation or fertile days, predict a period, or say anything about hormones, pregnancy or health. A pattern here is a description of your own numbers — and the absence of one isn’t a finding either. <a href={href('guides/weight-fluctuations-before-period/')}>Why weight can fluctuate around a period</a> and <a href={href('guides/weighing-and-menstrual-cycle/')}>tracking weight across your cycle</a> explain what is known.</p>
+    </section>
+
+    <Faq items={faq} />
+
+    <Related links={[
+      { path: 'guides/weighing-and-menstrual-cycle/', title: 'Tracking Weight Across Your Cycle', note: 'How to weigh so cycle-to-cycle comparisons are fair.' },
+      { path: 'tools/weight-trend-calculator/', title: 'Weight Trend Calculator', note: 'The 7-day average, which evens out the swings.' },
+    ]} />
+
+    <AppStoreCta
+      campaign="site_tool_t09_footer"
+      placement="page_footer"
+      line="Formora can show your cycle phases on your weight and measurement charts — from Apple Health or entered by hand. Context, not predictions."
+    />
+  </div>
+</Base>
+
+<script>
+  import { mountCycleTracker } from '../../components/tools/cycle-tracker';
+  const root = document.querySelector<HTMLElement>('[data-cycle-tracker]');
+  if (root) mountCycleTracker(root);
+</script>

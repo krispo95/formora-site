@@ -1,0 +1,38 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import Sources from '../../../components/Sources.astro';
+import { source } from '../../../content/sources';
+import { href } from '../../../content/site';
+const nichd = source('nichd-menstruation');
+const owh = source('owh-cycle');
+const tayside = source('nhs-tayside-weight');
+---
+<Guide
+  slug="weighing-and-menstrual-cycle"
+  related={[
+    { path: 'tools/period-weight-tracker/', title: 'Weight and Cycle Pattern Tracker', note: 'Record weigh-ins and period starts; see cycles side by side.' },
+    { path: 'guides/weight-fluctuations-before-period/', title: 'Why Does Weight Fluctuate Around My Period?', note: 'What studies have measured.' },
+  ]}
+  ctaLine="Formora shows cycle phases on your weight and measurement charts on your iPhone — from Apple Health or entered by hand."
+>
+  <p>If your weight moves with your cycle, comparing this week with last week can mislead you. Comparing the same point in two cycles is fairer. That needs two things recorded: your weigh-ins, and the days your periods started.</p>
+
+  <h2>What “cycle day” means</h2>
+  <p>Day 1 is the first day of bleeding, and the count runs until the day before the next period starts (<a href={nichd.url} rel="noopener">NICHD</a>; <a href={owh.url} rel="noopener">Office on Women’s Health</a>). Cycle length varies from person to person and from month to month — NICHD gives 21 to 35 days as typical for adults — so the same day number can fall at a slightly different point in two cycles.</p>
+
+  <h2>What to record</h2>
+  <ul>
+    <li><strong>Period start dates.</strong> Just the first day of each period. No other symptoms are needed for this.</li>
+    <li><strong>Weigh-ins</strong>, at the same time and in the same conditions each time — first thing in the morning, after the toilet, before eating (<a href={tayside.url} rel="noopener">NHS Tayside</a>). Several mornings a week is enough; every day is fine if it doesn’t bother you.</li>
+    <li>Nothing else is required. Skipped days are simply gaps.</li>
+  </ul>
+
+  <h2>How many cycles before you can compare</h2>
+  <p>One cycle shows you what happened; it can’t show a pattern. With two or three complete cycles — each with a fair number of weigh-ins — you can start to see whether some days tend to read higher. If your cycles differ a lot in length, compare with care, and remember that a slow change in weight over months will shift every cycle up or down.</p>
+  <p>The <a href={href('tools/period-weight-tracker/')}>weight and cycle pattern tracker</a> handles this for you: it compares each weigh-in with the average of its own cycle, waits for two complete cycles before comparing days at all, and tells you when cycle lengths differ.</p>
+
+  <h2>What a pattern can and can’t tell you</h2>
+  <p>A pattern in your numbers is just that — a description of what your scale did on those days. It is not a prediction of your next period, an estimate of ovulation, or a statement about hormones or health, and no pattern isn’t a finding either. If something about your cycle worries you, a doctor is the person to ask.</p>
+
+  <Sources ids={['nichd-menstruation', 'owh-cycle', 'nhs-tayside-weight']} />
+</Guide>
