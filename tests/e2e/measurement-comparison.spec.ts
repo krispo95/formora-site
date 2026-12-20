@@ -70,7 +70,8 @@ test('the image to save is previewed live and follows its options', async ({ pag
   await page.getByRole('button', { name: 'Use sample data' }).click();
   const preview = page.locator('[data-card-preview]');
   await expect(preview).toBeVisible();
-  expect(await previewPixel(page, '[data-card-preview]')).toEqual([233, 230, 244, 255]);
+  // The preview is drawn once its fonts are ready, which can be a frame or two after it appears.
+  await expect.poll(() => previewPixel(page, '[data-card-preview]')).toEqual([233, 230, 244, 255]);
 
   await page.getByRole('radio', { name: 'Night' }).check();
   await expect.poll(() => previewPixel(page, '[data-card-preview]')).toEqual([18, 13, 36, 255]);
