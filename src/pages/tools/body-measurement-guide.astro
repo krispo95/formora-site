@@ -1,0 +1,156 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppStoreCta from '../../components/AppStoreCta.astro';
+import Related from '../../components/Related.astro';
+import Faq from '../../components/Faq.astro';
+import { tool, toolPath } from '../../content/tools';
+import { ZONES, PAIRED, LIMB_NOTE, type Line } from '../../content/measurement-guide';
+import { SPOTS, FIGURE_ASPECT, type Figure } from '../../content/figure-spots';
+import { SITES } from '../../lib/measurements';
+import { source } from '../../content/sources';
+import { href } from '../../content/site';
+
+const entry = tool('T03');
+const path = toolPath(entry);
+const who = source('who-waist-2008');
+const W = 512;
+const H = Math.round(W * FIGURE_ASPECT);
+const figures: Figure[] = ['female', 'male'];
+const label = (id: string) => SITES.find((s) => s.id === id)!.label;
+const faq = [
+  {
+    q: 'What kind of tape should I use?',
+    a: 'A soft tape that does not stretch — the kind used for sewing. A metal tape measure for DIY cannot follow the body, and an old cloth tape can stretch by several millimetres over the years.',
+  },
+  {
+    q: 'Should I measure over clothes?',
+    a: 'Measure on bare skin or over thin underwear, and wear the same thing each time. Jeans, leggings and padded bras all add to the number and change from day to day.',
+  },
+  {
+    q: 'How tight should the tape be?',
+    a: 'Snug on the skin without pressing in: the tape should not leave a mark or move when you breathe normally. Pull it the same way every time — that matters more than the exact tension.',
+  },
+  {
+    q: 'Can I measure myself, or do I need help?',
+    a: 'Most areas are easy alone with a mirror. Shoulders are the awkward one; a second person holding the tape across your back gives a steadier number.',
+  },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.title,
+  description: entry.summary,
+  author: { '@type': 'Organization', name: 'Formora' },
+  publisher: { '@type': 'Organization', name: 'Formora' },
+  mainEntityOfPage: new URL(`${import.meta.env.BASE_URL}${path}`, Astro.site).href,
+}];
+const variant = (line: Line) => line.male
+  ? [{ fig: 'female', text: line.text }, { fig: 'male', text: line.male }]
+  : [{ fig: null, text: line.text }];
+---
+<Base
+  title="How to Take Body Measurements: Where the Tape Goes, Step by Step"
+  description={entry.summary}
+  path={path}
+  pageType="tool"
+  crumbs={[{ name: 'Tools', path: 'tools/' }, { name: entry.title, path }]}
+  jsonLd={jsonLd}
+  campaign="site_tool_t03_header"
+>
+  <div data-tool-id={entry.id}>
+    <h1>{entry.title}</h1>
+    <p class="intro">Where the tape goes for each area, how to stand, and the mistake that most often spoils the number. Pick an area on the figure or in the list.</p>
+
+    <div class="mg card" data-mg>
+      <div class="mg__figure">
+        <div class="segmented" role="group" aria-label="Figure">
+          <button type="button" data-figure-pick="female" aria-pressed="true">Female figure</button>
+          <button type="button" data-figure-pick="male" aria-pressed="false">Male figure</button>
+        </div>
+        <svg class="mg__svg" viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Body figure. Each area is a link to its instructions.">
+          {figures.map((fig) => (
+            <g data-figure={fig} class={fig === 'male' ? 'is-off' : undefined}>
+              <image href={href(`assets/guide/body-${fig}.webp`)} width={W} height={H} aria-hidden="true" />
+              {ZONES.flatMap((zone) => zone.spots.map((spot) => {
+                const s = SPOTS[fig][spot]!;
+                const cx = s.cx * W, cy = s.cy * H, rx = s.rx * W;
+                return (
+                  <a href={`#zone-${zone.id}`} data-zone-link={zone.id} aria-label={zone.spots.length > 1 ? label(spot) : zone.title}>
+                    <ellipse class="mg__hit" cx={cx} cy={cy} rx={Math.max(rx, 22)} ry={18} />
+                    <ellipse class="mg__tape" cx={cx} cy={cy} rx={rx} ry={Math.max(4, rx * 0.22)} />
+                  </a>
+                );
+              }))}
+            </g>
+          ))}
+        </svg>
+      </div>
+
+      <div class="mg__zones">
+        <div class="mg__chips" role="group" aria-label="Areas" data-chips hidden>
+          {ZONES.map((zone) => (
+            <button type="button" class="chip" data-zone-pick={zone.id} aria-pressed={zone.id === 'waist' ? 'true' : 'false'}>{zone.order}. {zone.title}</button>
+          ))}
+        </div>
+
+        {ZONES.map((zone) => (
+          <section class="mg__zone" id={`zone-${zone.id}`} data-zone-panel={zone.id} tabindex="-1" aria-labelledby={`zone-${zone.id}-title`}>
+            <h2 id={`zone-${zone.id}-title`}><span class="mg__order">{zone.order}</span>{zone.title}</h2>
+            <dl class="mg__facts">
+              <dt>Where the tape goes</dt>
+              <dd>{variant(zone.where).map((v) => <span data-variant={v.fig}>{v.text}</span>)}</dd>
+              <dt>How to stand</dt>
+              <dd>{variant(zone.posture).map((v) => <span data-variant={v.fig}>{v.text}</span>)}</dd>
+              <dt>Avoid</dt>
+              <dd>{variant(zone.mistake).map((v) => <span data-variant={v.fig}>{v.text}</span>)}</dd>
+            </dl>
+            <ol class="mg__steps">{zone.steps.map((step) => <li>{step}</li>)}</ol>
+            {zone.protocol && <p class="mg__note"><strong>Which method:</strong> {zone.protocol}</p>}
+            {PAIRED.has(zone.id) && <p class="mg__note"><strong>Left and right:</strong> {LIMB_NOTE}</p>}
+          </section>
+        ))}
+
+        <button type="button" class="btn--quiet" data-show-all hidden>Show every area as one list</button>
+      </div>
+    </div>
+
+    <section class="prose">
+      <h2>Before you start</h2>
+      <ul>
+        <li>Use a soft tape that does not stretch, and a mirror so you can check the tape is level at the back.</li>
+        <li>Measure in the morning, before eating, on bare skin or thin underwear — and keep those conditions the same next time.</li>
+        <li>Go in the order above: the scale first, then the tape from the neck down. A fixed order means nothing gets skipped or measured twice.</li>
+        <li>Pull the tape the same way every time: snug on the skin, not pressing in. Read the number at eye level in the mirror rather than bending to look down.</li>
+        <li>If two readings of the same area differ by more than half a centimetre (a quarter inch), take a third and keep the two that agree.</li>
+      </ul>
+
+      <h2>There is no single right way — there is a consistent one</h2>
+      <p>Different methods put the tape in slightly different places, and none of them is the one true standard for every purpose. What makes measurements useful for tracking is that each area is found the same way each time. The steps above are the protocol the Formora app teaches; if you already use another one, keep it.</p>
+      <p>The exception is a formula built on a specific method. A ratio or an estimate that was worked out with the waist at one landmark only means what it says when the waist is taken at that landmark — so use the method it names for that number, even if you track a different one. The WHO protocol, for example, places the waist midway between the lowest rib and the top of the hip bone, and the hips at the widest part of the buttocks.</p>
+      <p class="source">Source: <a href={who.url} rel="noopener">{who.title}</a>, {who.publisher}, {who.year}.</p>
+
+      <h2>Then write them down</h2>
+      <p>A measurement is only useful next to the one before it. Print a <a href={href('tools/body-measurement-chart/')}>measurement chart</a> to fill in by hand, keep a history in the <a href={href('tools/body-measurement-tracker/')}>online tracker</a>, or compare any two dates with the <a href={href('tools/body-measurement-comparison/')}>measurement comparison tool</a>.</p>
+    </section>
+
+    <Faq items={faq} />
+
+    <Related links={[
+      { path: 'tools/body-measurement-chart/', title: 'Printable Body Measurement Chart', note: 'A blank chart to fill in by hand, as a PDF or for your printer.' },
+      { path: 'tools/body-measurement-tracker/', title: 'Body Measurement Tracker', note: 'Keep every date in one table and see each area on a chart.' },
+      { path: 'tools/body-measurement-comparison/', title: 'Body Measurement Comparison', note: 'See what changed between two dates.' },
+    ]} />
+
+    <AppStoreCta
+      campaign="site_tool_t03_footer"
+      placement="page_footer"
+      line="In the Formora app, a tap on any measurement shows the same drawing with an animated tape — and keeps every number with its date, on your iPhone."
+    />
+  </div>
+</Base>
+
+<script>
+  import { mountMeasurementGuide } from '../../components/tools/measurement-guide';
+  const root = document.querySelector<HTMLElement>('[data-mg]');
+  if (root) mountMeasurementGuide(root);
+</script>

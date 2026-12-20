@@ -26,6 +26,27 @@ export const GUIDES: readonly GuideEntry[] = [
     updated: '2026-12-20',
     tools: ['T01'],
   },
+  {
+    slug: 'measure-your-waist',
+    title: 'How to Measure Your Waist Consistently',
+    summary: 'Pick one landmark, find it the same way every time, and read the tape on a relaxed breath out — the few rules that make waist numbers comparable.',
+    updated: '2026-12-20',
+    tools: ['T03'],
+  },
+  {
+    slug: 'how-often-take-body-measurements',
+    title: 'How Often to Take Body Measurements',
+    summary: 'Why measuring every day mostly records noise, why every two to four weeks works for most people, and how to keep the dates comparable.',
+    updated: '2026-12-20',
+    tools: ['T04', 'T05'],
+  },
+  {
+    slug: 'printable-body-measurement-chart',
+    title: 'How to Use a Printable Measurement Chart',
+    summary: 'Which columns to print, whether to fill the dates in advance, where to keep the sheet, and how to get the numbers off paper when you want a chart.',
+    updated: '2026-12-20',
+    tools: ['T04'],
+  },
 ];
 
 export function guidePath(entry: GuideEntry): string {

@@ -1,0 +1,36 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import { href } from '../../../content/site';
+---
+<Guide
+  slug="how-often-take-body-measurements"
+  related={[
+    { path: 'tools/body-measurement-tracker/', title: 'Body Measurement Tracker', note: 'Keep each measuring day and see the trend per area.' },
+    { path: 'tools/body-measurement-chart/', title: 'Printable Body Measurement Chart', note: 'A sheet with a row per measuring day.' },
+    { path: 'tools/body-measurement-guide/', title: 'How to Take Body Measurements', note: 'Make every reading comparable with the last.' },
+  ]}
+  ctaLine="Formora can remind you on the day you choose, and keeps every measurement with its date — on your iPhone, with no account."
+>
+  <p>Measuring more often feels like more information. With a tape measure it mostly is not: the body changes slowly, and the number moves from day to day for reasons that have nothing to do with that change. The useful question is how far apart two measurements need to be for the real change to show through.</p>
+
+  <h2>Why daily measuring mostly records noise</h2>
+  <p>Two careful measurements of the same waist on the same morning can differ by a few millimetres just from where the tape sits and how tight it is. Across days, what you ate, how much water you are holding, the time of day and, for many women, the point in the menstrual cycle all move the number further. Real change in circumference is usually slower than that day-to-day movement, so day-to-day readings go up and down around a trend you cannot see yet.</p>
+
+  <h2>Every two to four weeks works for most people</h2>
+  <p>Measuring every two to four weeks gives the body time to change by more than the noise, while still giving you a dozen or more points a year — enough to see a direction. Weekly is fine if you like the routine; just compare readings several weeks apart rather than week to week.</p>
+  <p>Weight is different. Scales are precise and quick, so weighing more often — even daily — is reasonable, as long as you look at the trend across days rather than any one morning.</p>
+
+  <h2>Keep the dates comparable</h2>
+  <ul>
+    <li>Pick a fixed day: the first Sunday of the month, say, or every other Monday.</li>
+    <li>Measure at the same time of day, in the same conditions, in the same order.</li>
+    <li>If your cycle affects your measurements, measuring at the same point in it each time makes readings easier to compare.</li>
+    <li>If you miss a date, leave the gap. A late reading is fine; a guessed one is not.</li>
+  </ul>
+
+  <h2>When to measure more often</h2>
+  <p>If a clinician or a programme asks for a particular schedule, follow it. Otherwise, more frequent measuring is mostly useful while you are learning to take a reading the same way each time — a few practice readings over a week will show you how much your own numbers wobble.</p>
+
+  <h2>Writing it down</h2>
+  <p>A <a href={href('tools/body-measurement-chart/')}>printable chart</a> with weekly or blank rows sits well next to the tape. If you would rather see a chart of each area, the <a href={href('tools/body-measurement-tracker/')}>online tracker</a> keeps every measuring day and lets you compare any two of them.</p>
+</Guide>

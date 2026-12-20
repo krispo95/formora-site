@@ -1,0 +1,54 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import { source } from '../../../content/sources';
+import { href } from '../../../content/site';
+const who = source('who-waist-2008');
+---
+<Guide
+  slug="measure-your-waist"
+  related={[
+    { path: 'tools/body-measurement-guide/#zone-waist', title: 'How to Take Body Measurements', note: 'The waist — and every other area — on a figure, step by step.' },
+    { path: 'tools/body-measurement-tracker/', title: 'Body Measurement Tracker', note: 'Keep every waist reading with its date and see the trend.' },
+    { path: 'tools/body-measurement-comparison/', title: 'Body Measurement Comparison', note: 'See the change between two dates.' },
+  ]}
+  ctaLine="Formora shows where the tape goes each time you log a measurement, and keeps every number with its date — on your iPhone."
+>
+  <p>The waist is the measurement people track most, and the one that varies most with how it is taken. Move the tape two centimetres up or down, hold your breath, or pull a little tighter, and the number changes by more than a month of real change. Here is how to get a number you can compare with next month's.</p>
+
+  <h2>1. Choose one landmark and keep it</h2>
+  <p>There is no single waist. Three places are in common use:</p>
+  <ul>
+    <li><strong>The narrowest point</strong> of the trunk, usually a little above the belly button. Easy to find in a mirror; this is what the Formora app uses for the women's figure.</li>
+    <li><strong>The belly button.</strong> Easy to find without a mirror, and the app's choice for the men's figure, where there is often no clear narrowest point.</li>
+    <li><strong>Midway between the lowest rib and the top of the hip bone</strong>, found by feeling for both and halving the distance. This is the WHO protocol, used in a lot of research.</li>
+  </ul>
+  <p>Any of them works for tracking. What does not work is switching between them, or finding "roughly the waist" each time. Write down which one you use.</p>
+  <p>If a calculator, a study or a clinician asks for a waist measured a specific way, take that measurement their way for that purpose — a ratio built on the WHO midpoint only means what it says when the waist is taken at the midpoint.</p>
+
+  <h2>2. Measure in the same conditions</h2>
+  <ul>
+    <li>In the morning, before eating or drinking much. A meal can make the waist noticeably larger for a few hours.</li>
+    <li>Standing, feet together, weight on both feet, belly relaxed.</li>
+    <li>On bare skin. Even thin clothing adds to the number, and not by the same amount each time.</li>
+  </ul>
+
+  <h2>3. Place the tape level</h2>
+  <p>Wrap a soft, non-stretch tape around at your landmark. Turn sideways to the mirror and check that the tape is level all the way round — it tends to drop at the back, which makes the number larger. The tape should lie flat on the skin without pressing in.</p>
+
+  <h2>4. Read it on a relaxed breath out</h2>
+  <p>Breathe in, breathe out normally, and read the tape at the end of the breath out, without pulling your stomach in. Read it at eye level in the mirror rather than looking down, which tilts the tape.</p>
+  <p>Take it twice. If the two readings differ by more than about half a centimetre (a quarter inch), take a third and keep the two that agree.</p>
+
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>Sucking the stomach in — the most common one, and it can take several centimetres off.</li>
+    <li>Pulling the tape tight so it digs in.</li>
+    <li>Measuring after a large meal, or in the evening one week and the morning the next.</li>
+    <li>Letting the tape slip down at the back.</li>
+    <li>Changing the landmark without noticing.</li>
+  </ul>
+
+  <h2>Then compare like with like</h2>
+  <p>A single reading tells you little; a series taken the same way tells you a lot. Note the date with each number, and compare readings taken weeks apart rather than days. The <a href={href('tools/body-measurement-guide/#zone-waist')}>measurement guide</a> shows the waist on a figure together with the other areas, and the <a href={href('tools/body-measurement-tracker/')}>tracker</a> keeps the series for you.</p>
+  <p class="source">Source for the WHO protocol: <a href={who.url} rel="noopener">{who.title}</a>, {who.publisher}, {who.year}.</p>
+</Guide>

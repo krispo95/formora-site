@@ -1,0 +1,151 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppStoreCta from '../../components/AppStoreCta.astro';
+import PrivacyNote from '../../components/PrivacyNote.astro';
+import Related from '../../components/Related.astro';
+import Faq from '../../components/Faq.astro';
+import { tool, toolPath } from '../../content/tools';
+import { SITES } from '../../lib/measurements';
+import { href } from '../../content/site';
+
+const entry = tool('T04');
+const path = toolPath(entry);
+const DEFAULT_SITES = new Set(['weight', 'waist', 'hips', 'chest', 'upper_arm_left', 'upper_arm_right']);
+const faq = [
+  {
+    q: 'Do I have to enter my email or sign up?',
+    a: 'No. The chart is made in your browser and downloaded straight to your device. Nothing you choose here is sent anywhere.',
+  },
+  {
+    q: 'Why does the chart turn sideways or split into parts?',
+    a: 'So the text stays readable. When the columns you picked do not fit across an upright page, the chart turns to landscape; when they do not fit that either, it splits into parts, each with its own date column. It never shrinks the writing to squeeze everything in.',
+  },
+  {
+    q: 'Should I fill in the dates in advance?',
+    a: 'Only if you plan to measure on a fixed day each week. Otherwise leave the dates blank and write the date in when you measure — a missed week then leaves no empty row with a date on it.',
+  },
+  {
+    q: 'Will it print well in black and white?',
+    a: 'Yes. The chart uses only black, white and greys, with ruled lines dark enough to survive a cheap printer.',
+  },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: entry.title,
+  url: new URL(`${import.meta.env.BASE_URL}${path}`, Astro.site).href,
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Any (web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Formora' },
+}];
+---
+<Base
+  title="Printable Body Measurement Chart (PDF): Choose Areas, Units and Weeks"
+  description={entry.summary}
+  path={path}
+  pageType="tool"
+  crumbs={[{ name: 'Tools', path: 'tools/' }, { name: entry.title, path }]}
+  jsonLd={jsonLd}
+  campaign="site_tool_t04_header"
+>
+  <div data-tool-id={entry.id}>
+    <h1 data-hide-print>{entry.title}</h1>
+    <p class="intro" data-hide-print>Pick the areas you measure, the units and how many weeks, then download a PDF to print or print straight from the page. No sign-up, no email.</p>
+
+    <form class="tool card" data-chart novalidate>
+      <div class="ba-options">
+        <label class="field">
+          <span class="field__label">Paper</span>
+          <select class="select" data-opt="paper">
+            <option value="a4">A4</option>
+            <option value="letter">US Letter</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field__label">Orientation</span>
+          <select class="select" data-opt="orientation">
+            <option value="auto">Automatic</option>
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Landscape</option>
+          </select>
+        </label>
+        <div class="field">
+          <span class="field__label" id="chart-units">Units</span>
+          <div class="segmented" role="group" aria-labelledby="chart-units">
+            <button type="button" data-units="metric" aria-pressed="true">cm · kg</button>
+            <button type="button" data-units="us" aria-pressed="false">in · lb</button>
+          </div>
+        </div>
+        <label class="field">
+          <span class="field__label">Rows</span>
+          <select class="select" data-opt="rows">
+            <option value="4">4</option>
+            <option value="8" selected>8</option>
+            <option value="12">12</option>
+            <option value="16">16</option>
+          </select>
+        </label>
+      </div>
+
+      <fieldset class="field">
+        <legend class="field__label">Dates</legend>
+        <label class="check"><input type="radio" name="chart-dates" value="blank" checked data-dates> Leave the date column blank</label>
+        <label class="check"><input type="radio" name="chart-dates" value="weekly" data-dates> Fill in weekly dates, starting</label>
+        <input class="input" type="date" data-opt="start" aria-label="First date on the chart" disabled>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="field__label">Columns</legend>
+        <div class="mc-card__sites">
+          {SITES.map((site) => (
+            <label class="check"><input type="checkbox" data-site={site.id} checked={DEFAULT_SITES.has(site.id)}> {site.label}</label>
+          ))}
+          <label class="check"><input type="checkbox" data-notes checked> Notes</label>
+        </div>
+      </fieldset>
+      <p class="error" data-chart-empty role="alert" hidden>Tick at least one measurement.</p>
+      <PrivacyNote what="Your choices" />
+    </form>
+
+    <section class="result card" aria-labelledby="chart-preview-title">
+      <h2 id="chart-preview-title" class="chart-summary" data-chart-summary>Preview</h2>
+      <div class="chart-pages" data-chart-pages></div>
+      <div class="btn-row" data-hide-print>
+        <button type="button" class="btn" data-action="pdf">Download PDF</button>
+        <button type="button" class="btn--quiet" data-action="print">Print</button>
+        <button type="button" class="btn--quiet" data-action="csv">Download blank CSV</button>
+      </div>
+      <p class="field__hint" data-hide-print>When printing, choose the same paper size in the print dialog and turn off headers and footers if your browser adds them.</p>
+    </section>
+
+    <section class="prose" data-hide-print>
+      <h2>How to use the chart</h2>
+      <p>Keep the printed chart with your tape measure. Each time you measure, write the date in the first empty row — or use the row that already has the date — then go along the row in the order of the columns. The order matters less than keeping it the same: weight first, then the tape from the neck down, is easy to remember.</p>
+      <p>Not sure where the tape goes? The <a href={href('tools/body-measurement-guide/')}>measurement guide</a> shows each area on a figure, with the mistake to avoid.</p>
+      <h2>Paper or screen</h2>
+      <p>A paper chart is quick and private, and it is hard to lose the habit when the sheet is in front of you. What paper cannot do is draw the trend. When you have a few rows filled in, type them into the <a href={href('tools/body-measurement-tracker/')}>measurement tracker</a> to see each area on a chart, or the <a href={href('tools/body-measurement-comparison/')}>comparison tool</a> to see the change between two dates.</p>
+    </section>
+
+    <div data-hide-print>
+      <Faq items={faq} />
+      <Related links={[
+        { path: 'tools/body-measurement-guide/', title: 'How to Take Body Measurements', note: 'Where the tape goes for each column on the chart.' },
+        { path: 'tools/body-measurement-tracker/', title: 'Body Measurement Tracker', note: 'Type the rows in and see each area over time.' },
+        { path: 'guides/printable-body-measurement-chart/', title: 'How to Use a Printable Measurement Chart', note: 'Filling it in, how often, and what to do with it.' },
+      ]} />
+      <AppStoreCta
+        campaign="site_tool_t04_footer"
+        placement="page_footer"
+        line="Prefer your phone to paper? Formora keeps every measurement with its date and draws the chart for you — on your iPhone, with no account."
+      />
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { mountMeasurementChart } from '../../components/tools/measurement-chart';
+  const form = document.querySelector<HTMLFormElement>('[data-chart]');
+  if (form) mountMeasurementChart(form);
+</script>

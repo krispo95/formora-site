@@ -1,0 +1,39 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import { href } from '../../../content/site';
+---
+<Guide
+  slug="printable-body-measurement-chart"
+  related={[
+    { path: 'tools/body-measurement-chart/', title: 'Printable Body Measurement Chart', note: 'Make the chart: areas, units, rows, A4 or US Letter.' },
+    { path: 'tools/body-measurement-guide/', title: 'How to Take Body Measurements', note: 'Where the tape goes for each column.' },
+    { path: 'tools/body-measurement-tracker/', title: 'Body Measurement Tracker', note: 'Type the rows in later and get a chart per area.' },
+  ]}
+  ctaLine="Rather skip the paper? Formora keeps every measurement with its date and draws the chart for you — on your iPhone."
+>
+  <p>A paper chart is the simplest measurement tracker there is: no app, no account, nothing to charge. It works best when it is set up for the way you actually measure. Here is how to choose what goes on it and how to use it.</p>
+
+  <h2>Choose the columns you will actually fill</h2>
+  <p>It is tempting to tick every area. A chart with twelve columns is a chore; one with four or six gets filled in. Weight, waist and hips cover what most people want to follow. Add the chest, arms or thighs if they matter to you — and if you measure left and right limbs, give each its own column, because they are rarely the same.</p>
+  <p>Keep a narrow notes column if you want to record things that explain a number: a late night, a big meal, the time of the month.</p>
+
+  <h2>Dated rows or blank ones</h2>
+  <p>If you will measure on a fixed day each week, fill the dates in advance — the chart becomes a gentle reminder. If you measure every few weeks, or not on a schedule, leave the dates blank and write each one in when you measure. A missed week then leaves no empty row with a date on it, which is better for motivation than it sounds.</p>
+
+  <h2>Pick the paper and the units once</h2>
+  <p>Print on the paper your printer takes — A4 in most of the world, US Letter in North America. Choose centimetres or inches and stay with them; the units are printed in the column headings so there is no doubt later. If the columns do not fit across the page, the chart turns sideways or splits into parts rather than shrinking the writing.</p>
+
+  <h2>Where to keep it</h2>
+  <p>With the tape. Inside a wardrobe door, in the bathroom drawer, on a clipboard — anywhere you will see it when you measure. A pencil next to it helps more than you would think.</p>
+
+  <h2>Filling it in</h2>
+  <ul>
+    <li>Measure in the order of the columns, so nothing is skipped.</li>
+    <li>Write the number to one decimal place, and leave a cell empty if you did not measure that area — never write a zero.</li>
+    <li>Do not compare one row with the next too eagerly. Changes show over several weeks, not between neighbouring rows.</li>
+  </ul>
+
+  <h2>From paper to a chart</h2>
+  <p>Paper is good at collecting numbers and bad at showing trends. When a few rows are filled in, type them into the <a href={href('tools/body-measurement-tracker/')}>measurement tracker</a> to see each area on a chart, or download the chart's blank CSV, fill it in a spreadsheet, and import that. To check a single change, the <a href={href('tools/body-measurement-comparison/')}>comparison tool</a> takes two rows.</p>
+  <p>Ready? <a href={href('tools/body-measurement-chart/')}>Make your chart</a>.</p>
+</Guide>

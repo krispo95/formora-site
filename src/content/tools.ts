@@ -22,9 +22,12 @@ export const TOOLS: readonly ToolEntry[] = [
     summary: 'Put two progress photos side by side, line them up, add dates, and download one image — the photos never leave your device.' },
   { id: 'T02', slug: 'body-measurement-comparison', title: 'Body Measurement Comparison', category: 'measurements', status: 'live',
     summary: 'Enter measurements from two dates and see what changed at each site, in centimetres or inches and as a percentage.' },
-  { id: 'T03', slug: 'body-measurement-guide', title: 'How to Take Body Measurements', category: 'measurements', status: 'planned', summary: '' },
-  { id: 'T04', slug: 'body-measurement-chart', title: 'Printable Body Measurement Chart', category: 'measurements', status: 'planned', summary: '' },
-  { id: 'T05', slug: 'body-measurement-tracker', title: 'Body Measurement Tracker', category: 'measurements', status: 'planned', summary: '' },
+  { id: 'T03', slug: 'body-measurement-guide', title: 'How to Take Body Measurements', category: 'measurements', status: 'live',
+    summary: 'Where the tape goes for the neck, chest, waist, hips, arms and legs, how to stand, and the mistakes that spoil the number.' },
+  { id: 'T04', slug: 'body-measurement-chart', title: 'Printable Body Measurement Chart', category: 'measurements', status: 'live',
+    summary: 'Make a blank chart with the areas, units and number of weeks you want, and download it as a PDF or print it. No sign-up.' },
+  { id: 'T05', slug: 'body-measurement-tracker', title: 'Body Measurement Tracker', category: 'measurements', status: 'live',
+    summary: 'Keep a history of your measurements, see each area on a chart, compare any two dates, and import or export CSV — no account.' },
   { id: 'T06', slug: 'weight-trend-calculator', title: 'Weight Trend Calculator', category: 'trends', status: 'planned', summary: '' },
   { id: 'T07', slug: 'body-progress-analyzer', title: 'Body Progress Analyzer', category: 'trends', status: 'planned', summary: '' },
   { id: 'T08', slug: 'apple-health-data-analyzer', title: 'Apple Health Data Analyzer', category: 'trends', status: 'planned', summary: '' },
@@ -34,7 +37,8 @@ export const TOOLS: readonly ToolEntry[] = [
   { id: 'T12', slug: 'waist-to-height-ratio-calculator', title: 'Waist-to-Height Ratio Calculator', category: 'calculators', status: 'planned', summary: '' },
   { id: 'T13', slug: 'body-fat-calculator', title: 'Body Fat Estimate Calculator', category: 'calculators', status: 'planned', summary: '' },
   { id: 'T14', slug: 'bmi-calculator', title: 'BMI Calculator', category: 'calculators', status: 'planned', summary: '' },
-  { id: 'T15', slug: 'progress-card-maker', title: 'Body Progress Card Maker', category: 'photos', status: 'planned', summary: '' },
+  { id: 'T15', slug: 'progress-card-maker', title: 'Body Progress Card Maker', category: 'photos', status: 'live',
+    summary: 'Make a clean image of a month’s numbers — weight, measurements, steps, workouts and a note — without any photos.' },
 ];
 
 export function tool(id: string): ToolEntry {

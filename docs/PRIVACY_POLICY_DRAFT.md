@@ -10,8 +10,8 @@ analytics are added, the last paragraph changes.
 ## Free tools on our website
 
 The free tools at krispo95.github.io/formora-site/tools/ — such as the
-Before and After Photo Maker and the Body Measurement Comparison — run
-entirely in your web browser.
+Before and After Photo Maker, the Body Measurement Tracker and the
+Progress Card Maker — run entirely in your web browser.
 
 - **Nothing you enter is sent to us or anyone else.** Photos you choose,
   measurements you type, dates, captions and file names are processed on
@@ -19,10 +19,17 @@ entirely in your web browser.
   security settings prevent them from sending data to any other website.
 - **Nothing is stored by default.** What you enter stays in the browser
   tab's memory and is cleared when you close the tab, reload the page or
-  press Start over / Clear. The tools do not use cookies or local storage
-  for what you enter.
-- **Images you download are made fresh.** They do not carry the location,
-  camera or other metadata of the original photos.
+  press Start over / Clear. The tools do not use cookies.
+- **Only if you ask: kept on your device.** The Body Measurement Tracker
+  has an option, off by default, called "Remember on this device". If you
+  turn it on, your entries are saved in your browser's own storage on that
+  device (IndexedDB, plus a one-line setting in local storage that says
+  the option is on), so they are there next time. They are not uploaded or
+  synced. Turning the option off, or using "Delete all entries", deletes
+  them; clearing your browser's data deletes them too.
+- **Files you download are made fresh.** Images do not carry the location,
+  camera or other metadata of the original photos, and PDFs and CSV files
+  contain only what you chose to put in them.
 - **No account, no email.** The tools never ask for your name, email or
   date of birth.
 - **Analytics.** The tool pages currently collect no analytics. Links to

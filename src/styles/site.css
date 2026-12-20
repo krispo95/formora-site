@@ -1,3 +1,8 @@
+/* The landing's faint ink is for large display text; the tools set small hints
+   and table captions in it, which need 4.5:1 against the lavender page. */
+:root { --ink-faint: rgba(22, 20, 31, .66); }
+@media (prefers-color-scheme: dark) { :root { --ink-faint: rgba(236, 235, 242, .66); } }
+
 /* Tools, guides and hubs. The tokens, header, buttons, cards and footer come
    from the landing page's styles.css, loaded first, so the two halves of the
    site cannot drift apart; this file only adds what the landing never needed:
@@ -324,3 +329,109 @@ fieldset.field legend { padding: 0 4px; }
 @media (min-width: 1000px) { .mc-card__sites { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .mc-card__sites .check, .mc-card__show .check { min-height: 40px; }
 .mc-card__show { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); column-gap: 12px; }
+
+/* T03: the measurement guide. Figure beside the instructions on wide screens. */
+.mg { display: grid; gap: 20px; align-items: start; margin: 20px 0; }
+@media (min-width: 820px) { .mg { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); } .mg__figure { position: sticky; top: 84px; } }
+.mg__figure { display: grid; gap: 12px; justify-items: center; }
+.mg__svg { width: 100%; max-width: 300px; height: auto; display: block; }
+@media (max-width: 819px) { .mg__svg { max-width: 220px; } }
+.mg__svg .is-off { display: none; }
+.mg__hit { fill: transparent; }
+.mg__tape { fill: none; stroke: #e0ad3a; stroke-width: 3; opacity: .55; }
+.mg__svg a:hover .mg__tape, .mg__svg a:focus .mg__tape { opacity: 1; }
+.mg__svg a.is-active .mg__tape { opacity: 1; stroke-width: 6; stroke: #d89a1c; }
+.mg__svg a:focus { outline: none; }
+.mg__svg a:focus-visible .mg__hit { stroke: var(--accent); stroke-width: 2; }
+.mg__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.chip {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .92rem;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--accent-fill); border-color: transparent; color: var(--on-accent); }
+.mg__zone { padding: 4px 0 18px; scroll-margin-top: 96px; }
+.mg__zone + .mg__zone { border-top: 1px solid var(--hairline); padding-top: 18px; }
+.mg.is-enhanced .mg__zone + .mg__zone { border-top: 0; padding-top: 4px; }
+.mg__zone:focus { outline: none; }
+.mg__zone h2 { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; margin: 0 0 10px; }
+.mg__order {
+  display: inline-grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent); font-size: .9rem; font-weight: 700; font-family: inherit;
+}
+.mg__facts { margin: 0; display: grid; gap: 4px; }
+.mg__facts dt { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin-top: 10px; }
+.mg__facts dd { margin: 0; }
+.mg:not(.is-male) [data-variant="male"], .mg.is-male [data-variant="female"] { display: none; }
+.mg__steps { margin: 14px 0 0; padding-left: 1.3em; }
+.mg__steps li + li { margin-top: .3em; }
+.mg__note { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 7%, transparent); font-size: .95rem; }
+
+/* T04: the chart preview, drawn as SVG pages from the PDF's own layout. */
+.chart-pages { display: grid; gap: 14px; justify-items: center; margin: 14px 0; }
+.chart-page { width: 100%; max-width: 560px; box-shadow: var(--card-shadow); border-radius: 4px; overflow: hidden; background: #fff; }
+.chart-page svg { display: block; width: 100%; height: auto; }
+.chart-page--a4-landscape, .chart-page--letter-landscape { max-width: 720px; }
+.ba-options .segmented { align-self: start; }
+fieldset.field .input[type="date"] { max-width: 14rem; margin: 2px 0 6px 30px; }
+
+@page a4-portrait { size: A4 portrait; margin: 0; }
+@page a4-landscape { size: A4 landscape; margin: 0; }
+@page letter-portrait { size: letter portrait; margin: 0; }
+@page letter-landscape { size: letter landscape; margin: 0; }
+@media print {
+  html.is-printing-chart body * { visibility: hidden; }
+  html.is-printing-chart .chart-pages, html.is-printing-chart .chart-pages * { visibility: visible; }
+  html.is-printing-chart .chart-pages { position: absolute; inset: 0 auto auto 0; width: 100%; margin: 0; gap: 0; display: block; }
+  html.is-printing-chart .chart-page { max-width: none; width: 100%; box-shadow: none; border-radius: 0; break-after: page; }
+  html.is-printing-chart .chart-page--a4-portrait { page: a4-portrait; }
+  html.is-printing-chart .chart-page--a4-landscape { page: a4-landscape; }
+  html.is-printing-chart .chart-page--letter-portrait { page: letter-portrait; }
+  html.is-printing-chart .chart-page--letter-landscape { page: letter-landscape; }
+}
+.chart-summary { font: inherit; font-size: 1rem; font-weight: 600; color: var(--ink-soft); margin: 0; }
+
+/* T15: form and preview side by side on wide screens, preview kept in view. */
+.pc { display: grid; gap: 18px; align-items: start; margin-top: 20px; }
+@media (min-width: 900px) { .pc { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); } .pc__preview { position: sticky; top: 84px; } }
+.pc__form { margin: 0; }
+.pc__preview { display: grid; gap: 14px; justify-items: stretch; }
+.pc__preview .ba-canvas { justify-self: center; cursor: default; touch-action: auto; }
+.pc__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.pc__metric { display: grid; gap: 8px; }
+.pc__note { min-height: 5.5em; resize: vertical; font: inherit; }
+
+/* T05: the tracker. */
+.tr-h { font-size: 1.25rem; margin: 0; }
+.tr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 10px 14px; }
+@media (max-width: 520px) { .tr-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.tr-cell { display: grid; gap: 4px; font-size: .9rem; color: var(--ink-soft); min-width: 0; }
+.tr-clash { padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.tr-clash p { margin: 0 0 8px; }
+.tr-empty { color: var(--ink-soft); }
+.tr-status { min-height: 1.4em; color: var(--ink-soft); font-size: .95rem; margin: 6px 0; }
+.tr-undo { margin-left: 6px; min-height: 32px; padding: 0 12px; }
+.tr-summary { margin-top: 14px; }
+.tr-chart svg { display: block; width: 100%; height: auto; }
+.tr-grid-line { stroke: var(--hairline); stroke-width: 1; }
+.tr-axis { fill: var(--ink-faint); font-size: 12px; font-family: inherit; }
+.tr-baseline { stroke: var(--ink-faint); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.tr-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.tr-dot { fill: var(--accent); }
+.tr-tablehead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; }
+.tr-tablehead h3 { margin: 0; }
+.tr-actions { display: flex; gap: 6px; margin-top: 6px; }
+.tr-actions .btn--quiet { min-height: 34px; padding: 0 12px; font-size: .85rem; font-weight: 500; }
+.tr-date { white-space: nowrap; }
+.tr-import { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hairline); display: grid; gap: 12px; }
+.tr-import h3 { margin: 0; }
+.tr-import__facts { margin: 0; padding-left: 1.2em; }
+.tr-danger { color: #b3261e; border-color: color-mix(in srgb, #b3261e 40%, transparent); }

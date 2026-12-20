@@ -65,3 +65,7 @@ export function formatSpan(days: number): string {
   const n = Math.abs(days);
   return `${n} ${n === 1 ? 'day' : 'days'}`;
 }
+
+export function addDays(date: CalendarDate, days: number): CalendarDate {
+  return fromDayNumber(dayNumber(date) + days);
+}

@@ -1,0 +1,233 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppStoreCta from '../../components/AppStoreCta.astro';
+import Related from '../../components/Related.astro';
+import Faq from '../../components/Faq.astro';
+import { tool, toolPath } from '../../content/tools';
+import { SITES } from '../../lib/measurements';
+import { LABEL_MAX } from '../../lib/tracker/entries';
+import { href } from '../../content/site';
+
+const entry = tool('T05');
+const path = toolPath(entry);
+const faq = [
+  {
+    q: 'Where is my data kept?',
+    a: 'In this browser tab, and nowhere else, until you tick "Remember on this device". Then it is kept in this browser’s own storage on this device. It is never uploaded, and there is no account, so there is no copy anywhere else.',
+  },
+  {
+    q: 'Will it sync to my phone?',
+    a: 'No. What you keep here stays in this browser on this device. To move it, download the CSV and import it on the other device.',
+  },
+  {
+    q: 'What happens to a measurement I skip?',
+    a: 'Nothing. A missing value stays missing: the chart skips that date for that area and the CSV leaves the cell empty. It is never treated as zero.',
+  },
+  {
+    q: 'Which CSV files can I import?',
+    a: 'Any CSV with a date column and measurement columns named like weight_kg, waist_cm or "Waist (in)". Comma or semicolon separated, with either decimal mark. You see what was recognised and every problem before anything changes.',
+  },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: entry.title,
+  url: new URL(`${import.meta.env.BASE_URL}${path}`, Astro.site).href,
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Any (web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Formora' },
+}];
+---
+<Base
+  title="Body Measurement Tracker Online: History, Charts and CSV, No Account"
+  description={entry.summary}
+  path={path}
+  pageType="tool"
+  crumbs={[{ name: 'Tools', path: 'tools/' }, { name: entry.title, path }]}
+  jsonLd={jsonLd}
+  campaign="site_tool_t05_header"
+>
+  <div data-tool-id={entry.id} data-tracker>
+    <h1>{entry.title}</h1>
+    <p class="intro">Keep every measuring day in one table, see each area on a chart, and compare any two dates. It runs in your browser, with no account.</p>
+
+    <form class="tool card" data-entry-form novalidate>
+      <div class="mc-head">
+        <h2 class="tr-h" data-form-title>Add an entry</h2>
+        <div class="segmented" role="group" aria-label="Units">
+          <button type="button" data-units="metric" aria-pressed="true">cm · kg</button>
+          <button type="button" data-units="us" aria-pressed="false">in · lb</button>
+        </div>
+      </div>
+      <div class="mc-dates">
+        <label class="field"><span class="field__label">Date</span><input class="input" type="date" data-entry-date required></label>
+        <label class="field"><span class="field__label">Label (optional)</span><input class="input" type="text" data-entry-label maxlength={LABEL_MAX} autocomplete="off"></label>
+      </div>
+      <div class="tr-grid">
+        {SITES.map((site) => (
+          <label class="tr-cell">
+            <span>{site.label} <span class="unit" data-unit-label={site.quantity}>{site.quantity === 'mass' ? 'kg' : 'cm'}</span></span>
+            <input class="input input--num" inputmode="decimal" autocomplete="off" data-entry-site={site.id}>
+          </label>
+        ))}
+      </div>
+      <p class="error" data-entry-error role="alert" hidden></p>
+      <div class="tr-clash" data-clash hidden>
+        <p data-clash-text></p>
+        <div class="btn-row">
+          <button type="button" class="btn--quiet" data-action="replace-clash">Replace that entry</button>
+          <button type="button" class="btn--quiet" data-action="add-anyway">Add a second entry</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="submit" class="btn" data-entry-submit>Add entry</button>
+        <button type="button" class="btn--quiet" data-action="cancel-edit" hidden>Cancel</button>
+        <button type="button" class="btn--quiet" data-action="sample">Use sample data</button>
+      </div>
+    </form>
+
+    <section class="result card" data-history aria-labelledby="tr-history-title">
+      <div class="mc-head">
+        <h2 class="tr-h" id="tr-history-title">History</h2>
+        <span class="sample-badge" data-sample-badge hidden>Sample data</span>
+      </div>
+      <p class="tr-empty" data-empty>No entries yet. Add one above, import a CSV below, or try the sample data.</p>
+      <p class="tr-status" data-status role="status" aria-live="polite"></p>
+
+      <div data-has-entries hidden>
+        <div class="ba-options">
+          <label class="field"><span class="field__label">Chart</span><select class="select" data-chart-site></select></label>
+          <label class="field">
+            <span class="field__label">Range</span>
+            <select class="select" data-chart-range>
+              <option value="all">All dates</option>
+              <option value="90">Last 3 months</option>
+              <option value="182">Last 6 months</option>
+              <option value="365">Last 12 months</option>
+            </select>
+          </label>
+          <label class="field"><span class="field__label">Baseline</span><select class="select" data-chart-baseline></select></label>
+        </div>
+        <p class="result__summary tr-summary" data-chart-summary></p>
+        <div class="tr-chart" data-chart></div>
+
+        <div class="tr-tablehead">
+          <h3>Entries</h3>
+          <button type="button" class="btn--quiet" data-action="sort" aria-label="Sort order">Newest first</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table tr-table">
+            <thead><tr><th scope="col">Date</th><th scope="col" data-col-site>Value</th><th scope="col">Change</th></tr></thead>
+            <tbody data-rows></tbody>
+          </table>
+        </div>
+
+        <h3>Compare two entries</h3>
+        <div class="mc-dates">
+          <label class="field"><span class="field__label">Earlier</span><select class="select" data-compare="a"></select></label>
+          <label class="field"><span class="field__label">Later</span><select class="select" data-compare="b"></select></label>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Measurement</th><th scope="col">Change</th><th scope="col">%</th></tr></thead>
+            <tbody data-compare-rows></tbody>
+          </table>
+        </div>
+        <p class="result__note" data-compare-note></p>
+      </div>
+    </section>
+
+    <section class="card tool" aria-labelledby="tr-io-title">
+      <h2 class="tr-h" id="tr-io-title">Import and export</h2>
+      <div class="btn-row">
+        <label class="btn--quiet ba-slot__pick">Import a CSV…<input type="file" accept=".csv,text/csv,text/plain" data-import-file></label>
+        <button type="button" class="btn--quiet" data-action="export" disabled>Download CSV</button>
+      </div>
+      <p class="field__hint">Columns named like <code>date</code>, <code>weight_kg</code>, <code>waist_cm</code> or <code>Waist (in)</code>; comma or semicolon separated. You will see what was found before anything changes.</p>
+
+      <div class="tr-import" data-import hidden>
+        <h3>Check the import</h3>
+        <p class="error" data-import-fatal role="alert" hidden></p>
+        <div data-import-body>
+          <ul class="tr-import__facts" data-import-facts></ul>
+          <label class="field" data-date-order hidden>
+            <span class="field__label">Dates such as 03/04/2026 mean</span>
+            <select class="select" data-date-order-select>
+              <option value="">Choose…</option>
+              <option value="mdy">Month / day / year (March 4)</option>
+              <option value="dmy">Day / month / year (3 April)</option>
+            </select>
+          </label>
+          <div class="table-wrap"><table class="data-table" data-import-preview></table></div>
+          <details data-import-problems-box hidden><summary data-import-problems-title></summary><ul data-import-problems></ul></details>
+          <fieldset class="field">
+            <legend class="field__label">If a date is already in your history</legend>
+            <label class="check"><input type="radio" name="tr-dup" value="keep" checked> Keep what is already there</label>
+            <label class="check"><input type="radio" name="tr-dup" value="replace"> Use the imported row</label>
+          </fieldset>
+          <fieldset class="field">
+            <legend class="field__label">Import as</legend>
+            <label class="check"><input type="radio" name="tr-mode" value="add" checked> Add to my history</label>
+            <label class="check"><input type="radio" name="tr-mode" value="replace"> Replace my history</label>
+          </fieldset>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" data-action="confirm-import">Import</button>
+          <button type="button" class="btn--quiet" data-action="cancel-import">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card tool" aria-labelledby="tr-keep-title">
+      <h2 class="tr-h" id="tr-keep-title">Keep on this device</h2>
+      <label class="check"><input type="checkbox" data-remember> Remember on this device</label>
+      <p class="field__hint">Off by default: closing the tab clears everything. When on, your entries are kept in this browser on this device only — there is no sync and no account, clearing the browser’s data deletes them, and anyone using this browser can see them. Don’t turn it on on a shared computer. Download the CSV now and then as a backup.</p>
+      <div class="btn-row">
+        <button type="button" class="btn--quiet" data-action="clear-all" disabled>Delete all entries</button>
+      </div>
+      <div class="tr-clash" data-confirm-clear hidden>
+        <p data-confirm-clear-text></p>
+        <div class="btn-row">
+          <button type="button" class="btn--quiet tr-danger" data-action="confirm-clear">Yes, delete everything</button>
+          <button type="button" class="btn--quiet" data-action="cancel-clear">Keep my entries</button>
+        </div>
+      </div>
+    </section>
+
+    <AppStoreCta
+      campaign="site_tool_t05"
+      placement="after_result"
+      line="Formora keeps this history on your iPhone with a chart for every area, progress photos beside the numbers, and nothing to upload."
+      hidden
+    />
+
+    <section class="prose">
+      <h2>How the tracker works</h2>
+      <p>Each entry is one measuring day: a date, an optional label, and whichever areas you measured. Values are stored in centimetres and kilograms and converted for display, so switching units never changes a number.</p>
+      <p>The chart shows one area at a time over the range you choose. The baseline is the entry everything is compared against — the first one in the range unless you pick another — and the table shows each entry’s change from it. To see every area between two days at once, use "Compare two entries".</p>
+      <p>Not sure your numbers are comparable? The <a href={href('tools/body-measurement-guide/')}>measurement guide</a> shows where the tape goes, and a <a href={href('tools/body-measurement-chart/')}>printable chart</a> is handy to fill in by the mirror and type in later.</p>
+    </section>
+
+    <Faq items={faq} />
+
+    <Related links={[
+      { path: 'tools/body-measurement-chart/', title: 'Printable Body Measurement Chart', note: 'Fill it in by hand, type it in here later.' },
+      { path: 'tools/body-measurement-comparison/', title: 'Body Measurement Comparison', note: 'A quick one-off comparison of two dates.' },
+      { path: 'guides/how-often-take-body-measurements/', title: 'How Often to Take Body Measurements', note: 'Enough entries to see a trend, not so many that noise wins.' },
+    ]} />
+
+    <AppStoreCta
+      campaign="site_tool_t05_footer"
+      placement="page_footer"
+      line="Measurements, weight and progress photos in one private place on your iPhone."
+    />
+  </div>
+</Base>
+
+<script>
+  import { mountTracker } from '../../components/tools/tracker';
+  const root = document.querySelector<HTMLElement>('[data-tracker]');
+  if (root) mountTracker(root);
+</script>

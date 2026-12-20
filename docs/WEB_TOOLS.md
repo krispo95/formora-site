@@ -51,9 +51,36 @@ Node 24 (`.nvmrc`); Astro 7 needs ≥ 22.12.
 | --- | --- | --- | --- |
 | T01 | `/tools/before-after-photo-maker/` | **Built** | Side by side / stacked export, on-screen slider, 3 sizes, 4 styles, captions (Before/After, dates, own words, none) + optional second line, drag + keyboard-accessible zoom/position, PNG/JPEG, share sheet where supported, optional mark. Photos decoded to ≤2600 px, EXIF orientation applied, all metadata stripped (including the EXIF block Safari's encoder adds). |
 | T02 | `/tools/body-measurement-comparison/` | **Built** | 12 sites in the app's order, cm·kg / in·lb, change and %, no totals, no good/bad colouring, insufficient-data handling, CSV + PNG export. |
-| T03–T15 | — | Planned | No page, no hub card, no sitemap entry until built. |
+| T03 | `/tools/body-measurement-guide/` | **Built** | The app's own body drawings (female/male) with the tape placed from the app's `MeasurementTip.tape` levels (alpha scan, same method as the app); 9 areas in measuring order; where/how/avoid copy taken from the app's English tips, plus 3 steps each; protocol notes (waist, upper arm) and left/right note; one area at a time with chips and figure links, full list without JS. WHO waist protocol cited from `src/content/sources.ts`. |
+| T04 | `/tools/body-measurement-chart/` | **Built** | A4 / US Letter (default by browser language), auto/portrait/landscape, cm·kg / in·lb, any of the 12 areas + notes, 4/8/12/16 rows, blank or weekly dates. One layout → vector PDF (own writer, standard Helvetica, no dependency) and SVG preview/print. Turns landscape, then splits columns into parts rather than going under 8.5 pt. Blank CSV template in the chosen units. |
+| T05 | `/tools/body-measurement-tracker/` | **Built** | Add/edit/delete (with undo), same-date clash asks replace or keep both, label ≤ 40, chart per area with range and baseline, entry table, compare any two entries, CSV import with preview (see below) and CSV v1 export. Memory only by default; "Remember on this device" → IndexedDB, unticking deletes the database; delete-all asks first. |
+| T15 | `/tools/progress-card-maker/` | **Built** | Title, period, weight, up to 3 measurements, average steps, workouts, a note (≤ 140), each with "Show on card". Only typed numbers and their differences, neutral colours. 1080×1350 / 1080×1080 / 1080×1920, 4 styles, PNG/JPEG/share, printable PDF (card as an image on A4/Letter so any script prints as drawn). |
+| T06–T14 | — | Planned | Stages 3–4. No page, no hub card, no sitemap entry until built. |
 
-Stages 2–4 (T03–T15, the remaining guides, compare pages) are not started.
+Guides live: take-progress-photos, compare-progress-pictures (stage 1);
+measure-your-waist, how-often-take-body-measurements,
+printable-body-measurement-chart (stage 2). `track-body-measurements-iphone`
+waits for T08, which it should link to.
+
+### CSV import (T05)
+
+- UTF-8 with or without BOM; comma or semicolon (detected from the header);
+  quoted fields with doubled quotes; CRLF or LF.
+- Headers are matched loosely: `weight_kg`, `Weight (lb)`, `Waist cm`,
+  `left_thigh`, `Datum`/`fecha`/`дата` for the date. A unit in the header wins;
+  a bare header uses the units chosen on the page, and the preview says so.
+- Dates: ISO (with or without time), `Y/M/D`, `D.M.Y`, and `M/D/Y` or `D/M/Y`
+  when a day over 12 settles it — otherwise the person is asked which.
+- Values must be plain numbers in the plausible range (same bounds as
+  everywhere); anything else becomes an empty cell and a listed problem. Rows
+  without a date or without any value are skipped and counted.
+- Steps and workout columns are recognised and reported as unused; unknown
+  columns are listed as ignored.
+- Limits: 2 MB, 5000 rows. Nothing changes until "Import" is pressed; a date
+  already in the history keeps the existing entry or takes the imported one,
+  as chosen — never averaged. "Replace my history" is an explicit option.
+- Export: CSV v1 columns, then `label`; numbers as numbers, the label defused
+  against formulas.
 
 ### Decisions made without the owner
 
@@ -69,6 +96,16 @@ Stages 2–4 (T03–T15, the remaining guides, compare pages) are not started.
 - **Second footer links on the landing**: "Free tools" and "Guides", translated
   in RU/ES with "(in English)", since the tools are English-only.
 - **No analytics provider** (see below).
+- **T03 figure choice** is labelled "Female figure / Male figure" and only
+  changes the drawing and the three lines whose protocol differs (neck, chest,
+  waist), as in the app.
+- **T04 paper default** follows the browser language (US/Canada → Letter).
+- **T05 clash on a date** offers "replace" or "add a second entry" instead of
+  merging values.
+- **T15 PDF** embeds the card as a JPEG rather than PDF text, because the
+  standard PDF fonts cannot print Cyrillic and nothing is embedded.
+- **Faint text colour** on generated pages is darker than the landing's
+  (`--ink-faint` .66 instead of .56): small hints failed 4.5:1 on lavender.
 
 ## Privacy and security
 
@@ -81,6 +118,10 @@ Stages 2–4 (T03–T15, the remaining guides, compare pages) are not started.
 - Photos, values, notes and file names stay in memory. Nothing is written to
   localStorage, cookies or the URL (checked in e2e). Photos are released on
   Start over and on leaving the page.
+- The one exception is T05's opt-in "Remember on this device": an IndexedDB
+  database `formora-tracker` plus the flag `formora.tracker.remember` in
+  localStorage, so the database is never opened (or created) for anyone who
+  did not tick it. Unticking deletes both; e2e checks that neither is left.
 - `no-console` is a lint error in site code: nothing typed can end up in a log.
 - CSV export defuses `= + - @ tab CR` at the start of free-text cells; numbers
   go out as numbers.
@@ -123,28 +164,40 @@ this.
 | --- | --- | --- |
 | Lint | `npm run lint` | clean |
 | Types | `npm run check` | 0 errors |
-| Unit | `npm test` | 34 passed |
-| Build | `npm run build` | 8 pages + sitemap |
-| E2E | `npm run e2e` | 100 passed: 25 tests × iPhone 390×844 (WebKit), iPhone 430×932 (WebKit), 768×1024 (Chromium), 1440×900 (Chromium) |
-| Lighthouse 12, mobile | see below | T01: perf 95, a11y 100, best practices 100, SEO 100, LCP 1.5 s, CLS 0. T02: 100/100/100/100, LCP 1.4 s. Guide: 100/100/100/100, LCP 1.2 s. |
+| Unit | `npm test` | 62 passed (units, dates, compare, CSV write/parse/import/merge, layout, analytics, metadata stripping, PDF writer and chart layout, card size) |
+| Build | `npm run build` | 14 pages + sitemap |
+| E2E | `npm run e2e` | 220 passed: 55 tests × iPhone 390×844 (WebKit), iPhone 430×932 (WebKit), 768×1024 (Chromium), 1440×900 (Chromium) |
+| Lighthouse 12, mobile | see below | Stage 1: T01 95/100/100/100, T02 and guide 100s. Stage 2: performance 99–100, accessibility 100 after the colour fix, SEO 100, LCP 1.2–1.8 s, CLS 0. Best practices showed 79 only because that run was over plain http on the LAN (`is-on-https`); nothing else failed. |
 
-The e2e suite covers: direct URL and no-JS content on every page, canonical
-and meta, no console errors or CSP violations, no request to any other origin,
-no POST, synthetic secrets (a file name, a note, values) never on the wire or
-in storage, all internal links 200, sitemap format; T02 −3 cm / −3.75%, unit
-switch, comma decimals, invalid input, sample/clear, CSV and PNG export; T01
-real JPEG with EXIF orientation 6 and GPS exported upright at 1080×1350 with
-no metadata, all three sizes, JPEG, wrong file type, swap, slider, start over,
-keyboard controls.
+The e2e suite covers, on top of stage 1: T03 one area at a time from chips,
+figure and keyboard, the men's wording, the full list; T04 portrait → landscape
+→ parts, a valid A4 PDF with weekly dates, the CSV template in inches, nothing
+to download with no column; T05 add/edit/delete/undo, missing values shown as
+missing (not zero), date clash, a semicolon CSV with BOM, decimal commas, a
+bad value and a formula label (preview first, nothing changed before
+confirming, kept/added counts, exact CSV v1 export), nothing kept across a
+reload without opt-in, kept with it, forgotten after unticking, delete-all
+confirmation; T15 all three sizes at exact dimensions, the PDF, a hidden number
+and a hidden note leave the PNG byte-identical to one without them, invalid
+input flagged. PDFs were also rendered with macOS `sips` (CoreGraphics) to
+check them by eye, and printing was checked with Chromium's print-to-PDF.
 
 **Not done:** a real iPhone (WebKit in Playwright is the engine, not the
 device — memory limits with a 48 MP photo are untested), VoiceOver (only the
-accessibility tree and keyboard), print, Android Chrome on a device.
+accessibility tree and keyboard), printing on paper, Android Chrome on a
+device, Safari's handling of the per-page `@page` sizes when printing T04
+(the PDF is the dependable route and the page says to pick the paper size).
 
 Lighthouse was run with Playwright's Chromium against `node scripts/serve-dist.mjs`:
 
 ```bash
 CHROME_PATH=… npx lighthouse@12 http://127.0.0.1:4331/formora-site/tools/before-after-photo-maker/ --form-factor=mobile
+```
+
+To look at the build on a phone on the same Wi-Fi:
+
+```bash
+npm run build && node scripts/serve-dist.mjs 4340 "$(ipconfig getifaddr en0)"
 ```
 
 ## Switching Pages to the build (needs the owner)
@@ -180,10 +233,13 @@ config change and was not done.
 ## Open items
 
 - Owner: Pages source switch, merge, Search Console, analytics decision,
-  privacy-policy update in `formora-legal`.
-- Next stages: T03–T05 and T15 (stage 2), T06–T08 (stage 3), T09–T14,
-  remaining guides and compare pages (stage 4). The body-fat calculator will
-  use the US Navy (Hodgdon & Beckett) formula the app uses
-  (`Services/BodyFatCalculator.swift`), after checking the original paper.
-- Health-related guides need the source registry (`src/content/sources.ts`,
-  not created yet: the two guides published so far make no health claims).
+  privacy-policy update in `formora-legal` (the draft now also covers T05's
+  opt-in storage).
+- Next stages: T06–T08 (stage 3), T09–T14, the remaining guides and compare
+  pages (stage 4). The body-fat calculator will use the US Navy (Hodgdon &
+  Beckett) formula the app uses (`Services/BodyFatCalculator.swift`), after
+  checking the original paper; each health method goes into
+  `src/content/sources.ts` with the date it was checked.
+- The T03 drawings are the app's `hint_body_female/male`, resized to 512 px
+  WebP in `public/assets/guide/`. If the app's drawings or tape levels change,
+  rerun the alpha scan that produced `src/content/figure-spots.ts`.

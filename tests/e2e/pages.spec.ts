@@ -5,7 +5,14 @@ const PAGES = [
   'tools/',
   'tools/before-after-photo-maker/',
   'tools/body-measurement-comparison/',
+  'tools/body-measurement-guide/',
+  'tools/body-measurement-chart/',
+  'tools/body-measurement-tracker/',
+  'tools/progress-card-maker/',
   'guides/',
+  'guides/measure-your-waist/',
+  'guides/how-often-take-body-measurements/',
+  'guides/printable-body-measurement-chart/',
   'guides/take-progress-photos/',
   'guides/compare-progress-pictures/',
 ];
@@ -45,7 +52,8 @@ test('internal links all resolve', async ({ page, request }) => {
   const seen = new Set<string>();
   for (const path of PAGES) {
     await page.goto(path);
-    const hrefs = await page.locator('a[href]').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+    // SVG links (the measurement guide's figure) have no string `href`, so resolve the attribute.
+    const hrefs = await page.locator('a[href]').evaluateAll((as) => as.map((a) => new URL(a.getAttribute('href')!, location.href).href));
     for (const href of hrefs) {
       if (!href.startsWith('http://127.0.0.1:4330/')) continue;
       const clean = href.split('#')[0]!;

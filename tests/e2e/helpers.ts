@@ -40,9 +40,11 @@ export function watchConsole(page: Page): () => string[] {
 }
 
 export async function expectNoSecretsInStorage(page: Page): Promise<void> {
-  const dump = await page.evaluate(() => JSON.stringify({
+  const dump = await page.evaluate(async () => JSON.stringify({
     local: { ...localStorage }, session: { ...sessionStorage }, cookie: document.cookie, url: location.href,
+    databases: indexedDB.databases ? (await indexedDB.databases()).map((d) => d.name) : [],
   }));
+  expect(dump).not.toContain('formora-tracker');
   for (const s of ['SECRETNOTE-7731', 'SECRET-PHOTO-9f3k', '77.77']) expect(dump).not.toContain(s);
 }
 
