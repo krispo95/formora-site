@@ -6,7 +6,6 @@ import Faq from '../../components/Faq.astro';
 import { tool, toolPath } from '../../content/tools';
 import { ZONES, PAIRED, LIMB_NOTE, type Line } from '../../content/measurement-guide';
 import { SPOTS, FIGURE_ASPECT, type Figure } from '../../content/figure-spots';
-import { SITES } from '../../lib/measurements';
 import { source } from '../../content/sources';
 import { href } from '../../content/site';
 
@@ -16,7 +15,9 @@ const who = source('who-waist-2008');
 const W = 512;
 const H = Math.round(W * FIGURE_ASPECT);
 const figures: Figure[] = ['female', 'male'];
-const label = (id: string) => SITES.find((s) => s.id === id)!.label;
+// A paired area's two spots are the person's right and left; the figure
+// faces the viewer, so the right one is drawn on the image's left.
+const label = (title: string, spot: string) => `${title} (${spot.endsWith('_left') ? 'left' : 'right'})`;
 const faq = [
   {
     q: 'What kind of tape should I use?',
@@ -81,16 +82,24 @@ const variant = (line: Line) => line.male
                 {fig === 'female'
                   ? <image href={href(`assets/guide/body-${fig}.webp`)} width={W} height={H} aria-hidden="true" />
                   : <image data-href={href(`assets/guide/body-${fig}.webp`)} width={W} height={H} aria-hidden="true" />}
-                <g class="mg__ghost" data-layer="ghost" aria-hidden="true"></g>
                 <g class="mg__front" data-layer="front" aria-hidden="true"></g>
                 {ZONES.flatMap((zone) => zone.spots.map((spot) => {
                   const s = SPOTS[fig][spot]!;
                   return (
-                    <a href={`#zone-${zone.id}`} data-zone-link={zone.id} aria-label={zone.spots.length > 1 ? label(spot) : zone.title}>
+                    <a href={`#zone-${zone.id}`} data-zone-link={zone.id} aria-label={zone.spots.length > 1 ? label(zone.title, spot) : zone.title}>
                       <ellipse class="mg__hit" cx={s.cx * W} cy={s.cy * H} rx={Math.max(s.rx * W, 22)} ry={18} />
                     </a>
                   );
                 }))}
+              </g>
+            ))}
+          </svg>
+          <svg class="mg__art" viewBox={`0 0 ${W} ${W}`} data-mg-art aria-hidden="true">
+            {figures.map((fig) => (
+              <g data-art={fig} class={fig === 'male' ? 'is-off' : undefined}>
+                <g data-layer="back"></g>
+                <image data-href={href(`assets/guide/arm-${fig}.webp`)} width={W} height={W} />
+                <g class="mg__front" data-layer="front"></g>
               </g>
             ))}
           </svg>
@@ -101,7 +110,7 @@ const variant = (line: Line) => line.male
       <div class="mg__zones">
         <div class="mg__chips" role="group" aria-label="Areas" data-chips hidden>
           {ZONES.map((zone) => (
-            <button type="button" class="chip" data-zone-pick={zone.id} data-zone-spots={zone.spots.join(' ')} aria-pressed="false">{zone.order}. {zone.title}</button>
+            <button type="button" class="chip" data-zone-pick={zone.id} data-zone-spots={zone.spots.join(' ')} data-zone-art={zone.art ? JSON.stringify(zone.art) : undefined} aria-pressed="false">{zone.order}. {zone.title}</button>
           ))}
         </div>
         <p class="mg__hint" data-mg-hint hidden>Tap an area on the figure, or pick one above. The figure zooms in and shows where the tape goes.</p>

@@ -51,7 +51,7 @@ Node 24 (`.nvmrc`); Astro 7 needs ≥ 22.12.
 | --- | --- | --- | --- |
 | T01 | `/tools/before-after-photo-maker/` | **Built** | Side by side / stacked export, on-screen slider, 3 sizes, 4 styles, captions (Before/After, dates, own words, none) + optional second line, drag + keyboard-accessible zoom/position, PNG/JPEG, share sheet where supported, optional mark. Photos decoded to ≤2600 px, EXIF orientation applied, all metadata stripped (including the EXIF block Safari's encoder adds). |
 | T02 | `/tools/body-measurement-comparison/` | **Built** | 12 sites in the app's order, cm·kg / in·lb, change and %, no totals, no good/bad colouring, insufficient-data handling, CSV + PNG export. |
-| T03 | `/tools/body-measurement-guide/` | **Built** | The app's own body drawings (female/male) with the tape placed from the app's `MeasurementTip.tape` levels (alpha scan, same method as the app); 9 areas in measuring order; where/how/avoid copy taken from the app's English tips, plus 3 steps each; protocol notes (waist, upper arm) and left/right note; one area at a time with chips and figure links, full list without JS. WHO waist protocol cited from `src/content/sources.ts`. |
+| T03 | `/tools/body-measurement-guide/` | **Built** | The app's own body drawings (female/male) with the tape placed from the app's `MeasurementTip.tape` levels (alpha scan, same method as the app); the same 12 areas as the app's tips, in its order, with biceps and forearms on the app's bent-arm drawing; where/how/avoid copy taken from the app's English tips, plus 3 steps each; protocol notes (waist, upper arm) and left/right note; one area at a time with chips and figure links, full list without JS. WHO waist protocol cited from `src/content/sources.ts`. |
 | T04 | `/tools/body-measurement-chart/` | **Built** | A4 / US Letter (default by browser language), auto/portrait/landscape, cm·kg / in·lb, any of the 12 areas + notes, 4/8/12/16 rows, blank or weekly dates. One layout → vector PDF (own writer, standard Helvetica, no dependency) and SVG preview/print. Turns landscape, then splits columns into parts rather than going under 8.5 pt. Blank CSV template in the chosen units. |
 | T05 | `/tools/body-measurement-tracker/` | **Built** | Add/edit/delete (with undo), same-date clash asks replace or keep both, label ≤ 40, chart per area with range and baseline, entry table, compare any two entries, CSV import with preview (see below) and CSV v1 export. Memory only by default; "Remember on this device" → IndexedDB, unticking deletes the database; delete-all asks first. |
 | T15 | `/tools/progress-card-maker/` | **Built** | Title, period, weight, up to 3 measurements, average steps, workouts, a note (≤ 140), each with "Show on card". Only typed numbers and their differences, neutral colours. 1080×1350 / 1080×1080 / 1080×1920, 4 styles, PNG/JPEG/share, printable PDF (card as an image on A4/Letter so any script prints as drawn). |
@@ -392,5 +392,11 @@ config change and was not done.
   1024 px, as WebP in `public/assets/guide/`, so the zoomed view stays sharp;
   the male one is fetched only when someone switches to it. The tape on them
   is the app's `MeasuringTapeIllustration` redrawn in SVG (same palette,
-  tick rhythm and buckle), wrapped once after the zoom rather than looped. If the app's drawings or tape levels change,
-  rerun the alpha scan that produced `src/content/figure-spots.ts`.
+  tick rhythm and buckle), wrapped once after the zoom rather than looped.
+  As in the app, the back half sits behind the drawing, so only its ends
+  show past the body. Biceps and forearms use the app's `hint_arm_*`
+  drawing (768 px WebP) with the tape where `MeasurementTip.artwork` puts
+  it; those placements live in `src/content/measurement-guide.ts`. If the
+  drawings or the tape levels change, run `node scripts/figure-spots.mjs`:
+  it rescans the WebP files the page shows, which is what keeps the tape
+  on the outline.

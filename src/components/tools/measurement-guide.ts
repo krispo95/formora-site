@@ -1,5 +1,6 @@
 import { track, trackStartedOnce } from '../../lib/analytics/track';
 import { SPOTS, FIGURE_ASPECT, type Figure, type Spot } from '../../content/figure-spots';
+import type { ZoneArt } from '../../content/measurement-guide';
 
 const TOOL_ID = 'T03';
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -63,7 +64,7 @@ export function viewFor(spots: readonly Spot[], zone: string): View {
   };
 }
 
-interface Loop { cx: number; cy: number; rx: number; ry: number; band: number; px: number }
+interface Loop { cx: number; cy: number; rx: number; ry: number; band: number; px: number; tilt?: number }
 
 /** Top edge of the band at angle `t`; the band is centred on the ellipse. */
 const topAt = (l: Loop, t: number): [number, number] => [l.cx + l.rx * Math.cos(t), l.cy + l.ry * Math.sin(t) - l.band / 2];
@@ -165,6 +166,9 @@ function drawSide(layer: SVGGElement, loops: Loop[], progress: number, front: bo
       }));
     }
   }
+  const tilt = loops[0]?.tilt;
+  if (tilt) layer.setAttribute('transform', `rotate(${tilt} ${f(loops[0]!.cx)} ${f(loops[0]!.cy)})`);
+  else layer.removeAttribute('transform');
   layer.replaceChildren(...nodes);
 }
 
@@ -192,6 +196,8 @@ function drawScale(layer: SVGGElement, settled: boolean): void {
  */
 export function mountMeasurementGuide(root: HTMLElement): void {
   const svg = root.querySelector<SVGSVGElement>('[data-mg-svg]')!;
+  const artSvg = root.querySelector<SVGSVGElement>('[data-mg-art]')!;
+  const stage = svg.parentElement!;
   const panels = [...root.querySelectorAll<HTMLElement>('[data-zone-panel]')];
   const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-zone-pick]')];
   const links = [...root.querySelectorAll<SVGAElement>('[data-zone-link]')];
@@ -200,6 +206,7 @@ export function mountMeasurementGuide(root: HTMLElement): void {
   const whole = root.querySelector<HTMLButtonElement>('[data-whole]')!;
   const showAll = root.querySelector<HTMLButtonElement>('[data-show-all]')!;
   const spotsOf = new Map(chips.map((c) => [c.dataset.zonePick!, (c.dataset.zoneSpots ?? '').split(' ').filter(Boolean)]));
+  const artOf = new Map(chips.filter((c) => c.dataset.zoneArt).map((c) => [c.dataset.zonePick!, JSON.parse(c.dataset.zoneArt!) as ZoneArt]));
 
   let current: string | null = null;
   let figure: Figure = 'female';
@@ -207,14 +214,13 @@ export function mountMeasurementGuide(root: HTMLElement): void {
   let view: View = { ...FULL };
   let run = 0;
 
-  const layers = (fig: Figure): Record<'back' | 'ghost' | 'front', SVGGElement> => {
-    const g = root.querySelector<SVGGElement>(`[data-figure="${fig}"]`)!;
-    return {
-      back: g.querySelector<SVGGElement>('[data-layer="back"]')!,
-      ghost: g.querySelector<SVGGElement>('[data-layer="ghost"]')!,
-      front: g.querySelector<SVGGElement>('[data-layer="front"]')!,
-    };
-  };
+  type Layers = Record<'back' | 'front', SVGGElement>;
+  const layersIn = (g: Element): Layers => ({
+    back: g.querySelector<SVGGElement>('[data-layer="back"]')!,
+    front: g.querySelector<SVGGElement>('[data-layer="front"]')!,
+  });
+  const layers = (fig: Figure): Layers => layersIn(root.querySelector(`[data-figure="${fig}"]`)!);
+  const artLayers = (fig: Figure): Layers => layersIn(root.querySelector(`[data-art="${fig}"]`)!);
 
   const setView = (v: View): void => {
     view = v;
@@ -223,7 +229,7 @@ export function mountMeasurementGuide(root: HTMLElement): void {
 
   const clearTape = (): void => {
     for (const fig of ['female', 'male'] as const) {
-      for (const layer of Object.values(layers(fig))) layer.replaceChildren();
+      for (const layer of [...Object.values(layers(fig)), ...Object.values(artLayers(fig))]) layer.replaceChildren();
     }
   };
 
@@ -237,16 +243,30 @@ export function mountMeasurementGuide(root: HTMLElement): void {
     });
   };
 
+  /**
+   * The loop on a zone drawing, placed by hand as in the app: a shallower
+   * ellipse and a slimmer band than on the figure, so on a close-up limb it
+   * reads as a tape lying on the arm rather than a bar across it.
+   */
+  const artLoop = (art: ZoneArt): Loop => {
+    const px = (artSvg.getBoundingClientRect().width || 240) / W;
+    const rx = (figure === 'male' ? art.maleRadius : art.radius) * W;
+    return {
+      cx: art.cx * W, cy: art.cy * W, rx,
+      ry: Math.max(rx * 0.18, 5 / px),
+      band: Math.min(11, Math.max(7, rx * px * 0.28)) / px,
+      px, tilt: art.tilt,
+    };
+  };
+
   const drawTape = (zone: string, loops: Loop[], progress: number): void => {
-    const l = layers(figure);
+    const l = artOf.has(zone) ? artLayers(figure) : layers(figure);
     if (zone === 'weight') {
       l.back.replaceChildren();
-      l.ghost.replaceChildren();
       drawScale(l.front, progress >= 1);
       return;
     }
     drawSide(l.back, loops, progress, false);
-    drawSide(l.ghost, loops, progress, false);
     drawSide(l.front, loops, progress, true);
   };
 
@@ -254,6 +274,30 @@ export function mountMeasurementGuide(root: HTMLElement): void {
   function show(zone: string | null): void {
     const token = ++run;
     clearTape();
+    const art = zone ? artOf.get(zone) : undefined;
+    stage.classList.toggle('is-art', art !== undefined);
+    if (art) {
+      // The figure fades out where it is; the arm fades in and its tape
+      // wraps once the drawing is there.
+      const group = root.querySelector(`[data-art="${figure}"]`)!;
+      const image = group.querySelector<SVGImageElement>('image[data-href]');
+      if (image) {
+        image.setAttribute('href', image.dataset.href!);
+        image.removeAttribute('data-href');
+      }
+      root.querySelectorAll<SVGGElement>('[data-art]').forEach((g) => g.classList.toggle('is-off', g !== group));
+      const loops = [artLoop(art)];
+      if (reduceMotion()) { drawTape(zone!, loops, 1); return; }
+      const begin = performance.now() + 250;
+      const step = (now: number): void => {
+        if (token !== run) return;
+        const p = clamp((now - begin) / WRAP_MS, 0, 1);
+        drawTape(zone!, loops, ease(p));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      return;
+    }
     const spots = zone ? (spotsOf.get(zone) ?? []).map((id) => SPOTS[figure][id]!) : [];
     const target = zone ? viewFor(spots, zone) : { ...FULL };
     svg.classList.toggle('is-zoomed', target.w < W - 1);

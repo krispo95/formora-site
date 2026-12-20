@@ -376,7 +376,14 @@ fieldset.field legend { padding: 0 4px; }
 .mg__svg a:focus { outline: none; }
 .mg__svg a:focus-visible .mg__hit { stroke: var(--accent); stroke-width: 2; }
 /* The half of the tape behind the body shows through it, faintly. */
-.mg__ghost { opacity: .3; }
+/* The bent-arm drawing for the arm areas, laid over the figure and
+   crossfaded with it, so the figure keeps its zoom underneath. */
+.mg__svg, .mg__art { transition: opacity .35s ease; }
+.mg__art { position: absolute; left: 0; top: 50%; width: 100%; height: auto; transform: translateY(-50%); opacity: 0; pointer-events: none; }
+.mg__art .is-off { display: none; }
+.mg__stage.is-art .mg__art { opacity: 1; }
+.mg__stage.is-art .mg__svg { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .mg__svg, .mg__art { transition: none; } }
 .mg__front { filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .2)); }
 .mg__scale-body { fill: var(--accent-fill); fill-opacity: .9; }
 .mg__scale text { font: 700 14px/1 var(--font-sans); }
