@@ -388,6 +388,9 @@ config change and was not done.
   Beckett) formula the app uses (`Services/BodyFatCalculator.swift`), after
   checking the original paper; each health method goes into
   `src/content/sources.ts` with the date it was checked.
-- The T03 drawings are the app's `hint_body_female/male`, resized to 512 px
-  WebP in `public/assets/guide/`. If the app's drawings or tape levels change,
+- The T03 drawings are the app's `hint_body_female/male` at their full
+  1024 px, as WebP in `public/assets/guide/`, so the zoomed view stays sharp;
+  the male one is fetched only when someone switches to it. The tape on them
+  is the app's `MeasuringTapeIllustration` redrawn in SVG (same palette,
+  tick rhythm and buckle), wrapped once after the zoom rather than looped. If the app's drawings or tape levels change,
   rerun the alpha scan that produced `src/content/figure-spots.ts`.

@@ -62,6 +62,12 @@ for (const path of PAGES) {
     await page.waitForLoadState('networkidle');
     expect(errors()).toEqual([]);
     expect(net.problems()).toEqual([]);
+    // Nothing pushes the page sideways, and file pickers show only their
+    // own button, never the browser's "Choose File / no file selected".
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    for (const box of await page.locator('input[type="file"]').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width))) {
+      expect(box).toBeLessThanOrEqual(1);
+    }
   });
 }
 

@@ -59,7 +59,7 @@ const variant = (line: Line) => line.male
 >
   <div data-tool-id={entry.id}>
     <h1>{entry.title}</h1>
-    <p class="intro">Where the tape goes for each area, how to stand, and the mistake that most often spoils the number. Pick an area on the figure or in the list.</p>
+    <p class="intro">Where the tape goes for each area, how to stand, and the mistake that most often spoils the number. Pick an area on the figure or in the list to see the tape on it.</p>
 
     <div class="mg card" data-mg>
       <div class="mg__figure">
@@ -67,31 +67,44 @@ const variant = (line: Line) => line.male
           <button type="button" data-figure-pick="female" aria-pressed="true">Female figure</button>
           <button type="button" data-figure-pick="male" aria-pressed="false">Male figure</button>
         </div>
-        <svg class="mg__svg" viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Body figure. Each area is a link to its instructions.">
-          {figures.map((fig) => (
-            <g data-figure={fig} class={fig === 'male' ? 'is-off' : undefined}>
-              <image href={href(`assets/guide/body-${fig}.webp`)} width={W} height={H} aria-hidden="true" />
-              {ZONES.flatMap((zone) => zone.spots.map((spot) => {
-                const s = SPOTS[fig][spot]!;
-                const cx = s.cx * W, cy = s.cy * H, rx = s.rx * W;
-                return (
-                  <a href={`#zone-${zone.id}`} data-zone-link={zone.id} aria-label={zone.spots.length > 1 ? label(spot) : zone.title}>
-                    <ellipse class="mg__hit" cx={cx} cy={cy} rx={Math.max(rx, 22)} ry={18} />
-                    <ellipse class="mg__tape" cx={cx} cy={cy} rx={rx} ry={Math.max(4, rx * 0.22)} />
-                  </a>
-                );
-              }))}
-            </g>
-          ))}
-        </svg>
+        <div class="mg__stage">
+          <svg class="mg__svg" viewBox={`0 0 ${W} ${H}`} data-mg-svg role="group" aria-label="Body figure. Each area is a link to its instructions.">
+            <defs>
+              <linearGradient id="mg-tape-front" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f7d66f" />
+                <stop offset="1" stop-color="#ebc255" />
+              </linearGradient>
+            </defs>
+            {figures.map((fig) => (
+              <g data-figure={fig} class={fig === 'male' ? 'is-off' : undefined}>
+                <g class="mg__back" data-layer="back" aria-hidden="true"></g>
+                {fig === 'female'
+                  ? <image href={href(`assets/guide/body-${fig}.webp`)} width={W} height={H} aria-hidden="true" />
+                  : <image data-href={href(`assets/guide/body-${fig}.webp`)} width={W} height={H} aria-hidden="true" />}
+                <g class="mg__ghost" data-layer="ghost" aria-hidden="true"></g>
+                <g class="mg__front" data-layer="front" aria-hidden="true"></g>
+                {ZONES.flatMap((zone) => zone.spots.map((spot) => {
+                  const s = SPOTS[fig][spot]!;
+                  return (
+                    <a href={`#zone-${zone.id}`} data-zone-link={zone.id} aria-label={zone.spots.length > 1 ? label(spot) : zone.title}>
+                      <ellipse class="mg__hit" cx={s.cx * W} cy={s.cy * H} rx={Math.max(s.rx * W, 22)} ry={18} />
+                    </a>
+                  );
+                }))}
+              </g>
+            ))}
+          </svg>
+          <button type="button" class="btn--quiet mg__whole" data-whole hidden>Whole figure</button>
+        </div>
       </div>
 
       <div class="mg__zones">
         <div class="mg__chips" role="group" aria-label="Areas" data-chips hidden>
           {ZONES.map((zone) => (
-            <button type="button" class="chip" data-zone-pick={zone.id} aria-pressed={zone.id === 'waist' ? 'true' : 'false'}>{zone.order}. {zone.title}</button>
+            <button type="button" class="chip" data-zone-pick={zone.id} data-zone-spots={zone.spots.join(' ')} aria-pressed="false">{zone.order}. {zone.title}</button>
           ))}
         </div>
+        <p class="mg__hint" data-mg-hint hidden>Tap an area on the figure, or pick one above. The figure zooms in and shows where the tape goes.</p>
 
         {ZONES.map((zone) => (
           <section class="mg__zone" id={`zone-${zone.id}`} data-zone-panel={zone.id} tabindex="-1" aria-labelledby={`zone-${zone.id}-title`}>

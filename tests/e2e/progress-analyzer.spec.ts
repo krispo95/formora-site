@@ -32,6 +32,8 @@ test('sample data: stable weight, changing waist, workouts — with a preview th
   await expect(page.locator('.nt-insight[data-template="workouts"]')).toBeVisible();
   const text = await page.locator('[data-insights]').innerText();
   expect(text).not.toMatch(/\b(fat loss|muscle gain|recomposition|because)\b/i);
+  // The 1080-pixel report is shown scaled to the page, not at full size.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 
   const png = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download image' }).click();
