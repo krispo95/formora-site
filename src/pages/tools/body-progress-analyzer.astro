@@ -1,0 +1,195 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppStoreCta from '../../components/AppStoreCta.astro';
+import Related from '../../components/Related.astro';
+import Faq from '../../components/Faq.astro';
+import ThemeSwatches from '../../components/ThemeSwatches.astro';
+import { tool, toolPath } from '../../content/tools';
+import { SITES } from '../../lib/measurements';
+import { WEIGHT_STABLE_FRACTION, SITE_CHANGE_CM } from '../../lib/noticed/rules';
+import { href } from '../../content/site';
+
+const entry = tool('T07');
+const path = toolPath(entry);
+const faq = [
+  {
+    q: 'Is this AI?',
+    a: 'No. It is a small set of fixed rules, written out below. The same numbers always give the same result, and every sentence shows the dates and values it was worked out from.',
+  },
+  {
+    q: 'Can it tell me whether I lost fat or gained muscle?',
+    a: 'No. A scale and a tape measure cannot separate fat, muscle and water, so it never says which changed or why. It says what moved, by how much, between which dates.',
+  },
+  {
+    q: 'Why does it say "relatively stable" when my weight changed a little?',
+    a: `Two 7-day averages within ${WEIGHT_STABLE_FRACTION * 100}% of each other are read as stable — about 0.35 kg at 70 kg. Daily weight moves by more than that for ordinary reasons, so a smaller difference is not treated as a change.`,
+  },
+  {
+    q: 'I don’t log workouts or steps. Does that matter?',
+    a: 'No. Without them, nothing is said about activity at all — a missing log is never read as zero workouts.',
+  },
+  {
+    q: 'Where does my data go?',
+    a: 'Nowhere. The analysis runs in this browser tab and is gone when you close it. Nothing is uploaded and there is no account.',
+  },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: entry.title,
+  url: new URL(`${import.meta.env.BASE_URL}${path}`, Astro.site).href,
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Any (web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Formora' },
+}];
+---
+<Base
+  title="Body Progress Analyzer: Weight and Measurements Side by Side"
+  description={entry.summary}
+  path={path}
+  pageType="tool"
+  crumbs={[{ name: 'Tools', path: 'tools/' }, { name: entry.title, path }]}
+  jsonLd={jsonLd}
+  campaign="site_tool_t07_header"
+>
+  <div data-tool-id={entry.id} data-progress-analyzer>
+    <h1>{entry.title}</h1>
+    <p class="intro">Put your weight next to your waist and other measurements and see, in plain sentences, what moved together and what didn’t — with the dates and numbers behind every line. Fixed rules, no AI, nothing uploaded.</p>
+
+    <section class="tool card" aria-labelledby="pa-input-title">
+      <div class="mc-head">
+        <h2 class="tr-h" id="pa-input-title">Your numbers</h2>
+        <div class="segmented" role="group" aria-label="Units">
+          <button type="button" data-units="metric" aria-pressed="true">cm · kg</button>
+          <button type="button" data-units="us" aria-pressed="false">in · lb</button>
+        </div>
+      </div>
+      <div class="segmented pa-modes" role="group" aria-label="What to analyze">
+        <button type="button" data-mode="pair" aria-pressed="true">Two dates</button>
+        <button type="button" data-mode="history" aria-pressed="false">A history (CSV)</button>
+      </div>
+
+      <form data-panel="pair" data-pair-form novalidate>
+        <p class="field__hint">Enter what you measured on two days. Fill in only the areas you measured both times.</p>
+        <div class="mc-dates">
+          <label class="field"><span class="field__label">First date</span><input class="input" type="date" data-pair-date="a"></label>
+          <label class="field"><span class="field__label">Second date</span><input class="input" type="date" data-pair-date="b"></label>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table pa-pair">
+            <thead><tr><th scope="col">Measurement</th><th scope="col">First</th><th scope="col">Second</th></tr></thead>
+            <tbody>
+              {SITES.map((site) => (
+                <tr>
+                  <th scope="row">{site.label} <span class="unit" data-unit-label={site.quantity}>{site.quantity === 'mass' ? 'kg' : 'cm'}</span></th>
+                  <td><input class="input input--num" inputmode="decimal" autocomplete="off" data-pair={`${site.id}-a`} aria-label={`${site.label}, first date`}></td>
+                  <td><input class="input input--num" inputmode="decimal" autocomplete="off" data-pair={`${site.id}-b`} aria-label={`${site.label}, second date`}></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="error" data-pair-error role="alert" hidden></p>
+        <div class="btn-row"><button type="submit" class="btn">Analyze</button></div>
+      </form>
+
+      <div data-panel="history" hidden>
+        <p class="field__hint">A CSV with a <code>date</code> column and any of <code>weight_kg</code>, <code>waist_cm</code>, <code>hips_cm</code> and the other areas — in cm/kg or in/lb. Optional <code>steps</code>, <code>workouts_count</code> and <code>workout_minutes</code> columns are used for activity. The <a href={href('tools/body-measurement-tracker/')}>tracker</a> exports exactly this.</p>
+        <div class="btn-row">
+          <label class="btn ba-slot__pick">Import a CSV…<input type="file" accept=".csv,text/csv,text/plain" data-import-file></label>
+          <button type="button" class="btn--quiet" data-action="from-tracker" hidden>Use my tracker entries</button>
+        </div>
+        <div class="tr-import" data-import hidden>
+          <h3>Check the import</h3>
+          <p class="error" data-import-fatal role="alert" hidden></p>
+          <div data-import-body>
+            <ul class="tr-import__facts" data-import-facts></ul>
+            <label class="field" data-date-order hidden>
+              <span class="field__label">Dates such as 03/04/2026 mean</span>
+              <select class="select" data-date-order-select>
+                <option value="">Choose…</option>
+                <option value="mdy">Month / day / year (March 4)</option>
+                <option value="dmy">Day / month / year (3 April)</option>
+              </select>
+            </label>
+            <details data-import-problems-box hidden><summary>Problems</summary><ul data-import-problems></ul></details>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" data-action="confirm-import">Analyze</button>
+            <button type="button" class="btn--quiet" data-action="cancel-import">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row"><button type="button" class="btn--quiet" data-action="sample">Try it with sample data</button></div>
+      <p class="tr-status" data-status role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="result card" data-result hidden aria-labelledby="pa-result-title">
+      <div class="mc-head">
+        <h2 class="tr-h" id="pa-result-title">What Formora noticed</h2>
+        <span class="sample-badge" data-sample-badge hidden>Sample data</span>
+      </div>
+      <div data-insights></div>
+      <p class="result__note">Worked out from the numbers above by fixed rules. Not a medical assessment, and not a judgement of any number as good or bad.</p>
+
+      <h3>Keep a copy</h3>
+      <div class="mc-card">
+        <canvas class="mc-card__canvas" data-report-preview width="1080" height="1350" aria-label="Preview of the image that will be downloaded"></canvas>
+        <div class="mc-card__options">
+          <ThemeSwatches name="pa-theme" />
+          <label class="check"><input type="checkbox" data-signature checked> Small Formora mark</label>
+          <label class="field"><span class="field__label">PDF paper</span>
+            <select class="select" data-paper><option value="a4">A4</option><option value="letter">US Letter</option></select>
+          </label>
+          <div class="btn-row">
+            <button type="button" class="btn" data-action="png">Download image</button>
+            <button type="button" class="btn--quiet" data-action="pdf">Download PDF</button>
+            <button type="button" class="btn--quiet" data-action="copy">Copy text</button>
+          </div>
+          <button type="button" class="btn--quiet" data-action="clear">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <AppStoreCta
+      campaign="site_tool_t07"
+      placement="after_result"
+      line="On your iPhone, Formora notices these patterns as you log — weight, measurements and photos together, kept on the device."
+      hidden
+    />
+
+    <section class="prose">
+      <h2>How it decides what to say</h2>
+      <p>Each measurement is compared over the dates it was actually taken. Weight is paired with a tape measurement only when there are weigh-ins near both tape dates; if the dates don’t line up, it says so instead of comparing different months.</p>
+      <ul>
+        <li><strong>Weight</strong> is compared as two 7-day averages — each needs at least 3 weighed days, and the two windows must not overlap. With only single weigh-ins, the result is a plain difference between two dates, and it is labelled as that, not as a trend.</li>
+        <li>Weight is <strong>relatively stable</strong> when the two averages are within {WEIGHT_STABLE_FRACTION * 100}% of each other. A tape measurement has <strong>changed</strong> at {SITE_CHANGE_CM} cm (0.4 in) or more. These are starting rules for home measurements, not clinical thresholds.</li>
+        <li>Workouts and steps are counted only over the same period and only if you gave any. A day without a log is left out, never counted as zero.</li>
+        <li>Results are ranked by how much evidence stands behind them and how many measurements they connect — never by how big a loss or gain is.</li>
+      </ul>
+      <p>It does not look for correlations, predict anything, or name causes. "Your waist changed while your weight held steady" can happen for many reasons — <a href={href('guides/losing-inches-not-weight/')}>losing inches but not weight</a> goes through what it can and can’t mean, and <a href={href('guides/track-body-recomposition/')}>tracking body recomposition</a> covers how to measure so the comparison is fair.</p>
+    </section>
+
+    <Faq items={faq} />
+
+    <Related links={[
+      { path: 'tools/weight-trend-calculator/', title: 'Weight Trend Calculator', note: 'The 7-day average on its own, with monthly numbers.' },
+      { path: 'tools/body-measurement-tracker/', title: 'Body Measurement Tracker', note: 'Keep the history this analyzer reads.' },
+      { path: 'tools/apple-health-data-analyzer/', title: 'Apple Health Data Analyzer', note: 'Analyze weight, waist, steps and workouts from a Health export.' },
+    ]} />
+
+    <AppStoreCta
+      campaign="site_tool_t07_footer"
+      placement="page_footer"
+      line="Weight, measurements and progress photos in one private place on your iPhone."
+    />
+  </div>
+</Base>
+
+<script>
+  import { mountProgressAnalyzer } from '../../components/tools/progress-analyzer';
+  const root = document.querySelector<HTMLElement>('[data-progress-analyzer]');
+  if (root) mountProgressAnalyzer(root);
+</script>

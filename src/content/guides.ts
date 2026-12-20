@@ -47,6 +47,48 @@ export const GUIDES: readonly GuideEntry[] = [
     updated: '2026-12-20',
     tools: ['T04'],
   },
+  {
+    slug: 'weight-trend-vs-daily-weight',
+    title: 'Weight Trend vs Daily Weight',
+    summary: 'Why one weigh-in says little, what a 7-day average shows instead, and how many readings it takes before a trend means anything.',
+    updated: '2026-12-20',
+    tools: ['T06'],
+  },
+  {
+    slug: 'weigh-more-at-night',
+    title: 'Why Do I Weigh More at Night?',
+    summary: 'Food, drink and water move the scale through the day. What changes between morning and evening, and how to weigh so the numbers compare.',
+    updated: '2026-12-20',
+    tools: ['T06'],
+  },
+  {
+    slug: 'losing-inches-not-weight',
+    title: 'Losing Inches but Not Weight: What Can It Mean?',
+    summary: 'When the tape moves and the scale doesn’t: what research has seen, what a tape and a scale can’t tell apart, and how to check it isn’t the tape.',
+    updated: '2026-12-20',
+    tools: ['T02', 'T07'],
+  },
+  {
+    slug: 'track-body-recomposition',
+    title: 'How to Track Body Recomposition Progress',
+    summary: 'Recomposition hides from the scale. Which measurements still show it, why body fat scales are a weak guide, and a routine that keeps the numbers fair.',
+    updated: '2026-12-20',
+    tools: ['T07'],
+  },
+  {
+    slug: 'track-body-measurements-iphone',
+    title: 'How to Track Body Measurements on iPhone',
+    summary: 'What the Health app can store, how to add a measurement by hand, and where an app or a CSV fits for the areas Health doesn’t cover.',
+    updated: '2026-12-20',
+    tools: ['T05', 'T08'],
+  },
+  {
+    slug: 'export-apple-health-data',
+    title: 'How to Export and Analyze Apple Health Data',
+    summary: 'The steps to export everything from the Health app, what the ZIP contains, why it is large, and how to look at your weight and activity without uploading it.',
+    updated: '2026-12-20',
+    tools: ['T08'],
+  },
 ];
 
 export function guidePath(entry: GuideEntry): string {

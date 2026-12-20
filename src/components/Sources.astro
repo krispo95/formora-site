@@ -1,0 +1,17 @@
+---
+import { source } from '../content/sources';
+
+/** The sources a guide relies on, listed in full under it. Citations in the text link to the same documents. */
+interface Props { ids: string[] }
+const list = Astro.props.ids.map(source);
+---
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ol>
+    {list.map((s) => (
+      <li id={`src-${s.id}`}>
+        <a href={s.url} rel="noopener">{s.title}</a>. {s.publisher}, {s.year}. <span class="sources__used">Used for: {s.usedFor}</span> <span class="sources__checked">Checked {s.checked}.</span>
+      </li>
+    ))}
+  </ol>
+</section>

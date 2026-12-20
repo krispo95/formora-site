@@ -1,0 +1,52 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import Sources from '../../../components/Sources.astro';
+import { source } from '../../../content/sources';
+import { href } from '../../../content/site';
+const ross2020 = source('ross-2020');
+const ross2000 = source('ross-2000');
+---
+<Guide
+  slug="losing-inches-not-weight"
+  metaTitle="Losing Inches but Not Weight: What It Can and Can’t Mean"
+  related={[
+    { path: 'tools/body-progress-analyzer/', title: 'Body Progress Analyzer', note: 'See whether your waist and weight moved together, with the numbers behind it.' },
+    { path: 'tools/body-measurement-comparison/', title: 'Body Measurement Comparison', note: 'Every area, two dates, side by side.' },
+    { path: 'guides/measure-your-waist/', title: 'How to Measure Your Waist Consistently', note: 'Rule out the tape before reading anything into it.' },
+  ]}
+  ctaLine="Formora puts your measurements, weight and photos on one timeline on your iPhone, so a change in one is easy to check against the others."
+>
+  <p>Your waist measurement has come down, but the scale says the same as a month ago. It can mean something real — or it can mean the tape moved. Here is what research has seen, what a tape and a scale cannot tell you, and how to check your own numbers.</p>
+
+  <h2>Yes, waist and weight can move separately</h2>
+  <p>Body weight is one number for everything you are made of. Waist circumference describes the size of one part of you, and the two don’t have to change together. An international consensus statement on waist circumference notes that it can go down with exercise or changes in diet <em>with or without</em> weight loss, and that it adds information that weight and BMI miss (<a href={ross2020.url} rel="noopener">Ross et al., 2020</a>).</p>
+  <p>A controlled trial showed the same thing directly: over three months, men who exercised without losing weight still reduced their abdominal and visceral fat, while their body weight stayed where it was (<a href={ross2000.url} rel="noopener">Ross et al., 2000</a>). That study measured fat with MRI scans, not a tape — it shows the change is possible, not that your tape measure is detecting it.</p>
+
+  <h2>What your tape and scale can’t tell apart</h2>
+  <p>A smaller waist with a steady weight fits several explanations, and home measurements can’t separate them:</p>
+  <ul>
+    <li>Less fat around the middle and more weight somewhere else — muscle, for instance.</li>
+    <li>Less fat overall, with water or other weight masking the change on the scale for now.</li>
+    <li>A difference in how, when or where the tape went on.</li>
+  </ul>
+  <p>The first two are real changes; the last one is not. A <a href={href('tools/body-progress-analyzer/')}>body progress analyzer</a> can say your weight held steady while your waist changed — it can’t say which explanation is yours, and a good one won’t pretend to.</p>
+
+  <h2>First, rule out the tape</h2>
+  <p>Self-measurement has a known bias: people measuring their own waist tend to read about 1–3 cm low compared with a trained measurer (<a href={ross2020.url} rel="noopener">Ross et al., 2020</a>). That matters less if you always measure yourself the same way — but it means small changes are easy to produce by accident. Before reading anything into a lower number:</p>
+  <ul>
+    <li>Was it the same landmark? The narrowest point, the belly button and the midpoint between rib and hip bone give different numbers.</li>
+    <li>Same time of day, before eating?</li>
+    <li>Relaxed breath out, tape level all the way round, not pulled tight?</li>
+    <li>Is the change bigger than about a centimetre? Smaller differences are within what re-measuring alone can produce.</li>
+  </ul>
+  <p><a href={href('guides/measure-your-waist/')}>How to measure your waist consistently</a> covers each of these.</p>
+
+  <h2>Then look at more than two dates</h2>
+  <p>One lower reading is a difference; three or four lower readings over a couple of months, taken the same way, are a pattern. Compare your waist with your weight <em>trend</em> — the 7-day average — rather than with one weigh-in, because a single morning can be half a kilo off for no reason. If other areas (hips, thighs) are measured too, see whether they moved the same way.</p>
+  <p>Photos taken in the same light and pose are a useful third view: they won’t give a number, but they can show where a change is.</p>
+
+  <h2>What it doesn’t mean</h2>
+  <p>A steady weight with a smaller waist is not proof of "body recomposition", and a steady waist with a falling weight is not proof of muscle loss. They are observations. Tracked carefully over time, they are good ones — just not diagnoses.</p>
+
+  <Sources ids={['ross-2020', 'ross-2000']} />
+</Guide>

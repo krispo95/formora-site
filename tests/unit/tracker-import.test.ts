@@ -21,7 +21,7 @@ describe('readHeader', () => {
   it.each([
     ['weight_kg', 'weight', 'metric'], ['Weight (lb)', 'weight', 'us'], ['Waist cm', 'waist', 'metric'],
     ['Left Thigh [in]', 'thigh_left', 'us'], ['waist', 'waist', null], ['Datum', 'date', null], ['дата', 'date', null],
-    ['steps', 'unused', null], ['favourite colour', null, null],
+    ['steps', 'steps', null], ['favourite colour', null, null],
   ])('%s', (raw, key, unit) => {
     expect(readHeader(raw)).toEqual({ key, unit });
   });

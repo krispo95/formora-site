@@ -455,7 +455,7 @@ export function mountTracker(root: HTMLElement): void {
     if (!file) return;
     orderSelect.value = '';
     if (file.size > MAX_FILE_BYTES) {
-      report = { entries: [], columns: [], dateColumn: null, labelColumn: null, unused: [], unknown: [], problems: [], problemCount: 0, skippedRows: 0, needsDateOrder: false, fatal: 'The file is larger than 2 MB. Export a shorter period, or remove columns you do not need.' };
+      report = { entries: [], columns: [], dateColumn: null, labelColumn: null, unused: [], activity: [], unknown: [], problems: [], problemCount: 0, skippedRows: 0, needsDateOrder: false, fatal: 'The file is larger than 2 MB. Export a shorter period, or remove columns you do not need.' };
       showReport();
       track('web_tool_error', { tool_id: TOOL_ID, page_type: 'tool', error_code: 'file_too_large' });
       return;

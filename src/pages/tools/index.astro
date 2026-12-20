@@ -3,22 +3,32 @@ import Base from '../../layouts/Base.astro';
 import { liveTools, toolPath } from '../../content/tools';
 import { href } from '../../content/site';
 const tools = liveTools();
+const groups = [
+  { id: 'photos', title: 'Photos and cards' },
+  { id: 'measurements', title: 'Measurements' },
+  { id: 'trends', title: 'Weight trends and analysis' },
+].map((g) => ({ ...g, tools: tools.filter((t) => t.category === g.id) })).filter((g) => g.tools.length);
 ---
 <Base
   title="Free Body Progress Tools"
-  description="Free, private tools for tracking body progress: before-and-after photos, a measuring guide, printable charts, a measurement tracker and progress cards — in your browser, with nothing uploaded."
+  description="Free, private tools for tracking body progress: before-and-after photos, measuring guides and charts, a measurement tracker, a weight trend calculator and an Apple Health analyzer — in your browser, with nothing uploaded."
   path="tools/"
   pageType="hub"
   crumbs={[{ name: 'Tools', path: 'tools/' }]}
 >
   <h1>Free body progress tools</h1>
   <p class="intro">Small tools for the jobs that come up when you track how your body changes. They run in your browser: no account, no upload, and nothing kept after you close the tab unless you ask the tracker to remember.</p>
-  <ul class="hub-grid">
-    {tools.map((t) => (
-      <li class="card">
-        <h2><a href={href(toolPath(t))}>{t.title}</a></h2>
-        <p>{t.summary}</p>
-      </li>
-    ))}
-  </ul>
+  {groups.map((g) => (
+    <section aria-labelledby={`hub-${g.id}`}>
+      <h2 class="hub-group" id={`hub-${g.id}`}>{g.title}</h2>
+      <ul class="hub-grid">
+        {g.tools.map((t) => (
+          <li class="card">
+            <h3><a href={href(toolPath(t))}>{t.title}</a></h3>
+            <p>{t.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </Base>

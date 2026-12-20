@@ -1,0 +1,58 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import Sources from '../../../components/Sources.astro';
+import { source } from '../../../content/sources';
+import { href } from '../../../content/site';
+const apple = source('apple-share-health-data');
+---
+<Guide
+  slug="export-apple-health-data"
+  related={[
+    { path: 'tools/apple-health-data-analyzer/', title: 'Apple Health Data Analyzer', note: 'Open the export in your browser; nothing is uploaded.' },
+    { path: 'tools/weight-trend-calculator/', title: 'Weight Trend Calculator', note: 'The 7-day average of your weight history.' },
+    { path: 'guides/track-body-measurements-iphone/', title: 'How to Track Body Measurements on iPhone', note: 'What Health stores, and what it doesn’t.' },
+  ]}
+  ctaLine="Formora reads weight, waist and body fat from Apple Health on your iPhone directly — no export needed."
+>
+  <p>The Health app can hand you everything it knows in one file. It is the only built-in way to get your history out of the iPhone, and it is useful for a long view of your weight or activity — as long as you know what is in it and where you open it.</p>
+
+  <h2>How to export</h2>
+  <ol>
+    <li>Open <strong>Health</strong> on your iPhone.</li>
+    <li>Tap <strong>Summary</strong> (or <strong>Browse</strong>), then your picture or initials at the top.</li>
+    <li>Tap <strong>Export All Health Data</strong>, confirm, and wait — with years of data this takes a few minutes.</li>
+    <li>Choose how to share it: <strong>Save to Files</strong>, AirDrop to a Mac, or another app.</li>
+  </ol>
+  <p class="field__hint">Steps as in <a href={apple.url} rel="noopener">{apple.title}</a> ({apple.publisher}, checked for iOS 27).</p>
+
+  <h2>What you get</h2>
+  <p>A ZIP file. Its name follows your phone’s language — <code>export.zip</code> on an English iPhone. Inside is a folder with:</p>
+  <ul>
+    <li><strong>The main XML file</strong> (<code>export.xml</code> in English) — every record: weight, steps, heart rate, sleep, workouts and the rest, each with its source, time and value.</li>
+    <li>A <strong>workout-routes</strong> folder with GPS tracks of outdoor workouts, if you have any.</li>
+    <li>Depending on what you use, other files — for example clinical documents or ECG recordings.</li>
+  </ul>
+  <p>The main file is often hundreds of megabytes, because an Apple Watch adds a great many records every day. Weight and waist are a tiny fraction of it.</p>
+
+  <h2>Think before you upload it</h2>
+  <p>The export contains your whole health history, your date of birth and sex as entered in Health, and the routes of your outdoor workouts. Before uploading it to any website or service, check who will keep it and for how long. Tools that read it on your own device — in a desktop program, or in a web page that processes it locally — avoid the question.</p>
+  <p>The <a href={href('tools/apple-health-data-analyzer/')}>Apple Health Data Analyzer</a> is one of those: it reads the file in your browser, looks only at weight, waist, body fat, steps and workouts, skips everything else unread, and keeps nothing after you close the tab.</p>
+
+  <h2>What to look at</h2>
+  <ul>
+    <li><strong>Weight over time.</strong> Years of weigh-ins become a trend line with monthly averages — the long view the Health app’s chart makes hard to read.</li>
+    <li><strong>Waist next to weight.</strong> If you log both, whether they moved together. See <a href={href('guides/losing-inches-not-weight/')}>losing inches but not weight</a>.</li>
+    <li><strong>Steps and workouts</strong> over the same period, for context.</li>
+  </ul>
+
+  <h2>Two things that trip people up</h2>
+  <ul>
+    <li><strong>Steps counted twice.</strong> An iPhone and an Apple Watch both count steps, often for the same walk. The Health app merges them using its own rules, which are not part of the export. Adding the sources together in a spreadsheet double-counts; use one source at a time, and expect totals to differ slightly from the Health app.</li>
+    <li><strong>Time zones.</strong> Each record carries the time zone it was recorded in. If you travel, a record belongs to the local date where it was taken — which is usually what you want, but it can look odd next to your calendar.</li>
+  </ul>
+
+  <h2>If the file is too big</h2>
+  <p>Very large exports can be slow to open on a phone. Opening the XML file on a computer helps. For weight and measurements alone, a CSV is far smaller: the <a href={href('tools/apple-health-data-analyzer/')}>analyzer</a> can save one row per day, and the <a href={href('tools/body-measurement-tracker/')}>tracker</a> reads it.</p>
+
+  <Sources ids={['apple-share-health-data']} />
+</Guide>

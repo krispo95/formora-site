@@ -1,0 +1,46 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import Sources from '../../../components/Sources.astro';
+import { source } from '../../../content/sources';
+import { href } from '../../../content/site';
+const hk = source('apple-hk-body-measurements');
+const intro = source('apple-intro-health-data');
+---
+<Guide
+  slug="track-body-measurements-iphone"
+  related={[
+    { path: 'tools/body-measurement-tracker/', title: 'Body Measurement Tracker', note: 'Every area, with a chart and a CSV, in the browser.' },
+    { path: 'tools/apple-health-data-analyzer/', title: 'Apple Health Data Analyzer', note: 'See what Health already has: weight, waist, steps, workouts.' },
+    { path: 'tools/body-measurement-guide/', title: 'How to Take Body Measurements', note: 'Where the tape goes for each area.' },
+  ]}
+  ctaLine="Formora tracks every area — waist, hips, chest, arms, thighs, calves — with photos, on your iPhone, and reads weight, waist and body fat from Apple Health."
+>
+  <p>An iPhone already has a place for some body measurements: the Health app. For the rest you need somewhere else. Here is what Health covers, how to add a measurement by hand, and how to keep the areas it doesn’t cover.</p>
+
+  <h2>What Health can store</h2>
+  <p>Apple’s Health data types for body measurements are height, body mass (weight), body mass index, lean body mass, body fat percentage and waist circumference (<a href={hk.url} rel="noopener">Apple Developer Documentation</a>). Smart scales and many apps write weight and body fat there automatically.</p>
+  <p>That is the whole list. Hips, chest, shoulders, neck, arms, thighs and calves have no place in Health, so they need an app or a spreadsheet.</p>
+
+  <h2>Add a measurement in Health by hand</h2>
+  <ol>
+    <li>Open <strong>Health</strong> and tap <strong>Browse</strong>.</li>
+    <li>Tap <strong>Body Measurements</strong>, then the measurement — for example <strong>Waist Circumference</strong>.</li>
+    <li>Tap <strong>Add Data</strong> (on some versions, the <strong>+</strong> button), enter the date and value, and save.</li>
+  </ol>
+  <p class="field__hint">Based on <a href={intro.url} rel="noopener">{intro.title}</a> ({intro.publisher}, checked for iOS 27). Menu names can shift a little between iOS versions.</p>
+
+  <h2>For the areas Health doesn’t cover</h2>
+  <ul>
+    <li><strong>A body measurement app.</strong> Keeps every area with its date, draws a chart per area, and on iPhone can sit next to your photos. Formora is one; it also reads weight, waist and body fat from Health, so you don’t enter them twice.</li>
+    <li><strong>A spreadsheet or CSV.</strong> One row per measuring day, one column per area (<code>date, waist_cm, hips_cm, …</code>). Plain, portable and yours. The <a href={href('tools/body-measurement-tracker/')}>web tracker</a> reads and writes exactly this format.</li>
+    <li><strong>Paper.</strong> A <a href={href('tools/body-measurement-chart/')}>printable chart</a> by the mirror, typed in later. Underrated.</li>
+  </ul>
+
+  <h2>Keep the numbers comparable</h2>
+  <p>Wherever you keep them, measurements are only as good as their consistency: same landmarks, same time of day, a relaxed breath out, the tape level. The <a href={href('tools/body-measurement-guide/')}>measurement guide</a> shows each area on a figure. Measuring every two to four weeks is usually enough — see <a href={href('guides/how-often-take-body-measurements/')}>how often to take body measurements</a>.</p>
+
+  <h2>Getting your data back out</h2>
+  <p>Health can export everything it holds as one large file; <a href={href('guides/export-apple-health-data/')}>how to export and analyze Apple Health data</a> walks through it, and the <a href={href('tools/apple-health-data-analyzer/')}>Apple Health Data Analyzer</a> reads the weight, waist, steps and workouts from that file in your browser.</p>
+
+  <Sources ids={['apple-hk-body-measurements', 'apple-intro-health-data']} />
+</Guide>

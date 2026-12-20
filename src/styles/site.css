@@ -208,9 +208,10 @@ button.btn:disabled { opacity: .5; cursor: default; box-shadow: none; transform:
 
 .hub-grid { display: grid; gap: 14px; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); margin-top: 20px; }
 .hub-grid .card { display: flex; flex-direction: column; gap: 8px; }
-.hub-grid h2 { font-size: 1.25rem; margin: 0; }
-.hub-grid h2 a { color: var(--ink); text-decoration: none; }
-.hub-grid h2 a::after { content: " →"; color: var(--accent); }
+.hub-grid :is(h2, h3) { font-size: 1.25rem; margin: 0; }
+.hub-grid :is(h2, h3) a { color: var(--ink); text-decoration: none; }
+.hub-grid :is(h2, h3) a::after { content: " →"; color: var(--accent); }
+.hub-group { margin-top: 36px; font-size: 1.1rem; color: var(--ink-soft, var(--ink)); }
 .hub-grid p { margin: 0; font-size: .94rem; color: var(--ink-soft); }
 
 /* ─────────────────── measurement comparison (T02) ────────────────── */
@@ -435,3 +436,71 @@ fieldset.field .input[type="date"] { max-width: 14rem; margin: 2px 0 6px 30px; }
 .tr-import h3 { margin: 0; }
 .tr-import__facts { margin: 0; padding-left: 1.2em; }
 .tr-danger { color: #b3261e; border-color: color-mix(in srgb, #b3261e 40%, transparent); }
+
+/* ── Screen-reader-only text ───────────────────────────────────────── */
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* ── T06 weight trend ──────────────────────────────────────────────── */
+.wt-add { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; margin-top: 8px; }
+@media (max-width: 520px) { .wt-add { grid-template-columns: 1fr 1fr; } .wt-add .btn { grid-column: 1 / -1; } }
+.wt-readings { margin-top: 14px; }
+.wt-readings summary { cursor: pointer; font-weight: 600; }
+.wt-lines { border: 0; padding: 0; margin: 4px 0 8px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.wt-dot { fill: var(--ink-faint); }
+.wt-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.wt-line--7 { stroke: var(--accent); stroke-width: 3; }
+.wt-line--14 { stroke: #c27c2c; stroke-width: 2; stroke-dasharray: 6 4; }
+.wt-line--30 { stroke: #2f8f6a; stroke-width: 2; stroke-dasharray: 2 4; }
+.wt-line--7-dot { fill: var(--accent); }
+.wt-line--14-dot { fill: #c27c2c; }
+.wt-line--30-dot { fill: #2f8f6a; }
+.wt-legend { list-style: none; padding: 0; margin: 6px 0 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; color: var(--ink-faint); }
+.wt-legend li { display: flex; align-items: center; gap: 8px; }
+.wt-key { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--accent); }
+.wt-key--dot { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--ink-faint); }
+.wt-key--14 { border-top: 2px dashed #c27c2c; }
+.wt-key--30 { border-top: 2px dotted #2f8f6a; }
+.wt-facts { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px 18px; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.wt-facts li { display: flex; flex-direction: column; gap: 2px; }
+.wt-facts__label { font-size: .85rem; color: var(--ink-faint); }
+.wt-facts__value { font-weight: 600; }
+.wt-days { margin-top: 14px; }
+.wt-days summary { cursor: pointer; font-weight: 600; }
+
+/* ── T07 Noticed ───────────────────────────────────────────────────── */
+.pa-modes { margin: 4px 0 14px; }
+.pa-pair .input { max-width: 8rem; }
+.pa-pair th[scope="row"] { font-weight: 500; white-space: nowrap; }
+.nt-insight { border: 1px solid var(--hairline); border-radius: 18px; padding: 18px; margin: 12px 0; }
+.nt-insight--main { border-color: var(--accent); border-width: 2px; }
+.nt-insight__headline { margin: 0 0 12px; font-size: 1.05rem; line-height: 1.35; }
+.nt-insight--main .nt-insight__headline { font-size: 1.3rem; }
+.nt-evidence-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.nt-evidence { background: color-mix(in srgb, var(--accent) 7%, transparent); border-radius: 14px; padding: 12px 14px; }
+.nt-evidence__title { margin: 0 0 4px; font-size: .95rem; }
+.nt-evidence__nums { margin: 0; font-variant-numeric: tabular-nums; }
+.nt-evidence__nums strong { margin-left: 4px; }
+.nt-evidence__meta { margin: 6px 0 0; font-size: .85rem; color: var(--ink-faint); }
+.nt-spark { display: block; width: 100%; height: auto; margin-top: 6px; }
+.nt-spark__line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.nt-spark__dot { fill: var(--accent); }
+.nt-details { margin: 0; padding-left: 1.2em; }
+.nt-limits { margin-top: 12px; font-size: .92rem; }
+.nt-limits summary { cursor: pointer; color: var(--ink-faint); }
+.nt-limits ul { margin: 8px 0 0; padding-left: 1.2em; color: var(--ink-faint); }
+.nt-more { margin-top: 22px; }
+
+/* ── T08 Apple Health ──────────────────────────────────────────────── */
+.ha-steps { margin: 6px 0 10px; padding-left: 1.3em; }
+.ha-steps li { margin: 4px 0; }
+.ha-progress { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.ha-progress progress { flex: 1; height: 10px; accent-color: var(--accent); }
+
+/* ── Guide sources ─────────────────────────────────────────────────── */
+.sources { margin-top: 40px; font-size: .92rem; }
+.sources h2 { font-size: 1.1rem; }
+.sources ol { padding-left: 1.3em; }
+.sources li { margin: 8px 0; }
+.sources__used, .sources__checked { color: var(--ink-faint); }
+.prose .note { color: var(--ink-soft); font-style: italic; }
+.ha-sub { display: block; font-size: .8rem; font-weight: 400; color: var(--ink-faint); margin-top: 2px; }

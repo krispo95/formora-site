@@ -1,0 +1,50 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import Sources from '../../../components/Sources.astro';
+import { source } from '../../../content/sources';
+import { href } from '../../../content/site';
+const barakat = source('barakat-2020');
+const bosy = source('bosy-westphal-2008');
+const kyle = source('kyle-2004');
+const ross2020 = source('ross-2020');
+---
+<Guide
+  slug="track-body-recomposition"
+  related={[
+    { path: 'tools/body-progress-analyzer/', title: 'Body Progress Analyzer', note: 'Weight and measurements compared over the same dates.' },
+    { path: 'tools/body-measurement-tracker/', title: 'Body Measurement Tracker', note: 'A history of every area, with a chart for each.' },
+    { path: 'tools/before-after-photo-maker/', title: 'Before and After Photo Maker', note: 'Two photos, lined up, dated.' },
+  ]}
+  ctaLine="Formora keeps weight, measurements and photos together on your iPhone — the three views recomposition needs."
+>
+  <p>Body recomposition means losing fat and gaining muscle at the same time. It is well documented — a review in the <em>Strength and Conditioning Journal</em> found it in beginners and in people who had trained for years, driven by progressive resistance training and nutrition to match (<a href={barakat.url} rel="noopener">Barakat et al., 2020</a>). It is also hard to see, because the one number most people track hides it.</p>
+
+  <h2>Why the scale hides it</h2>
+  <p>If you lose some fat and gain some muscle, your weight can stay where it is, or move very little, while your body changes. A scale reports the sum. To see recomposition you need measures that respond to size and shape, not only to mass.</p>
+
+  <h2>What to track instead</h2>
+  <ul>
+    <li><strong>Weight, as a trend.</strong> Still useful: it tells you whether the total is roughly steady. Use a 7-day average rather than single weigh-ins — see <a href={href('guides/weight-trend-vs-daily-weight/')}>weight trend vs daily weight</a>.</li>
+    <li><strong>Waist.</strong> The single most informative tape measurement; it can fall with or without weight loss (<a href={ross2020.url} rel="noopener">Ross et al., 2020</a>).</li>
+    <li><strong>Other circumferences.</strong> Hips, chest, upper arms, thighs. Where you train, you might expect some to hold or grow while the waist shrinks — but read the numbers, not the expectation.</li>
+    <li><strong>Photos.</strong> Same light, distance and pose, every few weeks. They show where a change is, which no single number does.</li>
+    <li><strong>Training numbers.</strong> The weights and reps in your log. Recomposition is driven by progressive resistance training (<a href={barakat.url} rel="noopener">Barakat et al., 2020</a>), so a log that keeps moving is part of the picture.</li>
+  </ul>
+
+  <h2>A word on body fat scales</h2>
+  <p>Bathroom scales that show a body fat percentage work by passing a small current through your feet (bioelectrical impedance). They are tempting for recomposition, because they seem to measure exactly the thing. In a comparison against MRI and DEXA, foot-to-foot consumer devices showed systematic errors, and an individual’s reading could be off by up to about 15 percentage points (<a href={bosy.url} rel="noopener">Bosy-Westphal et al., 2008</a>). Clinical guidelines add that impedance readings are reliable only when hydration is stable, and changes over time have to be read with care (<a href={kyle.url} rel="noopener">Kyle et al., 2004</a>).</p>
+  <p>If you use one, use it the same way every time — morning, before drinking, same conditions — and treat its trend as a rough hint, never as the answer.</p>
+
+  <h2>A routine that keeps it fair</h2>
+  <ol>
+    <li>Weigh most mornings, after the toilet and before eating.</li>
+    <li>Measure your waist and the other areas every two to four weeks, same landmarks, same time of day. <a href={href('guides/how-often-take-body-measurements/')}>How often to take body measurements</a> explains the spacing.</li>
+    <li>Take photos once a month.</li>
+    <li>Every couple of months, compare the weight trend with the tape: did the waist change while the trend held? The <a href={href('tools/body-progress-analyzer/')}>Body Progress Analyzer</a> does this comparison and shows the numbers behind it.</li>
+  </ol>
+
+  <h2>What the numbers can and can’t show</h2>
+  <p>A steady weight with a smaller waist and stable or larger arms and thighs is consistent with recomposition. It is not proof of it — water, measuring technique and normal variation can produce similar numbers, and only lab methods measure fat and muscle directly. Patterns that hold across several measurements, over several months, are the most you can get at home. They are usually enough.</p>
+
+  <Sources ids={['barakat-2020', 'ross-2020', 'bosy-westphal-2008', 'kyle-2004']} />
+</Guide>

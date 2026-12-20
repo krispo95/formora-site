@@ -1,0 +1,183 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppStoreCta from '../../components/AppStoreCta.astro';
+import Related from '../../components/Related.astro';
+import Faq from '../../components/Faq.astro';
+import { tool, toolPath } from '../../content/tools';
+import { source } from '../../content/sources';
+import { MAX_XML_BYTES, MAX_ZIP_BYTES } from '../../lib/health/read';
+import { href } from '../../content/site';
+
+const entry = tool('T08');
+const path = toolPath(entry);
+const apple = source('apple-share-health-data');
+const zipMb = Math.round(MAX_ZIP_BYTES / 1024 / 1024);
+const xmlMb = Math.round(MAX_XML_BYTES / 1024 / 1024);
+const faq = [
+  {
+    q: 'Is my Health export uploaded?',
+    a: 'No. The file is read by this page inside your browser, in a background worker, and never leaves your device. Nothing is stored: close the tab and it is gone.',
+  },
+  {
+    q: 'What does it read from the export?',
+    a: 'Weight, waist circumference, body fat percentage, step counts and workouts (type, date and duration). Every other record — heart rate, sleep, location and routes, your date of birth, clinical records, ECGs — is skipped without being read.',
+  },
+  {
+    q: 'Why are my step totals different from the Health app?',
+    a: 'An iPhone and an Apple Watch both count steps, often for the same walk. The Health app merges them with its own rules, which the export does not include. Adding both sources would double-count, so you pick one source and see its totals.',
+  },
+  {
+    q: 'Which day does a record count on?',
+    a: 'The calendar day written in the record, in the time zone it was recorded in. A weigh-in at 7:00 in Tokyo stays on that Tokyo date even if you now live elsewhere. A step record that runs past midnight counts on the day it started.',
+  },
+  {
+    q: 'Will this sync my data to Formora?',
+    a: 'No — this page cannot reach your phone. The Formora app reads weight, waist and body fat from Apple Health itself once you allow it in the app.',
+  },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: entry.title,
+  url: new URL(`${import.meta.env.BASE_URL}${path}`, Astro.site).href,
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Any (web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Formora' },
+}];
+---
+<Base
+  title="Apple Health Data Analyzer: Weight, Waist, Steps and Workouts From Your Export"
+  description={entry.summary}
+  path={path}
+  pageType="tool"
+  crumbs={[{ name: 'Tools', path: 'tools/' }, { name: entry.title, path }]}
+  jsonLd={jsonLd}
+  campaign="site_tool_t08_header"
+>
+  <div data-tool-id={entry.id} data-health-analyzer>
+    <h1>{entry.title}</h1>
+    <p class="intro">Open the export from the iPhone Health app and see your weight trend, waist, steps and workouts side by side. The file is read in your browser and never uploaded; only five kinds of data are looked at, and everything else is skipped unread.</p>
+
+    <section class="card tool" aria-labelledby="ha-how-title">
+      <h2 class="tr-h" id="ha-how-title">1. Export from the Health app</h2>
+      <ol class="ha-steps">
+        <li>On your iPhone, open <strong>Health</strong>.</li>
+        <li>Tap <strong>Summary</strong> (or <strong>Browse</strong>), then your picture or initials at the top.</li>
+        <li>Tap <strong>Export All Health Data</strong> and choose how to share it — for example <strong>Save to Files</strong>, or AirDrop it to a computer.</li>
+        <li>You get a ZIP file. Its name follows your phone’s language — <code>export.zip</code> in English.</li>
+      </ol>
+      <p class="field__hint">A large history takes a few minutes to export on the phone. Steps as in <a href={apple.url} rel="noopener">{apple.title}</a> ({apple.publisher}, checked for iOS 27).</p>
+    </section>
+
+    <section class="card tool" aria-labelledby="ha-open-title">
+      <div class="mc-head">
+        <h2 class="tr-h" id="ha-open-title">2. Open it here</h2>
+        <div class="segmented" role="group" aria-label="Units">
+          <button type="button" data-units="metric" aria-pressed="true">cm · kg</button>
+          <button type="button" data-units="us" aria-pressed="false">in · lb</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <label class="btn ba-slot__pick">Choose the export…<input type="file" accept=".zip,.xml,.csv,application/zip,text/xml,application/xml,text/csv" data-file></label>
+      </div>
+      <p class="field__hint">The ZIP from Health (up to {zipMb} MB), the XML file inside it (up to {xmlMb} MB), or a CSV with <code>date</code>, <code>weight_kg</code>, <code>waist_cm</code>, <code>steps</code>… columns.</p>
+      <div class="ha-progress" data-progress hidden>
+        <progress data-progress-bar max="1" value="0" aria-label="Reading the export"></progress>
+        <span data-progress-text aria-live="off">0%</span>
+        <button type="button" class="btn--quiet" data-action="cancel">Cancel</button>
+      </div>
+      <p class="error" data-error role="alert" hidden></p>
+      <p class="tr-status" data-status role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card tool" data-preview hidden aria-labelledby="ha-preview-title">
+      <h2 class="tr-h" id="ha-preview-title">3. Check what was found</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">Data</th><th scope="col">Records kept</th></tr></thead>
+          <tbody data-preview-rows></tbody>
+        </table>
+      </div>
+      <p class="field__hint" data-not-read></p>
+      <p class="field__hint" data-bodyfat-note hidden></p>
+
+      <fieldset class="field">
+        <legend class="field__label">Analyze</legend>
+        <label class="check"><input type="checkbox" data-kind="weight"> Weight</label>
+        <label class="check"><input type="checkbox" data-kind="waist"> Waist</label>
+        <label class="check"><input type="checkbox" data-kind="steps"> Steps</label>
+        <label class="check"><input type="checkbox" data-kind="workouts"> Workouts</label>
+        <label class="check"><input type="checkbox" data-kind="bodyFat"> Body fat (in the CSV only)</label>
+      </fieldset>
+
+      <fieldset class="field" data-steps-choice hidden>
+        <legend class="field__label">Steps from</legend>
+        <div data-step-sources></div>
+        <p class="field__hint" data-steps-warning hidden>Your steps come from more than one device. They often count the same walk twice, and the Health app merges them by its own rules, which are not in the export — so one source is used at a time. Totals here can differ from what the Health app shows.</p>
+      </fieldset>
+
+      <div class="btn-row">
+        <button type="button" class="btn" data-action="analyze">Analyze</button>
+        <button type="button" class="btn--quiet" data-action="clear">Clear</button>
+      </div>
+    </section>
+
+    <section class="result card" data-result hidden aria-labelledby="ha-result-title">
+      <h2 class="tr-h" id="ha-result-title">4. Your results</h2>
+      <div data-trend-section>
+        <h3>Weight trend</h3>
+        <div data-trend></div>
+      </div>
+      <h3>What Formora noticed</h3>
+      <div data-insights></div>
+      <p class="result__note">Worked out in this browser from the records above, by fixed rules. Not a medical assessment.</p>
+      <div class="btn-row">
+        <button type="button" class="btn--quiet" data-action="download">Download a cleaned daily CSV</button>
+        <button type="button" class="btn--quiet" data-action="clear">Clear</button>
+      </div>
+      <p class="field__hint">The CSV has one row per day — weight (daily mean), waist, body fat, steps from the chosen source, workouts — and nothing else: no device names, no times. It opens in the <a href={href('tools/body-measurement-tracker/')}>tracker</a> and the <a href={href('tools/body-progress-analyzer/')}>analyzer</a>.</p>
+    </section>
+
+    <AppStoreCta
+      campaign="site_tool_t08"
+      placement="after_result"
+      line="Formora reads your weight, waist and body fat from Apple Health on your iPhone — allow it in the app and they appear beside your photos."
+      hidden
+    />
+
+    <section class="prose">
+      <h2>What is read, and what is not</h2>
+      <p>The export holds everything Health knows about you. This page reads five kinds of record — <strong>body mass, waist circumference, body fat percentage, step count and workouts</strong> — and keeps only the date, the number and the name of the app or device that recorded it. Every other record is skipped as the file streams past, without its contents being looked at. Workout routes, ECG files and the clinical-records file inside the ZIP are never opened.</p>
+      <ul>
+        <li><strong>Units</strong> are read from each record (kg, lb, st; cm, in), so a history that switched units halfway is still one line.</li>
+        <li><strong>Body fat</strong> is stored by Health as a fraction (0.23 for 23%). It is read as such only when every value in the file is a fraction; a file that mixes styles has body fat left out rather than guessed.</li>
+        <li><strong>Exact duplicates</strong> — same kind, source, start, end, value and unit — are counted once. Similar-looking workouts are never merged.</li>
+        <li><strong>Days</strong> follow the date written in each record, in the time zone it was recorded in.</li>
+      </ul>
+      <h3 id="too-large">If your export is too large</h3>
+      <p>The limits ({zipMb} MB zipped, {xmlMb} MB of XML) keep a phone from working for minutes before it answers. Years of Apple Watch data can go past them. If that happens, open the export on a computer and use the XML file, or keep weight and measurements in a CSV — the <a href={href('tools/body-measurement-tracker/')}>tracker</a> exports one. <a href={href('guides/export-apple-health-data/')}>How to export and analyze Apple Health data</a> has more.</p>
+    </section>
+
+    <Faq items={faq} />
+
+    <Related links={[
+      { path: 'guides/export-apple-health-data/', title: 'How to Export and Analyze Apple Health Data', note: 'What the export contains and what to do with it.' },
+      { path: 'tools/weight-trend-calculator/', title: 'Weight Trend Calculator', note: 'The 7-day average, with monthly numbers and gaps shown.' },
+      { path: 'guides/track-body-measurements-iphone/', title: 'How to Track Body Measurements on iPhone', note: 'Health, a tape and an app — what goes where.' },
+    ]} />
+
+    <AppStoreCta
+      campaign="site_tool_t08_footer"
+      placement="page_footer"
+      line="Weight, measurements and progress photos in one private place on your iPhone."
+    />
+  </div>
+</Base>
+
+<script>
+  import { mountHealthAnalyzer } from '../../components/tools/health-analyzer';
+  const root = document.querySelector<HTMLElement>('[data-health-analyzer]');
+  if (root) mountHealthAnalyzer(root);
+</script>

@@ -1,0 +1,44 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import Sources from '../../../components/Sources.astro';
+import { source } from '../../../content/sources';
+import { href } from '../../../content/site';
+const tayside = source('nhs-tayside-weight');
+const nhsRecord = source('nhs-record-weight');
+const kreitzman = source('kreitzman-1992');
+const cheuvront = source('cheuvront-2004');
+---
+<Guide
+  slug="weigh-more-at-night"
+  related={[
+    { path: 'tools/weight-trend-calculator/', title: 'Weight Trend Calculator', note: 'Morning weigh-ins, averaged into a line that ignores the daily swing.' },
+    { path: 'guides/weight-trend-vs-daily-weight/', title: 'Weight Trend vs Daily Weight', note: 'Why the average is the number to watch.' },
+  ]}
+  ctaLine="Formora keeps your weigh-ins and the trend under them on your iPhone, beside your measurements."
+>
+  <p>Step on the scale in the evening and it usually reads higher than it did in the morning. That is expected, and it is not the day’s food turning into body fat by dinner time. Your weight is everything you are carrying at that moment, and some of that changes a lot between waking up and going to bed.</p>
+
+  <h2>What is different in the evening</h2>
+  <ul>
+    <li><strong>What you have eaten and drunk.</strong> A day’s food and drink weighs something until your body has used it or passed it. A morning weigh-in after the toilet and before breakfast is the one moment with the least of it on board — which is why that is the time health services recommend (<a href={tayside.url} rel="noopener">NHS Tayside</a>).</li>
+    <li><strong>Water stored with carbohydrate.</strong> The body stores carbohydrate as glycogen together with several times its weight in water (<a href={kreitzman.url} rel="noopener">Kreitzman et al., 1992</a>). A day with more carbohydrate than usual can show up on the scale as water, not as fat.</li>
+    <li><strong>Clothes and shoes.</strong> Obvious, but easy to forget: weigh in similar clothing each time, or none (<a href={nhsRecord.url} rel="noopener">NHS England</a>).</li>
+  </ul>
+  <p>None of these is fat gained that day, and none of them stays: by the next morning most of it has gone again.</p>
+
+  <h2>Even mornings don’t match exactly</h2>
+  <p>Weighing at the same time of day removes the biggest swing, not all of it. In a study of active men weighed every morning under controlled conditions, weight still moved by about half a kilogram from one day to the next (<a href={cheuvront.url} rel="noopener">Cheuvront et al., 2004</a>). Expect your own mornings to differ by a similar amount for no particular reason.</p>
+
+  <h2>How to weigh so the numbers compare</h2>
+  <ol>
+    <li>Weigh first thing in the morning, after the toilet, before eating or drinking (<a href={tayside.url} rel="noopener">NHS Tayside</a>).</li>
+    <li>Use the same scale in the same place (<a href={nhsRecord.url} rel="noopener">NHS England</a>).</li>
+    <li>Wear the same thing, or nothing.</li>
+    <li>Look at the trend over weeks rather than at any single number — the <a href={href('tools/weight-trend-calculator/')}>Weight Trend Calculator</a> draws it for you.</li>
+  </ol>
+  <p>If you only ever weigh in the evening, that works too, as long as it is always the evening: the trend cares about consistency, not about which time you pick. What does not work is comparing a morning reading with an evening one.</p>
+
+  <p class="note">This guide is about reading a bathroom scale. If something about your weight or your body worries you, a doctor is the person to ask.</p>
+
+  <Sources ids={['nhs-tayside-weight', 'nhs-record-weight', 'kreitzman-1992', 'cheuvront-2004']} />
+</Guide>

@@ -55,12 +55,79 @@ Node 24 (`.nvmrc`); Astro 7 needs ≥ 22.12.
 | T04 | `/tools/body-measurement-chart/` | **Built** | A4 / US Letter (default by browser language), auto/portrait/landscape, cm·kg / in·lb, any of the 12 areas + notes, 4/8/12/16 rows, blank or weekly dates. One layout → vector PDF (own writer, standard Helvetica, no dependency) and SVG preview/print. Turns landscape, then splits columns into parts rather than going under 8.5 pt. Blank CSV template in the chosen units. |
 | T05 | `/tools/body-measurement-tracker/` | **Built** | Add/edit/delete (with undo), same-date clash asks replace or keep both, label ≤ 40, chart per area with range and baseline, entry table, compare any two entries, CSV import with preview (see below) and CSV v1 export. Memory only by default; "Remember on this device" → IndexedDB, unticking deletes the database; delete-all asks first. |
 | T15 | `/tools/progress-card-maker/` | **Built** | Title, period, weight, up to 3 measurements, average steps, workouts, a note (≤ 140), each with "Show on card". Only typed numbers and their differences, neutral colours. 1080×1350 / 1080×1080 / 1080×1920, 4 styles, PNG/JPEG/share, printable PDF (card as an image on A4/Letter so any script prints as drawn). |
-| T06–T14 | — | Planned | Stages 3–4. No page, no hub card, no sitemap entry until built. |
+| T06 | `/tools/weight-trend-calculator/` | **Built** | Manual entry, CSV import (several readings a day allowed and averaged), sample, "use weights from my tracker" when T05 remembers. Daily means → trailing 7-day mean over weighed days only (≥3 of 7), optional 14 (≥7) and 30 (≥15); lines break where a window is short. Trend claim only between two 7-day points ≥7 days apart. Monthly mean/days/min/max, coverage, longest gap, kg/lb, results CSV. No forecast, no calories. |
+| T07 | `/tools/body-progress-analyzer/` | **Built** | "Formora Noticed" rule engine, no model: `src/lib/noticed/` (`rules.ts` pure functions → `{id, templateId, facts, period, limitations, priority}`; `templates.ts` the only English). Two-dates mode or CSV history (with optional `steps`, `workouts_count`, `workout_minutes`) or tracker entries. Main insight + ≤3 more, evidence cards with dates, values, observation counts and a sparkline, "what this can't tell you". PNG report (preview = download) and one-page PDF, copy text. |
+| T08 | `/tools/apple-health-data-analyzer/` | **Built** | Health `export.zip` / the XML inside / CSV. Reads in a Web Worker, streaming, with progress and Cancel. Keeps 5 kinds only (BodyMass, WaistCircumference, BodyFatPercentage, StepCount, Workout); preview of kept/skipped/units/sources/period; choose kinds; steps from one chosen source. Reuses T06's trend view and T07's insights. Cleaned daily CSV (no device names or times). |
+| T09–T14 | — | Planned | Stage 4. No page, no hub card, no sitemap entry until built. |
 
 Guides live: take-progress-photos, compare-progress-pictures (stage 1);
 measure-your-waist, how-often-take-body-measurements,
-printable-body-measurement-chart (stage 2). `track-body-measurements-iphone`
-waits for T08, which it should link to.
+printable-body-measurement-chart (stage 2); weight-trend-vs-daily-weight,
+weigh-more-at-night, losing-inches-not-weight, track-body-recomposition,
+track-body-measurements-iphone, export-apple-health-data (stage 3). Stage-3
+guides list their sources at the end (`Sources.astro`), each claim linked to
+the document it rests on; sources were opened and checked on 20 Dec 2026.
+Claims the check could not support were dropped — notably "salt makes the
+scale go up" (a controlled study found no body-mass gain from high salt).
+
+### Noticed rules (T07)
+
+| Template | When | Notes |
+| --- | --- | --- |
+| `stable_weight_site_changed` | 7-day weight averages within 0.5% **and** a tape site changed ≥ 1 cm | the spec's example rule |
+| `opposite_directions` / `same_direction` | weight beyond 0.5% and a site ≥ 1 cm, signs differ / agree | never names a cause |
+| `weight_changed_site_steady`, `all_steady` | the remaining combinations | |
+| `two_points` | only single readings near the tape dates, or only two dates | "a difference, not a trend" |
+| `weight_trend` | weight alone with two non-overlapping 7-day points | "held steady" inside 0.5% |
+| `site_change` | tape sites that cannot be paired with weigh-ins | |
+| `workouts`, `step_coverage` | only if the input had those columns, only within the body-data period | a missing log is never zero |
+| `insufficient` | nothing comparable | says what is missing |
+
+Pairing: a tape site is compared with the 7-day weight average nearest each
+tape date (±7 days); if weigh-ins and tape dates do not overlap, it says so.
+Same-template sites are merged ("waist and hips"). Ranking = template base +
+number of linked measures + evidence (observations) + smoothing — never the
+size of a change. Loss and gain of the same size get the same template and
+priority (tested).
+
+### Apple Health export (T08)
+
+- **Format check.** Apple's own page (iOS 27) describes the export steps but
+  not the file layout. The layout (`apple_health_export/export.xml`,
+  `workout-routes/`), the internal DTD without entities, the `Record`
+  attributes and date format, and the `Workout` attributes in iOS 16+ were
+  confirmed from open-source parsers' fixtures and Apple's developer docs, not
+  from a real export: **no real, anonymised export was available** — a
+  blocker for the spec's "verify on a legal sample" step. The parser reads
+  units per record and handles both workout shapes, so it does not depend on
+  the details that could not be checked.
+- **The file name is localised** (`exportar.xml` on a Portuguese iPhone), so
+  the ZIP entry is picked as the largest top-level-or-one-folder-down `.xml`
+  that is not `*_cda.xml`, and must start with `<HealthData>`.
+- **Defences.** No DOM, no entity expansion (only the five predefined and
+  numeric references); any `<!ENTITY` → refused; depth ≤ 32; tag ≤ 64 KB;
+  ZIP: only one entry is ever decompressed, `..`/absolute/deep paths ignored,
+  encrypted refused, declared size ≤ 300 MB, ratio ≤ 200:1, and the stream is
+  cut at 300 MB actually produced whatever was declared. Zip 100 MB / XML
+  300 MB (the spec's starting values). Records > 5 M or kept rows > 300 k
+  stop with a message.
+- **Body fat** is a fraction in HealthKit (0.23 = 23%): read as a fraction
+  only if every value ≤ 1, as a percentage only if every value > 1, otherwise
+  left out with a note.
+- **Steps**: summed per day per source; one source analysed at a time with a
+  warning — the Health app's merge rules are not in the export.
+- **Days**: the date written in each record, in its own offset; a step
+  interval crossing midnight counts on its start day.
+- **Dedup**: exact match of type/source/start/end/value/unit (workouts:
+  type/source/start/end/duration/unit), as 53-bit hashes in a Float64Array
+  open-addressing set.
+- **Memory.** Strings kept from the file (sources, dates, units) are copied
+  and interned: a slice of the read buffer keeps the whole chunk alive, and
+  2,400 kept weigh-ins were holding ~200 MB before this. Measured on a
+  synthetic 290 MB export (975 k records, 487 k steps from 2 sources):
+  Node/V8 heap peak 17–23 MB, retained 10 MB, runs inside a 24 MB heap limit;
+  Chromium 1.6 s, WebKit (macOS) 3.9 s for ZIP or XML. **Not measured on an
+  iPhone**; the limits stay at the spec's starting values until it is.
 
 ### CSV import (T05)
 
@@ -102,6 +169,14 @@ waits for T08, which it should link to.
 - **T04 paper default** follows the browser language (US/Canada → Letter).
 - **T05 clash on a date** offers "replace" or "add a second entry" instead of
   merging values.
+- **T06/T07 thresholds**: 7-day needs 3 weighed days, a trend needs two
+  points ≥ 7 days apart; "stable" weight ±0.5%, a tape change ≥ 1 cm. Starting
+  rules, stated on the pages as not clinical.
+- **T07 has no cycle context** in this stage: T09 (cycle) is stage 4, and the
+  analyzer should not half-implement it.
+- **T08 CTA** says only what the live app does: it reads weight, waist and
+  body fat from Apple Health (`HealthKitSyncService` on `main`). Steps and
+  workouts exist only on unmerged app branches, so they are not promised.
 - **T15 PDF** embeds the card as a JPEG rather than PDF text, because the
   standard PDF fonts cannot print Cyrillic and nothing is embedded.
 - **Faint text colour** on generated pages is darker than the landing's
@@ -122,6 +197,9 @@ waits for T08, which it should link to.
   database `formora-tracker` plus the flag `formora.tracker.remember` in
   localStorage, so the database is never opened (or created) for anyone who
   did not tick it. Unticking deletes both; e2e checks that neither is left.
+- T08 reads the export in a dedicated Web Worker (`src/lib/health/worker.ts`)
+  built as a same-origin file, so the CSP's `script-src 'self'` covers it;
+  the worker has no network code, and e2e checks no request leaves the page.
 - `no-console` is a lint error in site code: nothing typed can end up in a log.
 - CSV export defuses `= + - @ tab CR` at the start of free-text cells; numbers
   go out as numbers.
@@ -164,10 +242,10 @@ this.
 | --- | --- | --- |
 | Lint | `npm run lint` | clean |
 | Types | `npm run check` | 0 errors |
-| Unit | `npm test` | 62 passed (units, dates, compare, CSV write/parse/import/merge, layout, analytics, metadata stripping, PDF writer and chart layout, card size) |
-| Build | `npm run build` | 14 pages + sitemap |
-| E2E | `npm run e2e` | 220 passed: 55 tests × iPhone 390×844 (WebKit), iPhone 430×932 (WebKit), 768×1024 (Chromium), 1440×900 (Chromium) |
-| Lighthouse 12, mobile | see below | Stage 1: T01 95/100/100/100, T02 and guide 100s. Stage 2: performance 99–100, accessibility 100 after the colour fix, SEO 100, LCP 1.2–1.8 s, CLS 0. Best practices showed 79 only because that run was over plain http on the LAN (`is-on-https`); nothing else failed. |
+| Unit | `npm test` | 97 passed (stage 2 + weight trend incl. 65/66/64 → 65, gaps, leap day, kg = lb; Noticed rules incl. stable+waist, symmetry, two points, insufficient, date mismatch, no activity, activity in period; Health ZIP/XML/CSV sniffing, localised names, XXE, malformed, truncated, depth, zip bomb ×3, encrypted, overlapping step sources, lb/kg, body fat fraction/percent/mix, time zones) |
+| Build | `npm run build` | 23 pages + sitemap + worker |
+| E2E | `npm run e2e` | 340 passed: 85 tests × iPhone 390×844 (WebKit), iPhone 430×932 (WebKit), 768×1024 (Chromium), 1440×900 (Chromium) |
+| Lighthouse 12, mobile | see below | Stage 1: T01 95/100/100/100, T02 and guide 100s. Stage 2: performance 99–100, accessibility 100 after the colour fix, SEO 100, LCP 1.2–1.8 s, CLS 0. Stage 3 (T06, T07, T08, a guide): 99–100 / 100 / 79* / 100, LCP 1.2–2.0 s, CLS 0. Best practices showed 79 only because that run was over plain http on the LAN (`is-on-https`); nothing else failed. |
 
 The e2e suite covers, on top of stage 1: T03 one area at a time from chips,
 figure and keyboard, the men's wording, the full list; T04 portrait → landscape
@@ -181,6 +259,16 @@ confirmation; T15 all three sizes at exact dimensions, the PDF, a hidden number
 and a hidden note leave the PNG byte-identical to one without them, invalid
 input flagged. PDFs were also rendered with macOS `sips` (CoreGraphics) to
 check them by eye, and printing was checked with Chromium's print-to-PDF.
+
+Stage 3 e2e: T06 65/66/64 → 65 and the same in lb (143.3), missing 7-day
+values shown as "—", sample with 14/30-day lines and legend, semicolon CSV
+with same-day readings averaged, results CSV; T07 two dates (exact sentence,
+"not a trend"), sample (main template, PNG 1080×1350, PDF), CSV with and
+without activity columns, one date → "insufficient"; T08 ZIP in the worker
+(kept/skipped counts, "not read" line, two step sources + warning, analysis,
+cleaned CSV without device names), XXE / non-Health / truncated refused,
+Cancel on a 70 MB file keeps nothing, CSV straight to analysis. All with no
+console errors, no request to another origin, nothing in storage.
 
 **Not done:** a real iPhone (WebKit in Playwright is the engine, not the
 device — memory limits with a 48 MP photo are untested), VoiceOver (only the
@@ -235,7 +323,10 @@ config change and was not done.
 - Owner: Pages source switch, merge, Search Console, analytics decision,
   privacy-policy update in `formora-legal` (the draft now also covers T05's
   opt-in storage).
-- Next stages: T06–T08 (stage 3), T09–T14, the remaining guides and compare
+- **Blocker (T08):** a real, anonymised Health export to confirm the
+  format on current iOS, and a memory run on an iPhone. Until then the limits
+  are the spec's starting values.
+- Next stage: T09–T14, the remaining guides and compare
   pages (stage 4). The body-fat calculator will use the US Navy (Hodgdon &
   Beckett) formula the app uses (`Services/BodyFatCalculator.swift`), after
   checking the original paper; each health method goes into

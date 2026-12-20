@@ -19,6 +19,8 @@ export interface ImportOptions {
   units: UnitSystem;
   /** How to read dates like 03/04/2026, when the file does not settle it. */
   dateOrder: DateOrder | null;
+  /** Read steps and workout columns too (the analyzers do; the tracker does not). */
+  activity?: boolean;
 }
 
 export interface ColumnMap {
@@ -31,6 +33,22 @@ export interface ColumnMap {
   assumedUnit: boolean;
 }
 
+export interface ActivityRow {
+  date: CalendarDate;
+  steps?: number;
+  workouts?: number;
+  minutes?: number;
+}
+
+export type ActivityKey = 'steps' | 'workouts' | 'minutes';
+
+/** What a day of activity can plausibly hold, to catch a typo or a misread column. */
+const ACTIVITY_BOUNDS: Record<ActivityKey, { max: number; whole: boolean; label: string }> = {
+  steps: { max: 200_000, whole: true, label: 'steps' },
+  workouts: { max: 20, whole: true, label: 'workouts' },
+  minutes: { max: 1440, whole: false, label: 'workout minutes' },
+};
+
 export interface ImportReport {
   entries: Entry[];
   columns: ColumnMap[];
@@ -38,6 +56,8 @@ export interface ImportReport {
   labelColumn: string | null;
   /** Headers recognised but not used by the tracker (steps, workouts). */
   unused: string[];
+  /** Steps and workouts by row, for the tools that read them; never zero-filled. */
+  activity: ActivityRow[];
   /** Headers not recognised at all. */
   unknown: string[];
   /** Row-level problems, already capped for display. */
@@ -66,7 +86,8 @@ const ALIASES: Record<string, string> = {
   thigh_left: 'thigh_left', left_thigh: 'thigh_left', thigh_right: 'thigh_right', right_thigh: 'thigh_right',
   calf_left: 'calf_left', left_calf: 'calf_left', calf_right: 'calf_right', right_calf: 'calf_right',
   label: 'label', note: 'label', notes: 'label', comment: 'label', comments: 'label',
-  steps: 'unused', workouts_count: 'unused', workouts: 'unused', workout_minutes: 'unused',
+  steps: 'steps', step_count: 'steps', workouts_count: 'workouts', workouts: 'workouts', workout_count: 'workouts',
+  workout_minutes: 'minutes', workout_duration: 'minutes', exercise_minutes: 'minutes',
 };
 
 const UNIT_WORDS: Record<string, UnitSystem> = { kg: 'metric', kgs: 'metric', cm: 'metric', lb: 'us', lbs: 'us', in: 'us', inch: 'us', inches: 'us' };
@@ -119,7 +140,7 @@ function readNumber(raw: string, delimiter: ',' | ';'): number | null {
 
 export function importCsv(text: string, options: ImportOptions): ImportReport {
   const report: ImportReport = {
-    entries: [], columns: [], dateColumn: null, labelColumn: null, unused: [], unknown: [],
+    entries: [], columns: [], dateColumn: null, labelColumn: null, unused: [], activity: [], unknown: [],
     problems: [], problemCount: 0, skippedRows: 0, needsDateOrder: false, fatal: null,
   };
   const problem = (message: string) => {
@@ -133,19 +154,26 @@ export function importCsv(text: string, options: ImportOptions): ImportReport {
 
   const header = rows[0]!;
   let dateIndex = -1, labelIndex = -1;
+  const activityColumns: { index: number; key: ActivityKey; header: string }[] = [];
   header.forEach((raw, index) => {
     const { key, unit } = readHeader(raw);
     const name = raw.trim();
     if (key === 'date' && dateIndex < 0) { dateIndex = index; report.dateColumn = name; }
     else if (key === 'label' && labelIndex < 0) { labelIndex = index; report.labelColumn = name; }
-    else if (key === 'unused') report.unused.push(name);
+    else if (key === 'steps' || key === 'workouts' || key === 'minutes') {
+      if (!activityColumns.some((c) => c.key === key)) activityColumns.push({ index, key, header: name });
+      report.unused.push(name);
+    }
     else if (key && !report.columns.some((c) => c.site === key)) {
       const site = SITES.find((s) => s.id === key)!;
       report.columns.push({ index, header: name, site: key, quantity: site.quantity, unit: unit ?? options.units, assumedUnit: unit === null });
     } else if (name) report.unknown.push(name);
   });
   if (dateIndex < 0) { report.fatal = 'No date column was found. Name one of the columns "date".'; return report; }
-  if (report.columns.length === 0) { report.fatal = 'No measurement columns were recognised. Use headers like weight_kg or waist_cm.'; return report; }
+  if (report.columns.length === 0 && (!options.activity || activityColumns.length === 0)) {
+    report.fatal = 'No measurement columns were recognised. Use headers like weight_kg or waist_cm.';
+    return report;
+  }
 
   rows.slice(1).forEach((row, i) => {
     const line = i + 2;
@@ -164,11 +192,25 @@ export function importCsv(text: string, options: ImportOptions): ImportReport {
       }
       values[col.site] = canonical;
     }
+    if (options.activity && activityColumns.length) {
+      const day: ActivityRow = { date };
+      for (const col of activityColumns) {
+        const value = readNumber(row[col.index] ?? '', delimiter);
+        if (value === null) continue;
+        const bounds = ACTIVITY_BOUNDS[col.key];
+        if (!Number.isFinite(value) || value < 0 || value > bounds.max || (bounds.whole && !Number.isInteger(value))) {
+          problem(`Row ${line}, ${col.header}: "${(row[col.index] ?? '').slice(0, 24)}" is not a plausible number of ${bounds.label} and was left empty.`);
+          continue;
+        }
+        day[col.key] = value;
+      }
+      if (Object.keys(day).length > 1) report.activity.push(day);
+    }
     if (Object.keys(values).length === 0) { report.skippedRows++; return; }
     const label = labelIndex >= 0 ? (row[labelIndex] ?? '').trim().slice(0, LABEL_MAX) : '';
     report.entries.push({ id: newId(), date, label, values });
   });
-  if (report.needsDateOrder) report.entries = [];
+  if (report.needsDateOrder) { report.entries = []; report.activity = []; }
   return report;
 }
 

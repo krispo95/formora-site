@@ -1,0 +1,175 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppStoreCta from '../../components/AppStoreCta.astro';
+import Related from '../../components/Related.astro';
+import Faq from '../../components/Faq.astro';
+import { tool, toolPath } from '../../content/tools';
+import { href } from '../../content/site';
+
+const entry = tool('T06');
+const path = toolPath(entry);
+const faq = [
+  {
+    q: 'What is a 7-day average weight?',
+    a: 'For each day you weighed, the mean of every weighed day in the 7 calendar days ending that day. Days you did not weigh are left out, not filled in. It needs at least 3 weighed days in the window; with fewer, that day has no average and the line breaks.',
+  },
+  {
+    q: 'I weighed twice on one day. Which one counts?',
+    a: 'Both. Readings on the same calendar day are averaged into one value for that day first, so a day with three readings counts as much as a day with one.',
+  },
+  {
+    q: 'Why doesn’t it show a trend yet?',
+    a: 'A change is only reported between two 7-day averages at least a week apart, so the two ends are different stretches of weighing. With a shorter history, any "trend" would mostly be the usual day-to-day movement of the scale.',
+  },
+  {
+    q: 'Can it tell me when I will reach a goal, or how many calories that is?',
+    a: 'No. It describes the weigh-ins you entered and makes no forecast or calorie estimate. Day-to-day changes in weight are mostly water and the contents of the gut, not fat, and the trend cannot say which part of a change is what.',
+  },
+  {
+    q: 'Is my data sent anywhere?',
+    a: 'No. Everything is calculated in this browser tab and is gone when you close it. Nothing is uploaded and there is no account.',
+  },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: entry.title,
+  url: new URL(`${import.meta.env.BASE_URL}${path}`, Astro.site).href,
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Any (web browser)',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Formora' },
+}];
+---
+<Base
+  title="Weight Trend Calculator: 7-Day Moving Average From Your Weigh-ins"
+  description={entry.summary}
+  path={path}
+  pageType="tool"
+  crumbs={[{ name: 'Tools', path: 'tools/' }, { name: entry.title, path }]}
+  jsonLd={jsonLd}
+  campaign="site_tool_t06_header"
+>
+  <div data-tool-id={entry.id} data-weight-trend>
+    <h1>{entry.title}</h1>
+    <p class="intro">Enter your weigh-ins — or import them — and see the 7-day average under the daily ups and downs, with the gaps left as gaps. It runs in your browser; nothing is uploaded.</p>
+
+    <section class="tool card" aria-labelledby="wt-input-title">
+      <div class="mc-head">
+        <h2 class="tr-h" id="wt-input-title">Your weigh-ins</h2>
+        <div class="segmented" role="group" aria-label="Units">
+          <button type="button" data-units="metric" aria-pressed="true">kg</button>
+          <button type="button" data-units="us" aria-pressed="false">lb</button>
+        </div>
+      </div>
+      <form class="wt-add" data-add-form novalidate>
+        <label class="field"><span class="field__label">Date</span><input class="input" type="date" data-date required></label>
+        <label class="field"><span class="field__label">Weight (<span data-unit-label>kg</span>)</span><input class="input input--num" inputmode="decimal" autocomplete="off" data-weight></label>
+        <button type="submit" class="btn">Add</button>
+      </form>
+      <p class="field__hint">Weighed more than once on a day? Add each reading; they are averaged for that day.</p>
+      <p class="error" data-error role="alert" hidden></p>
+      <div class="btn-row">
+        <label class="btn--quiet ba-slot__pick">Import a CSV…<input type="file" accept=".csv,text/csv,text/plain" data-import-file></label>
+        <button type="button" class="btn--quiet" data-action="sample">Use sample data</button>
+        <button type="button" class="btn--quiet" data-action="from-tracker" hidden>Use weights from my tracker</button>
+        <button type="button" class="btn--quiet" data-action="clear" disabled>Clear all</button>
+      </div>
+      <p class="tr-status" data-status role="status" aria-live="polite"></p>
+
+      <div class="tr-import" data-import hidden>
+        <h3>Check the import</h3>
+        <p class="error" data-import-fatal role="alert" hidden></p>
+        <div data-import-body>
+          <ul class="tr-import__facts" data-import-facts></ul>
+          <label class="field" data-date-order hidden>
+            <span class="field__label">Dates such as 03/04/2026 mean</span>
+            <select class="select" data-date-order-select>
+              <option value="">Choose…</option>
+              <option value="mdy">Month / day / year (March 4)</option>
+              <option value="dmy">Day / month / year (3 April)</option>
+            </select>
+          </label>
+          <details data-import-problems-box hidden><summary>Problems</summary><ul data-import-problems></ul></details>
+          <fieldset class="field">
+            <legend class="field__label">Import as</legend>
+            <label class="check"><input type="radio" name="wt-mode" value="add" checked> Add to the readings above</label>
+            <label class="check"><input type="radio" name="wt-mode" value="replace"> Replace them</label>
+          </fieldset>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" data-action="confirm-import">Import</button>
+          <button type="button" class="btn--quiet" data-action="cancel-import">Cancel</button>
+        </div>
+      </div>
+      <p class="field__hint">A CSV needs a <code>date</code> column and a weight column such as <code>weight_kg</code>, <code>weight_lb</code> or <code>Weight (kg)</code>. Other columns are ignored.</p>
+
+      <details class="wt-readings" data-readings hidden>
+        <summary>Your readings (<span data-readings-count>0</span>)</summary>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th scope="col">Date</th><th scope="col">Weight</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody data-readings-rows></tbody>
+          </table>
+        </div>
+        <p class="field__hint" data-readings-more hidden>Showing the latest 400 readings.</p>
+      </details>
+    </section>
+
+    <section class="result card" data-result hidden aria-labelledby="wt-result-title">
+      <div class="mc-head">
+        <h2 class="tr-h" id="wt-result-title">Your trend</h2>
+        <span class="sample-badge" data-sample-badge hidden>Sample data</span>
+      </div>
+      <fieldset class="wt-lines">
+        <legend class="visually-hidden">Longer averages</legend>
+        <label class="check"><input type="checkbox" value="14" data-line> Show 14-day average</label>
+        <label class="check"><input type="checkbox" value="30" data-line> Show 30-day average</label>
+      </fieldset>
+      <div data-trend></div>
+      <p class="result__note">Gaps: a day is averaged only over the days you weighed. The 7-day line needs 3 weighed days in its window, the 14-day line 7 and the 30-day line 15; where a window has fewer, the line stops rather than guessing.</p>
+      <div class="btn-row">
+        <button type="button" class="btn--quiet" data-action="download">Download results (CSV)</button>
+      </div>
+    </section>
+
+    <AppStoreCta
+      campaign="site_tool_t06"
+      placement="after_result"
+      line="Formora keeps your weigh-ins on your iPhone beside your measurements and photos, and can read your weight from Apple Health."
+      hidden
+    />
+
+    <section class="prose">
+      <h2>How the trend is calculated</h2>
+      <ol>
+        <li>Every reading is converted to kilograms, so the line is identical in pounds.</li>
+        <li>Readings on the same calendar day become that day’s mean.</li>
+        <li>On each weighed day, the 7-day average is the mean of the weighed days in the 7 calendar days ending that day — at least 3 of them, or there is no value.</li>
+        <li>The change shown at the top is between the first and the last 7-day average, and only when they are at least 7 days apart, so their windows do not overlap.</li>
+      </ol>
+      <p>Monthly means, the lowest and highest days and the range are over weighed days only. Nothing here is a forecast, and nothing says why the weight moved: day-to-day swings come mostly from water, food and drink, and the trend cannot separate those from changes in fat or muscle. The guide <a href={href('guides/weight-trend-vs-daily-weight/')}>weight trend vs daily weight</a> explains why the average reads more calmly than the scale, and <a href={href('guides/weigh-more-at-night/')}>why you weigh more at night</a> covers the swings within a day.</p>
+    </section>
+
+    <Faq items={faq} />
+
+    <Related links={[
+      { path: 'tools/body-progress-analyzer/', title: 'Body Progress Analyzer', note: 'Put the weight trend next to your waist and other measurements.' },
+      { path: 'tools/apple-health-data-analyzer/', title: 'Apple Health Data Analyzer', note: 'Read your weight history straight from a Health export.' },
+      { path: 'guides/weight-trend-vs-daily-weight/', title: 'Weight Trend vs Daily Weight', note: 'What a moving average shows that a single weigh-in can’t.' },
+    ]} />
+
+    <AppStoreCta
+      campaign="site_tool_t06_footer"
+      placement="page_footer"
+      line="Weight, measurements and progress photos in one private place on your iPhone."
+    />
+  </div>
+</Base>
+
+<script>
+  import { mountWeightTrend } from '../../components/tools/weight-trend';
+  const root = document.querySelector<HTMLElement>('[data-weight-trend]');
+  if (root) mountWeightTrend(root);
+</script>

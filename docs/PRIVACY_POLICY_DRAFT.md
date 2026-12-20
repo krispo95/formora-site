@@ -10,8 +10,8 @@ analytics are added, the last paragraph changes.
 ## Free tools on our website
 
 The free tools at krispo95.github.io/formora-site/tools/ — such as the
-Before and After Photo Maker, the Body Measurement Tracker and the
-Progress Card Maker — run entirely in your web browser.
+Before and After Photo Maker, the Body Measurement Tracker, the Weight
+Trend Calculator and the Apple Health Data Analyzer — run entirely in your web browser.
 
 - **Nothing you enter is sent to us or anyone else.** Photos you choose,
   measurements you type, dates, captions and file names are processed on
@@ -27,6 +27,12 @@ Progress Card Maker — run entirely in your web browser.
   the option is on), so they are there next time. They are not uploaded or
   synced. Turning the option off, or using "Delete all entries", deletes
   them; clearing your browser's data deletes them too.
+- **Apple Health exports are read on your device.** The Apple Health Data
+  Analyzer opens the file you choose inside your browser. It reads only
+  weight, waist, body fat, step and workout records — keeping their date,
+  value and the name of the app or device that recorded them — and skips
+  everything else in the file without reading it. Nothing from the file is
+  uploaded or stored; closing the tab clears it.
 - **Files you download are made fresh.** Images do not carry the location,
   camera or other metadata of the original photos, and PDFs and CSV files
   contain only what you chose to put in them.

@@ -1,0 +1,48 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import Sources from '../../../components/Sources.astro';
+import { source } from '../../../content/sources';
+import { href } from '../../../content/site';
+const cheuvront = source('cheuvront-2004');
+const orsama = source('orsama-2014');
+const turicchi = source('turicchi-2020');
+const tayside = source('nhs-tayside-weight');
+---
+<Guide
+  slug="weight-trend-vs-daily-weight"
+  related={[
+    { path: 'tools/weight-trend-calculator/', title: 'Weight Trend Calculator', note: 'Your weigh-ins with the 7-day average drawn through them.' },
+    { path: 'tools/body-progress-analyzer/', title: 'Body Progress Analyzer', note: 'The trend next to your waist and other measurements.' },
+    { path: 'guides/weigh-more-at-night/', title: 'Why Do I Weigh More at Night?', note: 'What moves the scale within a single day.' },
+  ]}
+  ctaLine="Formora keeps your weigh-ins on your iPhone and draws the trend under them, next to your measurements and photos."
+>
+  <p>The number on the scale this morning is your weight this morning — including the water you are carrying, what you ate yesterday, and what has not left your body yet. It is a real measurement, but a noisy one. A trend is what is left when the noise is averaged away, and it is the better answer to the question most people are asking: <em>is my weight going anywhere?</em></p>
+
+  <h2>How much does daily weight move?</h2>
+  <p>More than most people expect, even when nothing is really changing. In a study of active men weighed first thing in the morning under controlled conditions, body mass still moved by about half a kilogram from one day to the next (<a href={cheuvront.url} rel="noopener">Cheuvront et al., 2004</a>). That group was small and specific, but the point carries: a one-pound change between two mornings is within ordinary day-to-day movement.</p>
+  <p>Weight also has a weekly rhythm. Among 80 adults who weighed themselves daily, weight was highest after the weekend and drifted down through the week (<a href={orsama.url} rel="noopener">Orsama et al., 2014</a>). A larger European study found a weekly swing of about a third of a percent, and a gain of a little over one percent across Christmas (<a href={turicchi.url} rel="noopener">Turicchi et al., 2020</a>). The authors of the first study suggest treating the weekend rise as normal rather than as weight gain.</p>
+
+  <h2>What a 7-day average does</h2>
+  <p>A 7-day average replaces each day’s reading with the mean of the readings in the week ending that day. A heavy Monday and a light Thursday pull it in opposite directions, so it moves only when the level underneath really shifts. Two practical consequences:</p>
+  <ul>
+    <li><strong>It responds slowly.</strong> A real change shows up over a week or two, not overnight. That is the point.</li>
+    <li><strong>It needs enough weigh-ins.</strong> Two readings in a week are mostly noise. The <a href={href('tools/weight-trend-calculator/')}>Weight Trend Calculator</a> draws the 7-day line only on days with at least three weighed days in the window, and leaves a gap otherwise instead of filling it in.</li>
+  </ul>
+
+  <h2>Comparing two points on the trend</h2>
+  <p>To say the trend went up or down, compare two averages whose weeks do not overlap — at least seven days apart. If the windows overlap, the same weigh-ins are in both and the "change" is partly comparing a day with itself. NHS weight-management advice puts it more simply: look for change over several weeks, not between two weigh-ins (<a href={tayside.url} rel="noopener">NHS Tayside</a>).</p>
+
+  <h2>How to weigh so the trend means something</h2>
+  <ul>
+    <li>Same time, same conditions: first thing in the morning, after the toilet, before eating or drinking, in the same clothes or none (<a href={tayside.url} rel="noopener">NHS Tayside</a>).</li>
+    <li>The same scale, in the same place.</li>
+    <li>At least three mornings a week if you want a 7-day line; daily is fine if it does not bother you.</li>
+    <li>Skip days without guilt. A missing day is just missing — it should not be guessed at or entered as zero.</li>
+  </ul>
+
+  <h2>What a trend can’t tell you</h2>
+  <p>A trend says the level moved; it does not say what moved. Water, glycogen, food, fat and muscle all weigh something, and the scale adds them up. A downward trend over months most likely includes a real change in body mass, but which tissue changed is beyond a scale. For that question, add a tape measure: the <a href={href('tools/body-progress-analyzer/')}>Body Progress Analyzer</a> puts the weight trend next to your waist and other measurements.</p>
+
+  <Sources ids={['cheuvront-2004', 'orsama-2014', 'turicchi-2020', 'nhs-tayside-weight']} />
+</Guide>
