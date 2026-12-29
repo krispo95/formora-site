@@ -31,7 +31,7 @@ test('reads export.zip in a worker, previews, and analyzes only what was chosen'
   await expect(rows.nth(0)).toContainText('Weight');
   await expect(rows.nth(0).locator('td').first()).toHaveText(/^62 \(3 skipped/);
   await expect(rows.nth(0)).toContainText('1 exact duplicate)');
-  await expect(page.locator('[data-not-read]')).toContainText('Not read: 1 record of other kinds');
+  await expect(page.locator('[data-not-read]')).toContainText('Not included: 1 record of other kinds');
   // Steps from two devices: one source at a time, with the reason.
   await expect(page.locator('input[name="ha-step-source"]')).toHaveCount(2);
   await expect(page.locator('[data-steps-warning]')).toBeVisible();

@@ -18,15 +18,15 @@ const faq = [
   },
   {
     q: 'Why does the chart turn sideways or split into parts?',
-    a: 'So the text stays readable. When the columns you picked do not fit across an upright page, the chart turns to landscape; when they do not fit that either, it splits into parts, each with its own date column. It never shrinks the writing to squeeze everything in.',
+    a: 'To keep the text readable. With Automatic orientation, if the columns you picked do not fit across an upright page, the chart turns to landscape. If they still do not fit, it splits into parts, each with its own date column, instead of shrinking the text.',
   },
   {
     q: 'Should I fill in the dates in advance?',
-    a: 'Only if you plan to measure on a fixed day each week. Otherwise leave the dates blank and write the date in when you measure — a missed week then leaves no empty row with a date on it.',
+    a: 'Only if you plan to measure on a fixed day each week. Otherwise leave the dates blank and write in the date when you measure, so a skipped week does not leave a dated empty row.',
   },
   {
     q: 'Will it print well in black and white?',
-    a: 'Yes. The chart uses only black, white and greys, with ruled lines dark enough to survive a cheap printer.',
+    a: 'Yes. The chart uses only black, white and grays.',
   },
 ];
 const jsonLd = [{
@@ -52,7 +52,7 @@ const jsonLd = [{
 >
   <div data-tool-id={entry.id}>
     <h1 data-hide-print>{entry.title}</h1>
-    <p class="intro" data-hide-print>Pick the areas you measure, the units and how many weeks, then download a PDF to print or print straight from the page. No sign-up, no email.</p>
+    <p class="intro" data-hide-print>Choose measurement areas, units and the number of rows, then print or download a PDF. No sign-up or email needed.</p>
 
     <form class="tool card" data-chart novalidate>
       <div class="ba-options">
@@ -122,10 +122,10 @@ const jsonLd = [{
 
     <section class="prose" data-hide-print>
       <h2>How to use the chart</h2>
-      <p>Keep the printed chart with your tape measure. Each time you measure, write the date in the first empty row — or use the row that already has the date — then go along the row in the order of the columns. The order matters less than keeping it the same: weight first, then the tape from the neck down, is easy to remember.</p>
-      <p>Not sure where the tape goes? The <a href={href('tools/body-measurement-guide/')}>measurement guide</a> shows each area on a figure, with the mistake to avoid.</p>
+      <p>Keep the printed chart with your tape measure. Each time you measure, write the date in the first empty row (or use the row that already has the date), then fill in the row in column order. Keeping the same order matters more than which order you choose. Weight first, then the tape from the neck down, is easy to remember.</p>
+      <p>Not sure where the tape goes? The <a href={href('tools/body-measurement-guide/')}>measurement guide</a> shows each area on a figure, with common errors to avoid.</p>
       <h2>Paper or screen</h2>
-      <p>A paper chart is quick and private, and it is hard to lose the habit when the sheet is in front of you. What paper cannot do is draw the trend. When you have a few rows filled in, type them into the <a href={href('tools/body-measurement-tracker/')}>measurement tracker</a> to see each area on a chart, or the <a href={href('tools/body-measurement-comparison/')}>comparison tool</a> to see the change between two dates.</p>
+      <p>A paper chart is a simple way to track measurements without an app or account. It cannot draw the trend for you. When you have a few rows filled in, type them into the <a href={href('tools/body-measurement-tracker/')}>measurement tracker</a> to see each area on a chart, or the <a href={href('tools/body-measurement-comparison/')}>comparison tool</a> to see the change between two dates.</p>
     </section>
 
     <div data-hide-print>
@@ -138,7 +138,7 @@ const jsonLd = [{
       <AppStoreCta
         campaign="site_tool_t04_footer"
         placement="page_footer"
-        line="Prefer your phone to paper? Formora keeps every measurement with its date and draws the chart for you — on your iPhone, with no account."
+        line="Track your weight, measurements and progress photos together in Formora for iPhone. Each measurement is kept with its date and shown on a chart."
       />
     </div>
   </div>

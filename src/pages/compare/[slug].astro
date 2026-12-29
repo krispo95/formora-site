@@ -36,11 +36,11 @@ const jsonLd = [{
 >
   <article class="prose compare">
     <h1>{title}</h1>
-    <p class="updated">Checked <time datetime={CHECKED}>{checked}</time> on the US App Store and the developers’ own sites. We make Formora.</p>
+    <p class="updated">Checked <time datetime={CHECKED}>{checked}</time> on the US App Store and the developers’ own sites. This comparison was prepared by the developer of Formora.</p>
     <p>{c.intro}</p>
 
     <h2>Side by side</h2>
-    <p class="field__hint">“Not stated” means neither the App Store listing nor the developer’s site mentions it — the app may still do it. Prices and features change; check the listings before you choose.</p>
+    <p class="field__hint">“Not stated” means the feature is not documented in the sources reviewed, the App Store listing and the developer’s site. The app may still offer it. Prices and features change, so check the listings before you choose.</p>
     <div class="table-wrap">
       <table class="data-table compare__table stack-table">
         <thead><tr><th scope="col"><span class="visually-hidden">Criterion</span></th><th scope="col">Formora</th><th scope="col">{otherShort}</th></tr></thead>
@@ -61,7 +61,7 @@ const jsonLd = [{
       <li>{c.whoFor.other}</li>
       <li>{c.whoFor.formora}</li>
     </ul>
-    <p>Neither is a verdict: the right app is the one whose way of tracking you will keep up.</p>
+    <p>Choose the app that best matches the way you prefer to track your progress.</p>
 
     <h2>Where these facts come from</h2>
     <ul class="compare__sources">
@@ -75,5 +75,5 @@ const jsonLd = [{
     { path: 'tools/', title: 'Free body progress tools', note: 'Try the measurement, photo and trend tools in your browser.' },
     { path: 'compare/', title: 'All comparisons', note: 'Formora next to other body-tracking apps.' },
   ]} />
-  <AppStoreCta campaign={campaign} placement="page_footer" line="Measurements, progress photos, cycle and GLP-1 context in one private place on your iPhone." />
+  <AppStoreCta campaign={campaign} placement="page_footer" line="Track your weight, measurements and progress photos together in Formora for iPhone." />
 </Base>

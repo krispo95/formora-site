@@ -13,13 +13,13 @@ const groups = [
 ---
 <Base
   title="Free Body Progress Tools"
-  description="Free, private tools for tracking body progress: before-and-after photos, measuring guides and charts, a measurement tracker, a weight trend calculator, an Apple Health analyzer, body calculators and private cycle and GLP-1 logs — in your browser, with nothing uploaded."
+  description="Free, private tools for tracking body progress: before-and-after photos, measuring guides and charts, a measurement tracker, a weight trend calculator, an Apple Health analyzer, body calculators and private cycle and GLP-1 logs. They run in your browser, and nothing is uploaded."
   path="tools/"
   pageType="hub"
   crumbs={[{ name: 'Tools', path: 'tools/' }]}
 >
   <h1>Free body progress tools</h1>
-  <p class="intro">Small tools for the jobs that come up when you track how your body changes. They run in your browser: no account, no upload, and nothing kept after you close the tab unless you ask the tracker to remember.</p>
+  <p class="intro">Free online tools for tracking body measurements, comparing progress photos and understanding your weight trends. Your entries are processed in your browser, with no account and no upload. Some tools offer optional storage on your device.</p>
   {groups.map((g) => (
     <section aria-labelledby={`hub-${g.id}`}>
       <h2 class="hub-group" id={`hub-${g.id}`}>{g.title}</h2>

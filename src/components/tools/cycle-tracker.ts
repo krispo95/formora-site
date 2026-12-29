@@ -177,7 +177,7 @@ export function mountCycleTracker(root: HTMLElement): void {
     for (const p of a.points) el('circle', { cx: x(p.date), cy: y(fromCanonical(p.kg, 'mass', units)), r: 2.5, class: 'wt-dot' });
     el('text', { x: L, y: H - 10, class: 'tr-axis' }, formatDate(dates[0]!));
     if (d1 !== d0) el('text', { x: W - R, y: H - 10, 'text-anchor': 'end', class: 'tr-axis' }, formatDate(dates[dates.length - 1]!));
-    svg.setAttribute('aria-label', `Timeline of ${a.points.length} weighed days and ${a.cycles.length} recorded period starts.`);
+    svg.setAttribute('aria-label', `Timeline of ${a.points.length} days with weight entries and ${a.cycles.length} recorded period starts.`);
   }
 
   function renderTables(a: CycleAnalysis): void {

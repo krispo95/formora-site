@@ -61,7 +61,7 @@ function evidence(m: MetricChange, units: UnitSystem): HTMLElement {
   card.append(nums);
   if (m.series.length > 1) card.append(sparkline(m, units));
   const days = dayNumber(m.to.date) - dayNumber(m.from.date);
-  const what = m.metric === 'weight' ? (m.smoothed ? 'weighed days' : 'weigh-ins') : 'measurements';
+  const what = m.metric === 'weight' ? (m.smoothed ? 'days with weigh-ins' : 'weigh-ins') : 'measurements';
   // Both ends count, so the span reads the same way as the number of observations in it.
   card.append(h('p', 'nt-evidence__meta', `${formatDate(m.from.date)} – ${formatDate(m.to.date)} · ${(days + 1).toLocaleString('en-US')} days · ${m.observations.toLocaleString('en-US')} ${what}`));
   return card;

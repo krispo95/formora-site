@@ -45,17 +45,17 @@ export const FORMORA: AppFacts = {
   site: null,
   facts: {
     approach: 'Tape measurements and weight entered by hand, plus progress photos',
-    measurements: 'Neck, shoulders, chest, waist, abdomen, hips; biceps, forearms, thighs and calves left and right; custom measurements',
-    photos: 'Yes — ghost overlay of the last photo, grid, level, timer, front/side/back, side-by-side comparison, face blur',
-    trend: 'Weight trend, new lows, pace and links between measurements; goal progress. No weight projection stated',
-    bodyFat: 'Yes (Pro), estimated from measurements',
-    health: 'Reads and writes weight, waist and body fat',
-    cycle: 'Cycle phases on charts, from Apple Health or entered by hand',
-    glp1: 'Dose log, estimated active level, dose bands on the weight chart, reminders',
-    account: 'No account; data on the device and in your own iCloud',
+    measurements: 'Weight and 15 built-in areas: neck, shoulders, chest, underbust, waist, abdomen, hips; biceps, forearms, thighs and calves left and right; plus custom measurements',
+    photos: 'Yes. Overlay of the previous photo, pose outline, grid, level, timer; front/side/back angles; side-by-side comparison (slider comparison is Pro); optional face pixelation on the before/after share card',
+    trend: 'Weight trend with insights such as new lows or highs, plateaus and slowdowns; goal progress with an estimated time to reach the goal from the trend; correlations between measurements (Pro)',
+    bodyFat: 'Yes (Pro), calculated by the app, along with waist-to-hip ratio and lean mass',
+    health: 'Optional, off by default. Reads weight, waist, height, date of birth and sex, plus menstrual flow if cycle tracking is on. Writes weight, waist, height, body fat % and lean mass. Optional read-only import of workouts, steps and other activity',
+    cycle: 'Optional, off by default. Estimated cycle phases from Apple Health menstrual flow or a cycle day entered by hand; cycle analysis is Pro',
+    glp1: 'Free dose log with next-dose date for semaglutide (Ozempic, Wegovy; Rybelsus tablet), tirzepatide (Mounjaro, Zepbound), liraglutide (Saxenda, Victoza), dulaglutide (Trulicity) or another medication. Pro: estimated amount still working (not a blood level), adherence, dose layer on charts, PDF',
+    account: 'No account; data stays on the iPhone, with an encrypted backup in your own iCloud Drive (on by default)',
     privacy: 'Data not linked to you (purchases, usage, diagnostics); no tracking',
-    platforms: 'iPhone (iOS 17.6 or later); runs on Apple silicon Macs',
-    price: 'Free; Pro $7.99/month or $49.99/year',
+    platforms: 'iPhone only (iOS 17.6 or later)',
+    price: 'Free, with an optional Pro subscription (current prices in the App Store). Free: 5 measurement types at a time, the last 90 days of history, side-by-side photos, the medication log. Pro adds full history, body fat and ratios, cycle and medication analysis, CSV and PDF export',
     updated: 'Version 3.0',
     ratings: 'Too few ratings to show a score yet',
   },
@@ -72,9 +72,9 @@ export interface Comparison {
 export const COMPARISONS: Comparison[] = [
   {
     slug: 'formora-vs-remeasure',
-    intro: 'Both apps are built around body measurements you take with a tape and enter by hand. They differ in what sits around those numbers — photos, cycle and medication context — and in how recently they were updated.',
+    intro: 'Both apps support body measurements you take with a tape and enter by hand. Formora also brings progress photos, cycle tracking and medication records together; Remeasure lists a wider range of standard measurement areas, each with its own target.',
     whoFor: {
-      other: 'Remeasure suits someone who mainly wants a very long list of measurement areas with a target for each, built-in ratio calculators, and an iPad version — and is fine with ads or a one-time purchase to remove them.',
+      other: 'Remeasure suits someone who mainly wants a long list of measurement areas with a target for each, built-in ratio calculators and an iPad version, and is fine with ads or a one-time purchase to remove them.',
       formora: 'Formora suits someone who wants measurements together with aligned progress photos, weight, cycle phases or a GLP-1 dose history on an iPhone, without an account.',
     },
     other: {
@@ -102,10 +102,10 @@ export const COMPARISONS: Comparison[] = [
   },
   {
     slug: 'formora-vs-happy-scale',
-    intro: 'Happy Scale is a weight app built around a smoothed trend and projections of when you will reach a goal. Formora is built around body measurements and photos, with weight alongside. They overlap on weight and not much else.',
+    intro: 'Happy Scale focuses on weight: a smoothed trend, projections of when you will reach a goal, and milestone goals. Formora combines weight tracking with body measurements and progress photos.',
     whoFor: {
-      other: 'Happy Scale suits someone who tracks weight only and wants a smoothed trend with projections toward a goal, on iPhone and iPad, at a low price with a lifetime option.',
-      formora: 'Formora suits someone who wants to see change beyond the scale — tape measurements, aligned photos, cycle or GLP-1 context — on an iPhone, without an account.',
+      other: 'Happy Scale suits someone who mainly tracks weight and wants a smoothed trend with projections and milestones toward a goal, on iPhone and iPad, with a subscription or a lifetime purchase.',
+      formora: 'Formora suits someone who wants to track more than weight: tape measurements, aligned photos, cycle or GLP-1 context, on an iPhone and without an account.',
     },
     other: {
       name: 'Happy Scale',
@@ -132,10 +132,10 @@ export const COMPARISONS: Comparison[] = [
   },
   {
     slug: 'formora-vs-methreesixty',
-    intro: 'MeThreeSixty estimates body measurements and body fat from a camera scan that builds a 3D avatar. Formora works from measurements you take with a tape, and from your photos. Both keep a GLP-1 log.',
+    intro: 'MeThreeSixty uses a camera scan to estimate body measurements and body fat and to build a 3D avatar. Formora tracks measurements you take with a tape, and your photos, over time. Both keep a GLP-1 log.',
     whoFor: {
       other: 'MeThreeSixty suits someone who would rather scan with the camera than use a tape, wants a 3D avatar with estimated measurements and body composition, and is fine signing in with Apple or Google.',
-      formora: 'Formora suits someone who prefers their own tape measurements and photos, wants cycle context or a GLP-1 dose history beside them, and wants no account and no tracking.',
+      formora: 'Formora suits someone who prefers their own tape measurements and photos, wants cycle context or a GLP-1 dose history beside them, and wants no account and no ad tracking.',
     },
     other: {
       name: 'MeThreeSixty: 3D Body Scanner',

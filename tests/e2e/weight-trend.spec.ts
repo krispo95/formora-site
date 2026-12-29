@@ -17,7 +17,7 @@ test('65, 66 and 64 kg on three days average to 65 on the third, in kg and in lb
   await add(page, '2026-03-02', '66');
   await add(page, '2026-03-03', '64');
   await expect(page.locator('[data-result]')).toBeVisible();
-  await expect(page.locator('[data-trend] .result__summary')).toContainText('not yet two of them a week or more apart');
+  await expect(page.locator('[data-trend] .result__summary')).toContainText('two 7-day averages at least 7 days apart');
   await page.locator('.wt-days summary').click();
   const last = page.locator('.wt-days tbody tr').last();
   await expect(last.locator('th')).toHaveText('Mar 3, 2026');

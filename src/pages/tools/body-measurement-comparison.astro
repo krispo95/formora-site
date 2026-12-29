@@ -13,19 +13,19 @@ const path = toolPath(entry);
 const faq = [
   {
     q: 'Why is there no total of "inches lost"?',
-    a: 'Adding the waist to the calf to the neck produces a number that belongs to no part of the body, and one large change can hide several small ones going the other way. Each site is shown on its own so you can see what actually moved.',
+    a: 'Adding the waist, calf and neck together produces a number that belongs to no part of the body, and one large change can hide several small ones in the other direction. Each measurement area is shown on its own so you can see where the changes happened.',
   },
   {
     q: 'Why is a change not marked as good or bad?',
     a: 'Whether a smaller waist or a larger upper arm is the outcome you want depends on your goal, which the tool does not know. It reports the change and leaves the meaning to you.',
   },
   {
-    q: 'Does switching between centimetres and inches change the result?',
-    a: 'No. Values are kept in centimetres and kilograms with full precision and only rounded for display, so the change and the percentage are the same in either unit.',
+    q: 'Does switching between centimeters and inches change the result?',
+    a: 'No. Values are kept in centimeters and kilograms with full precision and only rounded for display, so the change and the percentage are the same in either unit.',
   },
   {
-    q: 'What if I only measured some sites on one of the dates?',
-    a: 'Only sites with a value on both dates are compared. The others are listed as not measured on both dates — never treated as zero.',
+    q: 'What if I only measured some areas on one of the dates?',
+    a: 'Only measurement areas with a value on both dates are compared. The others are listed as not measured on both dates and are never treated as zero.',
   },
 ];
 const jsonLd = [{
@@ -51,7 +51,7 @@ const jsonLd = [{
 >
   <div data-tool-id={entry.id}>
     <h1>{entry.title}</h1>
-    <p class="intro">Enter your measurements from two dates and see the change at each site — in centimetres or inches, and as a percentage of where you started.</p>
+    <p class="intro">Enter your measurements from two dates and see the change for each measurement area, in centimeters or inches and as a percentage of the earlier value.</p>
 
     <form class="tool card" data-mc novalidate>
       <div class="mc-head">
@@ -129,7 +129,7 @@ const jsonLd = [{
               <label class="check"><input type="checkbox" data-card-show="dates" checked> Dates</label>
               <label class="check"><input type="checkbox" data-card-show="values" checked> Earlier → later values</label>
               <label class="check"><input type="checkbox" data-card-show="percent" checked> Percent change</label>
-              <label class="check"><input type="checkbox" data-card-show="signature" checked> Formora mark</label>
+              <label class="check"><input type="checkbox" data-card-show="signature" checked> Formora logo</label>
             </div>
           </fieldset>
         </div>
@@ -144,24 +144,24 @@ const jsonLd = [{
     <AppStoreCta
       campaign="site_tool_t02"
       placement="after_result"
-      line="Formora keeps every measurement with its date and draws each site's line over months — weight, waist and the rest side by side, on your iPhone, with no account."
+      line="Formora keeps every measurement with its date on your iPhone and charts each one over time, with weight, waist and other areas side by side. No account needed."
       hidden
     />
 
     <section class="prose">
       <h2>How the comparison works</h2>
-      <p>For each site measured on both dates, the change is the later value minus the earlier one. The percentage is that change divided by the earlier value, times 100: a waist that goes from 80 cm to 77 cm has changed by −3 cm, or −3.75%.</p>
-      <p>Values are stored in kilograms and centimetres. Pounds and inches are converted with the exact definitions (1 lb = 0.45359237 kg, 1 in = 2.54 cm) and rounded only on screen, so the result does not depend on the units you typed in.</p>
-      <p>Sites are never added together. A total of "inches lost" mixes parts of the body that change for different reasons and at different rates, and can hide changes that went the other way.</p>
+      <p>For each measurement area recorded on both dates, the change is the later value minus the earlier one. The percentage is that change divided by the earlier value, times 100: a waist that goes from 80 cm to 77 cm has changed by −3 cm, or −3.75%. It is the relative change in that one measurement, not a body fat percentage.</p>
+      <p>Values are stored in kilograms and centimeters. Pounds and inches are converted with the exact definitions (1 lb = 0.45359237 kg, 1 in = 2.54 cm) and rounded only on screen, so the result does not depend on the units you typed in.</p>
+      <p>We do not combine changes across different measurement areas into one total. A total of "inches lost" mixes parts of the body that change for different reasons and at different rates, and can hide changes in the other direction.</p>
 
       <h2>Making two sets of measurements comparable</h2>
       <ul>
-        <li>Use the same tape, pulled to the same snugness — firm on the skin without pressing in.</li>
+        <li>Use the same tape with the same tape tension: firm on the skin without pressing in.</li>
         <li>Measure at the same time of day and in similar conditions, for example in the morning before eating.</li>
-        <li>Find each site the same way every time. For the waist, decide on one landmark — the narrowest point, the navel, or midway between the lowest rib and the top of the hip bone — and keep it.</li>
+        <li>Find each measurement area the same way every time. For the waist, choose one landmark and keep it: the narrowest point, the navel, or midway between the lowest rib and the top of the hip bone.</li>
         <li>Measure left and right limbs separately. They are rarely identical, and switching sides between dates looks like a change.</li>
       </ul>
-      <p>A difference of a few millimetres is within what two careful measurements of the same body can produce. Look at changes across several dates before reading much into one.</p>
+      <p>A difference of a few millimeters is within what two careful measurements of the same body can produce. Look at changes across several dates before reading much into one.</p>
     </section>
 
     <Faq items={faq} />
@@ -174,7 +174,7 @@ const jsonLd = [{
     <AppStoreCta
       campaign="site_tool_t02_footer"
       placement="page_footer"
-      line="Measurements, weight and progress photos in one private place on your iPhone."
+      line="Track your weight, measurements and progress photos together in Formora for iPhone."
     />
   </div>
 </Base>

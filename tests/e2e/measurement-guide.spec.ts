@@ -59,7 +59,7 @@ test('the men’s figure switches the drawing and the wording that differs', asy
 });
 
 test('"show every area" lists them all', async ({ page }) => {
-  await page.getByRole('button', { name: 'Show every area as one list' }).click();
+  await page.getByRole('button', { name: 'View all measurement instructions' }).click();
   await expect(page.locator('[data-zone-panel]:visible')).toHaveCount(12);
 });
 

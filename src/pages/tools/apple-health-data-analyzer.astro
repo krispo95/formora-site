@@ -20,7 +20,7 @@ const faq = [
   },
   {
     q: 'What does it read from the export?',
-    a: 'Weight, waist circumference, body fat percentage, step counts and workouts (type, date and duration). Every other record — heart rate, sleep, location and routes, your date of birth, clinical records, ECGs — is skipped without being read.',
+    a: 'Weight, waist circumference, body fat percentage, step counts and workouts (type, date and duration). Other records, such as heart rate, sleep, location and routes, your date of birth, clinical records and ECGs, are not extracted or kept. Body fat is included in the cleaned CSV download but not in the trend or the insights.',
   },
   {
     q: 'Why are my step totals different from the Health app?',
@@ -32,7 +32,7 @@ const faq = [
   },
   {
     q: 'Will this sync my data to Formora?',
-    a: 'No — this page cannot reach your phone. The Formora app reads weight, waist and body fat from Apple Health itself once you allow it in the app.',
+    a: 'No. This page cannot reach your phone. The Formora app can read your weight and waist from Apple Health itself once you turn on Health sync in the app.',
   },
 ];
 const jsonLd = [{
@@ -58,7 +58,7 @@ const jsonLd = [{
 >
   <div data-tool-id={entry.id} data-health-analyzer>
     <h1>{entry.title}</h1>
-    <p class="intro">Open the export from the iPhone Health app and see your weight trend, waist, steps and workouts side by side. The file is read in your browser and never uploaded; only five kinds of data are looked at, and everything else is skipped unread.</p>
+    <p class="intro">Open the export from the iPhone Health app and see your weight trend, waist, steps and workouts side by side. The file is read in your browser and never uploaded. The tool extracts only five record types: weight, waist circumference, body fat percentage, steps and workouts. Other records are not included.</p>
 
     <section class="card tool" aria-labelledby="ha-how-title">
       <h2 class="tr-h" id="ha-how-title">1. Export from the Health app</h2>
@@ -109,13 +109,13 @@ const jsonLd = [{
         <label class="check"><input type="checkbox" data-kind="waist"> Waist</label>
         <label class="check"><input type="checkbox" data-kind="steps"> Steps</label>
         <label class="check"><input type="checkbox" data-kind="workouts"> Workouts</label>
-        <label class="check"><input type="checkbox" data-kind="bodyFat"> Body fat (in the CSV only)</label>
+        <label class="check"><input type="checkbox" data-kind="bodyFat"> Body fat (CSV download only)</label>
       </fieldset>
 
       <fieldset class="field" data-steps-choice hidden>
         <legend class="field__label">Steps from</legend>
         <div data-step-sources></div>
-        <p class="field__hint" data-steps-warning hidden>Your steps come from more than one device. They often count the same walk twice, and the Health app merges them by its own rules, which are not in the export — so one source is used at a time. Totals here can differ from what the Health app shows.</p>
+        <p class="field__hint" data-steps-warning hidden>Your steps come from more than one device. They often count the same walk twice, and the Health app merges them by its own rules, which are not in the export, so one source is used at a time. Totals here can differ from what the Health app shows.</p>
       </fieldset>
 
       <div class="btn-row">
@@ -137,27 +137,27 @@ const jsonLd = [{
         <button type="button" class="btn--quiet" data-action="download">Download a cleaned daily CSV</button>
         <button type="button" class="btn--quiet" data-action="clear">Clear</button>
       </div>
-      <p class="field__hint">The CSV has one row per day — weight (daily mean), waist, body fat, steps from the chosen source, workouts — and nothing else: no device names, no times. It opens in the <a href={href('tools/body-measurement-tracker/')}>tracker</a> and the <a href={href('tools/body-progress-analyzer/')}>analyzer</a>.</p>
+      <p class="field__hint">The CSV has one row per day with weight (daily mean), waist, body fat, steps from the chosen source and workouts. It contains no device names and no times. It opens in the <a href={href('tools/body-measurement-tracker/')}>tracker</a> and the <a href={href('tools/body-progress-analyzer/')}>analyzer</a>.</p>
     </section>
 
     <AppStoreCta
       campaign="site_tool_t08"
       placement="after_result"
-      line="Formora reads your weight, waist and body fat from Apple Health on your iPhone — allow it in the app and they appear beside your photos."
+      line="Formora can read your weight and waist from Apple Health on your iPhone once you turn on Health sync. Importing steps and workouts is a separate option, off by default."
       hidden
     />
 
     <section class="prose">
       <h2>What is read, and what is not</h2>
-      <p>The export holds everything Health knows about you. This page reads five kinds of record — <strong>body mass, waist circumference, body fat percentage, step count and workouts</strong> — and keeps only the date, the number and the name of the app or device that recorded it. Every other record is skipped as the file streams past, without its contents being looked at. Workout routes, ECG files and the clinical-records file inside the ZIP are never opened.</p>
+      <p>The export contains your stored health records. This page extracts five record types: <strong>body mass, waist circumference, body fat percentage, step count and workouts</strong>. For each record it keeps only the date, the value (for workouts, the type and duration) and the name of the app or device that recorded it. Other records are skipped as the file is read and are not kept or included in the analysis. Workout routes, ECG files and the clinical-records file inside the ZIP are never opened.</p>
       <ul>
         <li><strong>Units</strong> are read from each record (kg, lb, st; cm, in), so a history that switched units halfway is still one line.</li>
-        <li><strong>Body fat</strong> is stored by Health as a fraction (0.23 for 23%). It is read as such only when every value in the file is a fraction; a file that mixes styles has body fat left out rather than guessed.</li>
-        <li><strong>Exact duplicates</strong> — same kind, source, start, end, value and unit — are counted once. Similar-looking workouts are never merged.</li>
+        <li><strong>Body fat</strong> is stored by Health as a fraction (0.23 for 23%). It is read as such only when every value in the file is a fraction; if a file mixes styles, body fat is left out instead of guessed. Body fat appears in the cleaned CSV, not in the trend or the insights.</li>
+        <li><strong>Exact duplicates</strong> (same kind, source, start, end, value and unit) are counted once. Similar-looking workouts are never merged.</li>
         <li><strong>Days</strong> follow the date written in each record, in the time zone it was recorded in.</li>
       </ul>
       <h3 id="too-large">If your export is too large</h3>
-      <p>The limits ({zipMb} MB zipped, {xmlMb} MB of XML) keep a phone from working for minutes before it answers. Years of Apple Watch data can go past them. If that happens, open the export on a computer and use the XML file, or keep weight and measurements in a CSV — the <a href={href('tools/body-measurement-tracker/')}>tracker</a> exports one. <a href={href('guides/export-apple-health-data/')}>How to export and analyze Apple Health data</a> has more.</p>
+      <p>File size limits ({zipMb} MB for the ZIP, {xmlMb} MB for the XML inside it) help reduce processing time and memory use. Years of Apple Watch data can go past them. If only the ZIP is over the limit, unzip it on a computer and choose the XML file; it can be read if it is no larger than {xmlMb} MB. If the XML is larger, this tool cannot read the export. You can still analyze weight and measurements from a CSV, such as the one the <a href={href('tools/body-measurement-tracker/')}>tracker</a> exports. <a href={href('guides/export-apple-health-data/')}>How to export and analyze Apple Health data</a> has more.</p>
     </section>
 
     <Faq items={faq} />
@@ -171,7 +171,7 @@ const jsonLd = [{
     <AppStoreCta
       campaign="site_tool_t08_footer"
       placement="page_footer"
-      line="Weight, measurements and progress photos in one private place on your iPhone."
+      line="Track your weight, measurements and progress photos together in Formora for iPhone."
     />
   </div>
 </Base>

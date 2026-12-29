@@ -24,7 +24,7 @@ const faq = [
   },
   {
     q: 'Can I show it to my doctor?',
-    a: 'Yes — print it, or download the CSV. The printout lists the entries exactly as you typed them.',
+    a: 'Yes. Print it or download the CSV. The printout lists the injections exactly as you typed them. Weights you add are not in the printout or the injection CSV; they have a CSV of their own.',
   },
 ];
 const jsonLd = [{
@@ -50,7 +50,7 @@ const jsonLd = [{
 >
   <div data-tool-id={entry.id} data-glp1-log>
     <h1>{entry.title}</h1>
-    <p class="intro">Write down each injection you take — the date, the dose and its unit, where you injected — and print the log or save it as a CSV. Private: it runs in your browser and nothing is uploaded.</p>
+    <p class="intro">Record the injections you administer: the date, the dose and its unit, and the injection site. Print the log or save it as a CSV. It runs in your browser and nothing is uploaded.</p>
     <p class="gl-notice"><strong>A record, not advice.</strong> This log keeps what you type. It does not suggest, calculate or convert doses, plan a schedule, or replace your prescriber’s instructions.</p>
 
     <form class="tool card" data-form novalidate aria-labelledby="gl-form-title">
@@ -66,7 +66,7 @@ const jsonLd = [{
             {DOSE_UNITS.map((u) => <option value={u}>{u}</option>)}
           </select>
         </label>
-        <label class="field"><span class="field__label">Site (optional)</span>
+        <label class="field"><span class="field__label">Injection site (optional)</span>
           <select class="select" data-field="site">
             <option value="">—</option>
             {SITES.map((s) => <option value={s}>{s}</option>)}
@@ -74,7 +74,7 @@ const jsonLd = [{
         </label>
         <label class="field gl-wide"><span class="field__label">Note (optional)</span><input class="input" type="text" maxlength={NOTE_MAX} autocomplete="off" data-field="note"></label>
       </div>
-      <p class="field__hint" id="gl-dose-hint">The dose you injected, as on your prescription or the pen’s dose counter — a multi-dose pen’s label shows what is in the whole pen, not one dose. Nothing is converted between units.</p>
+      <p class="field__hint" id="gl-dose-hint">The dose you injected, as on your prescription or the pen’s dose counter. A multi-dose pen’s label shows what is in the whole pen, not one dose. Nothing is converted between units.</p>
       <p class="error" data-form-error role="alert" hidden></p>
       <div class="btn-row">
         <button type="submit" class="btn" data-submit>Add to log</button>
@@ -128,10 +128,10 @@ const jsonLd = [{
 
     <section class="card tool" aria-labelledby="gl-keep-title">
       <h2 class="tr-h" id="gl-keep-title">Keep on this device</h2>
-      <p class="gl-warning"><strong>On a shared computer, leave this off.</strong> Anyone who uses this browser will be able to open the log, and it shows what medicine you take.</p>
+      <p class="gl-warning"><strong>On a shared device, leave this off.</strong> Anyone who uses this browser will be able to open the log, and it shows what medicine you take.</p>
       <label class="check"><input type="checkbox" data-remember> Remember on this device</label>
-      <p class="field__hint">Off by default: closing the tab clears the log. When on, it is kept in this browser on this device only — there is no sync and no account, and clearing the browser’s data deletes it. Turning it off deletes what was kept.</p>
-      <div class="btn-row"><button type="button" class="btn--quiet" data-action="clear" data-needs-entries disabled>Delete the whole log</button></div>
+      <p class="field__hint">Off by default: closing the tab clears the log. When on, it is kept in this browser on this device only. There is no sync and no account, and clearing the browser’s data deletes it. Turning it off deletes what was kept.</p>
+      <div class="btn-row"><button type="button" class="btn--quiet" data-action="clear" data-needs-entries disabled>Delete log</button></div>
       <div class="tr-clash" data-confirm-clear hidden>
         <p>Delete every injection and weight in this log? This can’t be undone.</p>
         <div class="btn-row">
@@ -143,8 +143,8 @@ const jsonLd = [{
 
     <section class="prose">
       <h2>What this log is for</h2>
-      <p>A plain record you control: which day you injected, how much, and where — useful for remembering whether this week’s dose is done, for rotating sites, and for showing your history to your doctor. Some pen instructions come with a paper calendar or table for the same reason.</p>
-      <p>It doesn’t know about medicines, schedules or doses, and it never will: there are no suggestions, reminders, conversions between mg, mL and units, or estimates of how much medicine is active. For anything about your treatment — including a missed dose — follow your prescriber and the instructions that came with your medicine. <a href={href('guides/glp-1-progress-tracking/')}>Tracking progress beyond the scale on GLP-1</a> covers what else is worth measuring.</p>
+      <p>A plain record you control: which day you injected, how much, and where. It can help you check whether a scheduled dose is done, rotate injection sites, and show your history to your doctor. Some pen instructions come with a paper calendar or table for the same reason.</p>
+      <p>This tool records only the details you enter and does not provide dosing instructions. It has no suggestions, reminders, conversions between mg, mL and units, or estimates of how much medicine is active. For anything about your treatment — including a missed dose — follow your prescriber and the instructions that came with your medicine. <a href={href('guides/glp-1-progress-tracking/')}>Tracking progress beyond the scale on GLP-1</a> covers what else is worth measuring.</p>
     </section>
 
     <Faq items={faq} />
@@ -157,7 +157,7 @@ const jsonLd = [{
     <AppStoreCta
       campaign="site_tool_t10_footer"
       placement="page_footer"
-      line="Formora keeps your GLP-1 dose history on your iPhone next to your weight, measurements and photos — no account."
+      line="Track your weight, measurements and progress photos together in Formora for iPhone, with a free medication log alongside them."
     />
   </div>
 </Base>

@@ -46,7 +46,7 @@ export interface ZoneArt {
   tilt: number;
 }
 
-export const LIMB_NOTE = 'Measure left and right separately and always in the same order. They are rarely the same, and mixing up the sides between dates looks like a change that never happened.';
+export const LIMB_NOTE = 'Measure left and right separately and always in the same order. They are rarely the same, and mixing up the sides between dates can look like a change.';
 
 export const ZONES: readonly Zone[] = [
   {
@@ -58,7 +58,7 @@ export const ZONES: readonly Zone[] = [
       'Stand in the middle of the scale in the same amount of clothing as last time.',
       'Write the number down before you measure anything else.',
     ],
-    mistake: { text: 'In the evening or after a workout your weight jumps around because of water. Don’t compare those numbers with morning ones.' },
+    mistake: { text: 'In the evening or after a workout, food, drink and fluid shifts can change the reading. Compare readings taken at a similar time of day.' },
   },
   {
     id: 'neck', title: 'Neck', order: 2, spots: ['neck'],
@@ -157,7 +157,7 @@ export const ZONES: readonly Zone[] = [
       'Read the number at the end of a gentle breath out.',
     ],
     mistake: { text: 'Don’t suck your stomach in, and don’t measure right after a meal.' },
-    protocol: 'There is more than one accepted waist. Formora uses the narrowest point (the belly button for the men’s figure). The WHO protocol uses the point midway between the lowest rib and the top of the hip bone. If a calculator or a clinician asks for a specific one, use theirs for that number — and whichever you track with, keep it every time.',
+    protocol: 'There is more than one accepted waist. Formora uses the narrowest point (the belly button for the men’s figure). The WHO protocol uses the point midway between the lowest rib and the top of the hip bone. If a calculator or a clinician asks for a specific one, use theirs for that number. Whichever one you track with, use it every time.',
   },
   {
     id: 'abdomen', title: 'Abdomen', order: 9, spots: ['abdomen'],
@@ -171,7 +171,7 @@ export const ZONES: readonly Zone[] = [
       'Wrap the tape around the belly at that level, level all round.',
       'Read the number at the end of a normal breath out.',
     ],
-    mistake: { text: 'Don’t suck your stomach in, or the number won’t tell you anything.' },
+    mistake: { text: 'Don’t suck your stomach in. It makes the number smaller and harder to compare.' },
   },
   {
     id: 'hips', title: 'Hips', order: 10, spots: ['hips'],

@@ -179,7 +179,7 @@ export function mountProgressAnalyzer(root: HTMLElement): void {
       report.needsDateOrder ? 'Some dates could be read two ways. Choose the order below.' : `${report.entries.length} rows with measurements${report.activity.length ? `, ${report.activity.length} with steps or workouts` : ''}.`,
       report.columns.length ? `Measurements: ${report.columns.map((c) => `${c.header} (${c.unit === 'metric' ? (c.quantity === 'mass' ? 'kg' : 'cm') : (c.quantity === 'mass' ? 'lb' : 'in')}${c.assumedUnit ? ', assumed' : ''})`).join(', ')}.` : '',
       report.unused.length ? `Activity: ${report.unused.join(', ')}.` : '',
-      report.unknown.length ? `Not recognised, ignored: ${report.unknown.slice(0, 6).join(', ')}${report.unknown.length > 6 ? '…' : ''}.` : '',
+      report.unknown.length ? `Not recognized, ignored: ${report.unknown.slice(0, 6).join(', ')}${report.unknown.length > 6 ? '…' : ''}.` : '',
       report.problemCount ? `${report.problemCount} problems — see below.` : '',
     ].filter(Boolean);
     $('[data-import-facts]').replaceChildren(...facts.map((f) => Object.assign(document.createElement('li'), { textContent: f })));

@@ -10,90 +10,81 @@
 
 const STRINGS = {
   en: {
-    "doc.title": "Formora — the scale is a poor narrator",
+    "doc.title": "Formora — Body Progress Tracker for iPhone",
     "doc.lang": "en",
-    "doc.description": "Formora keeps your weight, your measurements and your progress photos together, and shows what is behind the number: the phase of your cycle, the dose you were on, the waist that moved while the scale stood still. iPhone, no account.",
-
-    "alt.home": "The Formora home screen: today's weight, a streak, a goal ring and a card headed \u201cFormora noticed\u201d.",
-    "alt.cycle": "A weight chart with the cycle phases drawn underneath it as coloured bands.",
-    "alt.measure": "The new-record form, with the left and right biceps on separate rows.",
-    "alt.photo": "The camera with the previous photo showing faintly over the live view, so the pose can be matched.",
-    "alt.meds": "The medication screen: a curve of how much is still working, the current dose and the weight since the first dose.",
+    "doc.description": "Track your weight, body measurements and progress photos together on your iPhone, with optional cycle and medication tracking for context. No account required.",
+    "alt.home": "The Formora home screen: today's weight, a goal ring and a card headed “Formora noticed”.",
+    "alt.cycle": "A weight chart with estimated cycle phases shown as colored bands underneath.",
+    "alt.measure": "The new entry form, with the left and right biceps on separate rows.",
+    "alt.photo": "Camera preview with a semi-transparent previous photo to help match the pose.",
+    "alt.meds": "The medication screen: an estimated medication curve, the current dose and weight since the first dose.",
     "alt.dark": "Formora in dark mode, showing the medication screen.",
-
+    "aria.site": "Site",
+    "aria.lang": "Language",
+    "aria.links": "Formora links",
     "cta.short": "App Store",
     "cta.pre": "Download on the",
     "cta.store": "App Store",
-
-    "hero.eyebrow": "Body tracking for iPhone",
-    "hero.title": "The scale is a poor narrator.",
-    "hero.lead": "Formora keeps your weight, your measurements and your photos together — and puts the reason next to the number: the phase of your cycle, the dose you were on, the waist that moved while the scale stood still.",
-    "hero.fineprint": "iPhone, iOS 17 and up · Free to start · No account",
-
-    "cycle.eyebrow": "Your cycle, on every chart",
-    "cycle.title": "Before your period the weight goes up. Most of that is water.",
-    "cycle.body": "Formora draws your cycle phases straight onto the charts, so a jump has its reason beside it instead of ruining your week. It also points out the phase where two weigh-ins compare fairly. Phases come from Apple Health, or you mark day one yourself.",
-    "cycle.aside": "Only the period days are taken as fact. The rest is an estimate from your average cycle length — and the app says so, in those words.",
-
-    "measure.eyebrow": "Measurements",
-    "measure.title": "Left and right are kept apart.",
-    "measure.body": "Biceps, forearms, thighs and calves are separate metrics, not an average. Neck, shoulders, chest, waist, abdomen and hips are there too, and anything else you want to follow you can add with its own icon and colour.",
-    "measure.aside": "The value is set on a ruler with a tick every millimetre of tape — wide enough that 88.0 is somewhere your finger can actually land. Impossible numbers and suspicious jumps are caught on save.",
-
-    "tape.eyebrow": "How to hold the tape",
-    "tape.title": "Taken the same way twice, a tape beats a scale.",
-    "tape.caption": "waist · six months apart",
-    "tape.where.label": "Where",
-    "tape.where": "The tape goes around the narrowest part of your waist, usually just above the belly button.",
-    "tape.how.label": "How",
-    "tape.how": "Stand straight and breathe out gently. The tape lies flat against the skin without digging in.",
-    "tape.avoid.label": "Not that",
-    "tape.avoid": "Don't suck your stomach in, and don't measure right after a meal.",
-    "tape.aside": "Every measurement in the app carries these three lines and a silhouette showing where the tape sits. Repeating a measurement the same way matters more than getting it exactly right.",
-
-    "notice.eyebrow": "What it notices",
-    "notice.title": "Statistics on your own records — not a motivational quote.",
-    "notice.body": "Formora runs the numbers and tells you what came out: whether the weight is holding while the waist drops, whether this is a plateau or just your usual range, whether the pace has slowed, how far the goal is on the current trend. Every observation says how many records it was built from, so you can disagree with it.",
-    "notice.card.title": "Formora noticed",
-    "notice.card1": "Weight is holding still while the waist has come down",
+    "hero.eyebrow": "Body progress tracker for iPhone",
+    "hero.title": "See your progress beyond the scale.",
+    "hero.lead": "Track your weight, body measurements and progress photos together. See how your body changes over time, with optional menstrual cycle and medication tracking for more context.",
+    "hero.fineprint": "Free to download · No account required · iPhone with iOS 17.6 or later",
+    "cycle.eyebrow": "Cycle tracking (optional)",
+    "cycle.title": "Understand weight changes throughout your cycle.",
+    "cycle.body": "See your recorded period dates and estimated cycle phases on your charts. Compare measurements taken at similar points in your cycle and look for patterns over time. Import period data from Apple Health or enter it manually.",
+    "cycle.aside": "Cycle phases are estimates based on your average cycle length. They do not confirm ovulation and are not a medical prediction.",
+    "measure.eyebrow": "Body measurements",
+    "measure.title": "Track each measurement separately.",
+    "measure.body": "Log your waist, hips, chest, shoulders and more, with separate measurements for your left and right arms and legs. Add custom measurements with your own icon and color.",
+    "measure.aside": "The ruler picker moves in 0.1 steps, and Formora flags entries that look unusual, such as a sudden large jump or a value in the wrong unit.",
+    "tape.eyebrow": "Measuring guide",
+    "tape.title": "Measure consistently, compare with confidence.",
+    "tape.caption": "waist · 81.4 cm six months earlier",
+    "tape.where.label": "Where to measure",
+    "tape.where": "Wrap the tape around the narrowest part of your waist, usually just above the belly button.",
+    "tape.how.label": "How to measure",
+    "tape.how": "Stand straight and breathe out gently. The tape should lie flat against your skin without digging in.",
+    "tape.avoid.label": "Common mistakes",
+    "tape.avoid": "Pulling your stomach in, or measuring right after a meal.",
+    "tape.aside": "Each measurement in the app includes a visual guide showing where to place the tape and how to stand. Use the same technique each time to make comparisons more reliable.",
+    "notice.eyebrow": "Insights",
+    "notice.title": "Insights based on your own data.",
+    "notice.body": "Formora highlights patterns in your records, such as a stable weight alongside changing measurements, changes in your weight trend and progress toward your goal, including an estimate of when you may reach it at the current trend. Each observation shows the time period and number of records behind it. You can turn insights off in Settings.",
+    "notice.card.title": "Formora noticed · example",
+    "notice.card1": "Your weight has remained stable while your waist measurement has decreased",
     "notice.card1.evidence": "Based on 23 records over the last 12 weeks.",
-    "notice.card2": "Your weight has held for a month. That's a plateau, not the usual range",
+    "notice.card2": "Your weight trend has been relatively stable for the past month",
     "notice.card2.evidence": "Based on 18 records over the last 8 weeks.",
-    "notice.card3": "The lowest number in three months. A good day",
+    "notice.card3": "Your waist has changed more than your other measurements over the past three months",
     "notice.card3.evidence": "Based on 41 records over the last 13 weeks.",
-
     "photo.eyebrow": "Progress photos",
-    "photo.title": "Your last shot sits over the camera, so the new one lines up.",
-    "photo.body": "A grid, a level and a timer set to 3, 5 or 10 seconds — enough to take the photo without asking anyone for help. Import a batch from your library and Formora sorts the shots into front, side and back. Any two compare with a slider.",
-    "photo.aside": "Before you share one, faces are pixelated rather than blurred — a blur can be partly undone.",
-
-    "meds.eyebrow": "If you're on a GLP-1",
-    "meds.title": "The dose you were on, under the weight you had.",
-    "meds.body": "Log your doses and Formora shows how much is still working today — a curve built from the half-life in the prescribing information, with your next dose marked on the same chart. The dose runs as a band under your weight, so you can see which dose moved what.",
-    "meds.aside": "Semaglutide, tirzepatide, liraglutide and dulaglutide, injections and tablets. The dose log itself is free — it's a medical record, not a hostage.",
-
-    "privacy.eyebrow": "Where it all lives",
-    "privacy.title": "On your phone. In your iCloud. Nowhere else.",
-    "privacy.body": "There is no account to make. Your measurements, your cycle and your doses never touch a server of ours. Everything is encrypted on the phone and goes to your own iCloud with a key we never see; a new phone restores in one tap, and two iPhones stay in sync.",
-    "privacy.aside": "A week of daily backups and a month of weekly ones are kept alongside, listed by date — so a mistake you notice on Thursday isn't already in the only copy. Analytics stay off until you turn them on.",
-
+    "photo.title": "Take progress photos you can actually compare.",
+    "photo.body": "A semi-transparent overlay of your previous photo, a grid, a level and a timer help you match your pose and camera position. Import photos from your library, and Formora suggests the angle: front, side or back. Compare two photos side by side, or with a slider in Formora Pro.",
+    "photo.aside": "Before you share a before-and-after card, you can pixelate your face. Your saved photos are not changed.",
+    "meds.eyebrow": "If you take a GLP-1 medication",
+    "meds.title": "Keep your medication history alongside your weight.",
+    "meds.body": "Log your doses and view them together with your weight and measurements. Formora can show an estimate of how much medication is still active, based on published half-life data, together with your next scheduled dose. This is a mathematical estimate, not a blood concentration measurement, and not guidance on when or how much to take.",
+    "meds.aside": "Supports semaglutide (injection or tablet), tirzepatide, liraglutide and dulaglutide. Medication logging is free; the estimated curve and dose analysis are part of Formora Pro.",
+    "privacy.eyebrow": "Privacy",
+    "privacy.title": "Your health data is yours.",
+    "privacy.body": "Formora stores your measurements, photos and other records on your iPhone. An encrypted backup to your own iCloud is on by default and keeps your iPhones in sync, without a Formora account. Restoring on a new iPhone requires iCloud Keychain.",
+    "privacy.aside": "Up to seven daily and four weekly backups help you recover earlier versions if needed. You can turn off anonymous usage analytics in Settings. The Privacy Policy explains backups, analytics, purchases and deleting your data.",
     "faq.title": "Before you download",
     "faq.q1": "Is it free?",
-    "faq.a1": "Free gives you 5 measurements, 90 days of history, photos, charts and cycle phases. Pro opens your whole history, unlimited measurements and photos, body fat and the advanced metrics, correlations, the cycle breakdown and CSV and PDF export. There is no paywall before your first measurement.",
+    "faq.a1": "You can get started for free. The free plan includes up to 5 measurement types at a time, records from the last 90 days, progress photos (3 to start, then 2 every 30 days), charts and cycle phases. Formora Pro unlocks your full history, unlimited measurements and photos, body fat and advanced metrics, correlations, cycle analysis, the estimated medication curve and CSV and PDF export. Medication logging is free.",
     "faq.q2": "Do I have to track my cycle?",
-    "faq.a2": "No. Say no in onboarding and the app never brings it up again. Everything else works the same, which is why it also works for men.",
+    "faq.a2": "No. Cycle tracking is optional and stays off unless you turn it on. You can use all other features without it and change this anytime in Settings.",
     "faq.q3": "What happens to my data?",
-    "faq.a3": "It stays on your iPhone, and in your own iCloud if you switch backup on, encrypted with a key we don't have. No account, no server of ours. You can export everything as CSV or a PDF, or wipe it all, whenever you like.",
-    "faq.q4": "What if I measure badly?",
-    "faq.a4": "Then measure badly the same way every time. Repeating a measurement the same way matters more than getting it exactly right — the app only ever compares you with you. Every metric carries three lines on where the tape goes, and obviously impossible values get caught on save.",
+    "faq.a3": "Your records are stored on your iPhone, and an encrypted copy goes to your own iCloud unless you turn backup off. There is no Formora account, and no Formora server holds your records. Formora Pro exports measurements as CSV or PDF; the free plan can save a backup file of your measurements. Removing data from your iPhone and from iCloud are separate steps described in the Privacy Policy.",
+    "faq.q4": "How can I get consistent measurements?",
+    "faq.a4": "Use the same measuring technique each time. Formora includes illustrated guides for each area and can flag unusual values.",
     "faq.q5": "Is there an Android version?",
-    "faq.a5": "No — iPhone only, iOS 17 and up. The cycle layer, the widgets and Apple Health are what the app is built on, and a half version of that is not worth shipping.",
+    "faq.a5": "Formora is currently available only for iPhone with iOS 17.6 or later. There is no Android version at the moment.",
     "faq.q6": "Is any of this medical advice?",
-    "faq.a6": "No. The “estimated amount working” curve comes from the published half-life and does not show the level of a drug in your blood. Talk to your doctor about your dose and your schedule. Where the app states a health fact — a BMI band, a waist-to-hip threshold — it names the publisher and links the document.",
-
-    "final.title": "Made by one person, who answers the support mail herself.",
-    "final.body": "If something is broken, you're writing to the person who broke it.",
-
+    "faq.a6": "No. Formora is intended for personal tracking, not diagnosis or treatment. Estimates and trends are not medical measurements, and the estimated medication curve does not show the level of a drug in your blood. Discuss medication decisions with your healthcare professional. Where the app states a health fact, such as a BMI category or a waist-to-hip threshold, it names the publisher and links the document.",
+    "final.title": "Built by an independent developer.",
+    "final.body": "I'm Kristina, the developer behind Formora. I built it to make it easier to understand changes in my own body. I personally read feedback and support emails.",
+    "final.about": "About the developer",
     "foot.privacy": "Privacy",
     "foot.terms": "Terms",
     "nav.tools": "Tools",
@@ -111,94 +102,85 @@ const STRINGS = {
   },
 
   ru: {
-    "doc.title": "Formora — весы плохо рассказывают",
+    "doc.title": "Formora — трекер веса, замеров и фото",
     "doc.lang": "ru",
-    "doc.description": "Formora держит рядом вес, замеры и фото прогресса и показывает, что стоит за цифрой: фазу цикла, дозу, на которой ты была, талию, которая ушла, пока вес стоял. iPhone, без аккаунта.",
-
-    "alt.home": "Главный экран Formora: вес за сегодня, стрик, кольцо прогресса к цели и карточка «Formora заметила».",
-    "alt.cycle": "График веса, под которым фазы цикла нарисованы цветными полосами.",
+    "doc.description": "Отслеживай вес, замеры и фото прогресса в одном месте на iPhone, а при желании добавляй данные о цикле и приёме препаратов. Без регистрации.",
+    "alt.home": "Главный экран Formora: вес за сегодня, кольцо прогресса к цели и карточка «Formora заметила».",
+    "alt.cycle": "График веса, под которым цветными полосами показаны предполагаемые фазы цикла.",
     "alt.measure": "Форма новой записи: левый и правый бицепс отдельными строками.",
-    "alt.photo": "Камера, поверх которой полупрозрачно лежит прошлый снимок, чтобы повторить позу.",
-    "alt.meds": "Экран препарата: кривая действующего количества, текущая доза и вес с начала приёма.",
+    "alt.photo": "Предыдущая фотография полупрозрачно наложена на изображение с камеры.",
+    "alt.meds": "Экран препарата: расчётная кривая, текущая доза и вес с начала приёма.",
     "alt.dark": "Formora в тёмной теме, экран препарата.",
-
+    "aria.site": "Разделы сайта",
+    "aria.lang": "Язык",
+    "aria.links": "Ссылки Formora",
     "cta.short": "App Store",
     "cta.pre": "Загрузить в",
     "cta.store": "App Store",
-
-    "hero.eyebrow": "Замеры тела для iPhone",
-    "hero.title": "Весы плохо рассказывают.",
-    "hero.lead": "Formora держит рядом вес, замеры и фото — и ставит причину рядом с цифрой: фазу цикла, дозу, на которой ты была, талию, которая ушла, пока вес стоял.",
-    "hero.fineprint": "iPhone, iOS 17+ · Бесплатно · Без аккаунта",
-
-    "cycle.eyebrow": "Цикл — на каждом графике",
-    "cycle.title": "Перед месячными вес растёт. Чаще всего это вода.",
-    "cycle.body": "Formora рисует фазы цикла прямо на графиках, поэтому рядом со скачком видно его причину, а не испорченную неделю. И подсказывает фазу, в которой два взвешивания сравниваются честнее всего. Фазы подтянутся из Apple Health или ты отметишь первый день сама.",
-    "cycle.aside": "Фактом считаются только дни месячных. Остальное — оценка по средней длине цикла, и приложение говорит об этом теми же словами.",
-
+    "hero.eyebrow": "Трекер изменений тела для iPhone",
+    "hero.title": "Замечай изменения, которые не видны на весах.",
+    "hero.lead": "Отслеживай вес, замеры и фото в одном месте. Смотри, как меняется твоё тело со временем, а при желании добавляй данные о менструальном цикле и приёме препаратов.",
+    "hero.fineprint": "Бесплатная загрузка · Без регистрации · iPhone с iOS 17.6 и новее",
+    "cycle.eyebrow": "Учёт цикла (по желанию)",
+    "cycle.title": "Отслеживай изменения веса в течение цикла.",
+    "cycle.body": "На графиках видны отмеченные дни менструации и предполагаемые фазы цикла. Сравнивай замеры, сделанные в схожие дни разных циклов, и наблюдай за тенденциями. Даты можно импортировать из приложения «Здоровье» или ввести вручную.",
+    "cycle.aside": "Фазы рассчитываются приблизительно, по средней длине цикла. Они не подтверждают овуляцию и не являются медицинским прогнозом.",
     "measure.eyebrow": "Замеры",
-    "measure.title": "Лево и право — отдельно.",
-    "measure.body": "Бицепсы, предплечья, бёдра и икры считаются по отдельности, а не усредняются. Кроме них — шея, плечи, грудь, талия, живот и ягодицы, а любой свой замер можно добавить со своей иконкой и цветом.",
-    "measure.aside": "Значение выбирается на линейке с делением в миллиметр ленты — настолько широким, что в 88,0 можно попасть пальцем, а не подкрадываться к нему. Невозможные цифры и подозрительные скачки ловятся на сохранении.",
-
-    "tape.eyebrow": "Как держать ленту",
-    "tape.title": "Снятая дважды одинаково, лента честнее весов.",
-    "tape.caption": "талия · полгода разницы",
-    "tape.where.label": "Где",
-    "tape.where": "Лента идёт по самому узкому месту талии, обычно чуть выше пупка.",
-    "tape.how.label": "Как",
-    "tape.how": "Встань прямо и спокойно выдохни. Лента лежит ровно и касается кожи, но не врезается.",
-    "tape.avoid.label": "А так — нет",
-    "tape.avoid": "Не втягивай живот и не меряй сразу после еды.",
-    "tape.aside": "У каждого замера в приложении есть эти три строки и силуэт с лентой на нужном уровне. Повторяемость замера важнее его абсолютной точности.",
-
-    "notice.eyebrow": "Что замечает",
-    "notice.title": "Статистика по твоим записям, а не мотивационная фраза.",
-    "notice.body": "Formora считает по твоим записям и рассказывает, что получилось: стоит ли вес, пока талия уходит, плато это или обычный разброс, замедлился ли темп, сколько осталось до цели по текущему тренду. У каждого наблюдения видно, на скольких записях оно построено, — чтобы с ним можно было не согласиться.",
-    "notice.card.title": "Formora заметила",
-    "notice.card1": "Вес стоит на месте, а талия уменьшилась",
+    "measure.title": "Все замеры — по отдельности.",
+    "measure.body": "Записывай обхваты талии, бёдер, груди, плеч и других частей тела. Замеры левой и правой рук и ног ведутся отдельно. Добавляй собственные показатели с выбранными иконками и цветами.",
+    "measure.aside": "Шкала позволяет вводить значения с шагом 0,1, а приложение обращает внимание на необычные записи, например резкий скачок или значение в других единицах.",
+    "tape.eyebrow": "Как измерять",
+    "tape.title": "Измеряй одинаково, чтобы сравнивать точнее.",
+    "tape.caption": "талия · полгода назад было 81,4 см",
+    "tape.where.label": "Где измерять",
+    "tape.where": "Оберни ленту вокруг самого узкого места талии, обычно чуть выше пупка.",
+    "tape.how.label": "Как измерять",
+    "tape.how": "Встань прямо и спокойно выдохни. Лента должна лежать ровно и касаться кожи, но не врезаться.",
+    "tape.avoid.label": "Частые ошибки",
+    "tape.avoid": "Втянутый живот и замер сразу после еды.",
+    "tape.aside": "Для каждого замера в приложении есть иллюстрация и подсказки: где расположить ленту, как встать и каких ошибок избегать. Старайся повторять измерение одним и тем же способом.",
+    "notice.eyebrow": "Наблюдения",
+    "notice.title": "Наблюдения на основе твоих данных.",
+    "notice.body": "Formora помогает замечать закономерности: например, когда вес стабилен, а замеры меняются, когда меняется общий тренд веса и как продвигается цель, включая оценку того, когда её можно достичь при текущем тренде. Для каждого наблюдения указан период и количество записей, на которых оно основано. Наблюдения можно отключить в настройках.",
+    "notice.card.title": "Formora заметила · пример",
+    "notice.card1": "Вес остаётся стабильным, а обхват талии уменьшился",
     "notice.card1.evidence": "Основано на 23 записях за последние 12 нед.",
-    "notice.card2": "Вес стоит месяц. Это плато, не разброс",
+    "notice.card2": "Тренд веса остаётся относительно стабильным последний месяц",
     "notice.card2.evidence": "Основано на 18 записях за последние 8 нед.",
-    "notice.card3": "Самая низкая цифра за три месяца. Хороший день",
+    "notice.card3": "За последние три месяца обхват талии изменился сильнее других замеров",
     "notice.card3.evidence": "Основано на 41 записи за последние 13 нед.",
-
     "photo.eyebrow": "Фото прогресса",
-    "photo.title": "Прошлый кадр лежит поверх камеры, чтобы новый с ним совпал.",
-    "photo.body": "Сетка, уровень и таймер на 3, 5 или 10 секунд — чтобы снять без помощника. Если импортировать пачку из галереи, Formora разложит кадры на фас, профиль и спину. Любые два сравниваются слайдером.",
-    "photo.aside": "Перед тем как поделиться, лицо пикселизуется, а не размывается: блюр можно частично обратить.",
-
-    "meds.eyebrow": "Если ты на GLP-1",
-    "meds.title": "Доза, на которой ты была, под весом, который был.",
-    "meds.body": "Отмечай приёмы, и Formora покажет, сколько препарата работает сегодня: кривая построена по периоду полувыведения из инструкции, следующий приём отмечен на том же графике. Дозировка идёт полосой под весом, поэтому видно, на какой дозе как шёл вес.",
-    "meds.aside": "Семаглутид, тирзепатид, лираглутид и дулаглутид, в уколах и в таблетках. Сам журнал доз бесплатный — это медицинская запись, её не держат в заложниках.",
-
-    "privacy.eyebrow": "Где всё это живёт",
-    "privacy.title": "На твоём телефоне. В твоём iCloud. Больше нигде.",
-    "privacy.body": "Аккаунт заводить не нужно. Ни замеры, ни цикл, ни приёмы не лежат на наших серверах. Всё шифруется на телефоне и уходит в твой собственный iCloud ключом, которого мы не видим; новый телефон восстанавливается одним касанием, два айфона держатся в синхроне вместе с правками и удалениями.",
-    "privacy.aside": "Рядом хранится неделя ежедневных копий и месяц еженедельных, перечисленных по дате, — чтобы ошибка, замеченная в четверг, не оказалась уже в единственной копии. Аналитика выключена, пока ты сама её не включишь.",
-
+    "photo.title": "Делай фото, которые удобно сравнивать.",
+    "photo.body": "Полупрозрачный предыдущий снимок, сетка, уровень и таймер помогут повторить позу и положение камеры. Импортируй фотографии из галереи, и Formora предложит ракурс: спереди, сбоку или сзади. Сравнивай два снимка рядом, а в Formora Pro — ещё и с помощью слайдера.",
+    "photo.aside": "Перед тем как поделиться карточкой «до и после», можно скрыть лицо пикселизацией. Сохранённые фотографии при этом не меняются.",
+    "meds.eyebrow": "Если ты принимаешь препарат GLP-1",
+    "meds.title": "История приёма препаратов и динамика веса.",
+    "meds.body": "Записывай дозировки и просматривай их вместе с динамикой веса и замеров. Formora может показать расчётную оценку того, сколько препарата ещё действует, на основе опубликованных данных о периоде полувыведения, а также дату следующего запланированного приёма. Это приблизительная математическая модель, а не измерение концентрации в крови и не рекомендация по дозировке.",
+    "meds.aside": "Поддерживаются семаглутид (укол или таблетка), тирзепатид, лираглутид и дулаглутид. Журнал приёма бесплатный, расчётная кривая и анализ доз входят в Formora Pro.",
+    "privacy.eyebrow": "Конфиденциальность",
+    "privacy.title": "Твои данные — под твоим контролем.",
+    "privacy.body": "Замеры, фото и другие записи хранятся на iPhone. Зашифрованная резервная копия в твоём iCloud включена по умолчанию и синхронизирует данные между твоими iPhone без регистрации в Formora. Для восстановления на новом iPhone нужна связка ключей iCloud.",
+    "privacy.aside": "До семи ежедневных и четырёх еженедельных резервных копий позволяют вернуть более раннюю версию данных. Анонимную статистику использования можно отключить в настройках. Подробнее о резервных копиях, статистике, покупках и удалении данных — в политике конфиденциальности.",
     "faq.title": "Перед тем как скачать",
     "faq.q1": "Это бесплатно?",
-    "faq.a1": "Бесплатно доступны 5 замеров, 90 дней истории, фото, графики и фазы цикла. В Pro открываются вся история, безлимит замеров и фото, процент жира и продвинутые метрики, корреляции, разбор по циклу и экспорт в CSV и PDF. Пейволла до первого замера нет.",
-    "faq.q2": "Обязательно ли вести цикл?",
-    "faq.a2": "Нет. Откажись в онбординге — и приложение больше об этом не заговорит. Всё остальное работает так же, поэтому оно подходит и мужчинам.",
+    "faq.a1": "Начать можно бесплатно. В бесплатной версии доступны до 5 типов замеров одновременно, записи за последние 90 дней, фото прогресса (сначала 3, затем по 2 каждые 30 дней), графики и фазы цикла. Formora Pro открывает всю историю, безлимитные замеры и фото, процент жира и расширенные показатели, корреляции, анализ цикла, расчётную кривую препарата и экспорт в CSV и PDF. Журнал приёма препаратов бесплатный.",
+    "faq.q2": "Обязательно ли вести учёт цикла?",
+    "faq.a2": "Нет. Учёт цикла необязателен и выключен, пока ты его не включишь. Остальные функции работают без него, а изменить настройку можно в любой момент.",
     "faq.q3": "Что будет с моими данными?",
-    "faq.a3": "Они останутся на айфоне, а если включить копии — в твоём iCloud, зашифрованные ключом, которого у нас нет. Ни аккаунта, ни наших серверов. Всё можно выгрузить в CSV или PDF или стереть целиком, когда захочешь.",
-    "faq.q4": "А если я меряю неправильно?",
-    "faq.a4": "Тогда меряй неправильно одинаково. Повторяемость важнее абсолютной точности: приложение сравнивает тебя только с тобой. У каждой метрики есть три строки о том, где идёт лента, а явно невозможные значения ловятся на сохранении.",
+    "faq.a3": "Записи хранятся на iPhone, а зашифрованная копия уходит в твой iCloud, если не отключить резервное копирование. Регистрации в Formora нет, и наши серверы твои записи не хранят. В Formora Pro замеры можно экспортировать в CSV или PDF, а в бесплатной версии — сохранить файл резервной копии замеров. Удаление данных с iPhone и из iCloud — отдельные шаги, они описаны в политике конфиденциальности.",
+    "faq.q4": "Как измерять, чтобы сравнения были точнее?",
+    "faq.a4": "Повторяй замеры одним способом. В приложении есть иллюстрации для каждой зоны и предупреждения о необычных значениях.",
     "faq.q5": "Есть версия для Android?",
-    "faq.a5": "Нет, только iPhone, iOS 17 и новее. Слой цикла, виджеты и Apple Health — то, на чём приложение построено, а выпускать половину этого не стоит.",
+    "faq.a5": "Сейчас Formora доступна только на iPhone с iOS 17.6 и новее. Версии для Android пока нет.",
     "faq.q6": "Это медицинские советы?",
-    "faq.a6": "Нет. Кривая «оценка действующего количества» построена по опубликованному периоду полувыведения и не показывает уровень препарата в крови. Дозировку и схему приёма обсуждай с врачом. Там, где приложение утверждает что-то о здоровье — границу ИМТ, порог талия/бёдра, — оно называет публикатора и даёт ссылку на документ.",
-
-    "final.title": "Сделано одним человеком, который сам отвечает в поддержке.",
-    "final.body": "Если что-то сломалось — ты пишешь прямо тому, кто это сломал.",
-
+    "faq.a6": "Нет. Formora предназначена для личного отслеживания данных и не заменяет диагностику или лечение. Расчётные показатели и тенденции не являются медицинскими измерениями, а расчётная кривая препарата не показывает его уровень в крови. Решения о лечении обсуди с врачом. Там, где приложение приводит факт о здоровье, например категорию ИМТ или порог отношения талии к бёдрам, оно называет источник и даёт ссылку на документ.",
+    "final.title": "Formora — проект независимого разработчика.",
+    "final.body": "Я Кристина, создательница Formora. Мне хотелось лучше понимать изменения собственного тела, поэтому я разработала это приложение. Я сама читаю отзывы и отвечаю на письма.",
+    "final.about": "О разработчице",
     "foot.privacy": "Конфиденциальность",
     "foot.terms": "Условия",
-    "nav.tools": "Инструменты",
-    "nav.guides": "Статьи",
+    "nav.tools": "Инструменты (EN)",
+    "nav.guides": "Статьи (EN)",
     "foot.tools": "Бесплатные инструменты (на англ.)",
     "foot.guides": "Статьи (на англ.)",
     "foot.support": "Поддержка",
@@ -210,94 +192,85 @@ const STRINGS = {
   },
 
   es: {
-    "doc.title": "Formora — la báscula cuenta mal la historia",
+    "doc.title": "Formora — seguimiento de peso, medidas y fotos",
     "doc.lang": "es",
-    "doc.description": "Formora reúne tu peso, tus medidas y tus fotos de progreso y te muestra qué hay detrás del número: la fase de tu ciclo, la dosis que llevabas, la cintura que bajó mientras el peso no se movía. iPhone, sin cuenta.",
-
-    "alt.home": "La pantalla de inicio de Formora: el peso de hoy, la racha, el anillo del objetivo y una tarjeta «Lo que ha notado Formora».",
-    "alt.cycle": "Un gráfico de peso con las fases del ciclo dibujadas debajo como bandas de color.",
+    "doc.description": "Registra tu peso, tus medidas y tus fotos de seguimiento en tu iPhone y, si quieres, añade el seguimiento del ciclo y de la medicación. Sin cuenta.",
+    "alt.home": "La pantalla de inicio de Formora: el peso de hoy, el anillo del objetivo y una tarjeta «Lo que ha notado Formora».",
+    "alt.cycle": "Un gráfico de peso con las fases estimadas del ciclo debajo, en bandas de color.",
     "alt.measure": "El formulario de nuevo registro, con el bíceps izquierdo y el derecho en filas distintas.",
-    "alt.photo": "La cámara con la foto anterior difuminada encima de la vista en directo, para repetir la postura.",
-    "alt.meds": "La pantalla de medicación: la curva de cuánto sigue actuando, la dosis actual y el peso desde la primera dosis.",
+    "alt.photo": "Vista de la cámara con la foto anterior semitransparente.",
+    "alt.meds": "La pantalla de medicación: la curva estimada, la dosis actual y el peso desde la primera dosis.",
     "alt.dark": "Formora en modo oscuro, en la pantalla de medicación.",
-
+    "aria.site": "Sitio",
+    "aria.lang": "Idioma",
+    "aria.links": "Enlaces de Formora",
     "cta.short": "App Store",
-    "cta.pre": "Descárgala en el",
+    "cta.pre": "Descargar en la",
     "cta.store": "App Store",
-
-    "hero.eyebrow": "Medidas corporales para iPhone",
-    "hero.title": "La báscula cuenta mal la historia.",
-    "hero.lead": "Formora reúne tu peso, tus medidas y tus fotos, y pone el motivo al lado del número: la fase de tu ciclo, la dosis que llevabas, la cintura que bajó mientras el peso no se movía.",
-    "hero.fineprint": "iPhone, iOS 17+ · Gratis para empezar · Sin cuenta",
-
-    "cycle.eyebrow": "Tu ciclo, en cada gráfico",
-    "cycle.title": "El peso sube antes de la regla. Casi todo eso es agua.",
-    "cycle.body": "Formora dibuja las fases de tu ciclo sobre los gráficos, así que un salto tiene su motivo al lado en vez de arruinarte la semana. Y te señala la fase en la que dos pesadas se comparan mejor. Las fases vienen de Apple Salud o las apuntas tú a mano.",
-    "cycle.aside": "Solo los días de regla se toman como un hecho. El resto es una estimación a partir de tu ciclo medio, y la app lo dice con esas mismas palabras.",
-
-    "measure.eyebrow": "Medidas",
-    "measure.title": "La izquierda y la derecha van por separado.",
-    "measure.body": "Bíceps, antebrazos, muslos y gemelos son medidas distintas, no un promedio. También están cuello, hombros, pecho, cintura, abdomen y cadera, y puedes añadir cualquier medida tuya con su icono y su color.",
-    "measure.aside": "El valor se elige en una regla con una marca por cada milímetro de cinta, lo bastante ancha como para que el dedo acierte en 88,0 a la primera. Los números imposibles y los saltos raros se detectan al guardar.",
-
-    "tape.eyebrow": "Cómo sostener la cinta",
-    "tape.title": "Tomada dos veces igual, la cinta gana a la báscula.",
-    "tape.caption": "cintura · seis meses de diferencia",
-    "tape.where.label": "Dónde",
-    "tape.where": "La cinta va por la parte más estrecha de la cintura, normalmente un poco por encima del ombligo.",
-    "tape.how.label": "Cómo",
-    "tape.how": "Ponte de pie y suelta el aire con calma. La cinta queda plana sobre la piel, sin clavarse.",
-    "tape.avoid.label": "Así no",
-    "tape.avoid": "No metas la barriga ni midas justo después de comer.",
-    "tape.aside": "Cada medida de la app lleva estas tres líneas y una silueta que enseña por dónde pasa la cinta. Repetir la medida igual importa más que clavarla.",
-
-    "notice.eyebrow": "Lo que se da cuenta",
-    "notice.title": "Estadística sobre tus registros, no una frase motivacional.",
-    "notice.body": "Formora hace los cálculos con tus registros y te cuenta qué salió: si el peso se mantiene mientras la cintura baja, si esto es un estancamiento o tu variación de siempre, si el ritmo se ha frenado, a qué distancia está el objetivo según tu tendencia actual. Cada observación dice con cuántos registros se hizo, para que puedas no estar de acuerdo.",
-    "notice.card.title": "Lo que ha notado Formora",
-    "notice.card1": "El peso no se mueve y la cintura ha bajado",
+    "hero.eyebrow": "Seguimiento corporal para iPhone",
+    "hero.title": "Descubre tu progreso más allá de la báscula.",
+    "hero.lead": "Registra tu peso, tus medidas y tus fotos en un solo lugar. Observa cómo cambia tu cuerpo con el tiempo y, si quieres, añade el seguimiento de tu ciclo menstrual y tu medicación.",
+    "hero.fineprint": "Descarga gratuita · Sin cuenta · iPhone con iOS 17.6 o posterior",
+    "cycle.eyebrow": "Seguimiento del ciclo (opcional)",
+    "cycle.title": "Entiende cómo cambia tu peso a lo largo del ciclo.",
+    "cycle.body": "Consulta las fechas de menstruación registradas y las fases estimadas del ciclo en tus gráficos. Compara medidas de momentos similares de distintos ciclos y observa patrones con el tiempo. Importa los datos de la app Salud o introdúcelos manualmente.",
+    "cycle.aside": "Las fases son estimaciones basadas en la duración media de tu ciclo. No confirman la ovulación ni son una predicción médica.",
+    "measure.eyebrow": "Medidas corporales",
+    "measure.title": "Registra cada medida por separado.",
+    "measure.body": "Anota los perímetros de cintura, cadera, pecho, hombros y otros. Registra las medidas de los brazos y las piernas por separado, a izquierda y derecha. Añade medidas personalizadas con su icono y color.",
+    "measure.aside": "El selector avanza de 0,1 en 0,1, y la app avisa si un valor parece inusual, por ejemplo un salto brusco o una unidad equivocada.",
+    "tape.eyebrow": "Cómo medir",
+    "tape.title": "Mide de forma consistente.",
+    "tape.caption": "cintura · hace seis meses: 81,4 cm",
+    "tape.where.label": "Dónde medir",
+    "tape.where": "Rodea con la cinta la parte más estrecha de la cintura, normalmente un poco por encima del ombligo.",
+    "tape.how.label": "Cómo medir",
+    "tape.how": "Ponte de pie y suelta el aire con calma. La cinta debe quedar plana sobre la piel, sin apretar.",
+    "tape.avoid.label": "Errores habituales",
+    "tape.avoid": "Meter la barriga o medir justo después de comer.",
+    "tape.aside": "Cada medida incluye una ilustración e indicaciones para colocar la cinta, adoptar la postura y evitar errores. Repite la medición del mismo modo para poder comparar los resultados.",
+    "notice.eyebrow": "Observaciones",
+    "notice.title": "Observaciones a partir de tus datos.",
+    "notice.body": "Formora te ayuda a identificar patrones: por ejemplo, un peso estable mientras cambian tus medidas, cambios en la tendencia de peso y avances hacia tu objetivo, con una estimación de cuándo podrías alcanzarlo si se mantiene la tendencia. Cada observación indica el periodo y cuántos registros se han analizado. Puedes desactivar las observaciones en los ajustes.",
+    "notice.card.title": "Lo que ha notado Formora · ejemplo",
+    "notice.card1": "Tu peso se ha mantenido estable mientras el perímetro de tu cintura ha disminuido",
     "notice.card1.evidence": "Basado en 23 registros de las últimas 12 semanas.",
-    "notice.card2": "Tu peso se mantiene desde hace un mes. Es un estancamiento, no es el rango habitual",
+    "notice.card2": "La tendencia de tu peso se ha mantenido relativamente estable durante el último mes",
     "notice.card2.evidence": "Basado en 18 registros de las últimas 8 semanas.",
-    "notice.card3": "El número más bajo en tres meses. Un buen día",
+    "notice.card3": "En los últimos tres meses, tu cintura ha cambiado más que tus otras medidas",
     "notice.card3.evidence": "Basado en 41 registros de las últimas 13 semanas.",
-
-    "photo.eyebrow": "Fotos de progreso",
-    "photo.title": "Tu última foto queda sobre la cámara para que la nueva encaje.",
-    "photo.body": "Cuadrícula, nivel y temporizador de 3, 5 o 10 segundos: suficiente para hacerte la foto sin pedir ayuda a nadie. Si importas un lote de tu galería, Formora reparte las tomas en frente, perfil y espalda. Dos cualesquiera se comparan con un deslizador.",
-    "photo.aside": "Antes de compartir, la cara se pixela en vez de difuminarse: un desenfoque se puede deshacer en parte.",
-
-    "meds.eyebrow": "Si estás con un GLP-1",
-    "meds.title": "La dosis que llevabas, debajo del peso que tenías.",
-    "meds.body": "Apunta tus dosis y Formora te muestra cuánto sigue actuando hoy: la curva se construye con la vida media del prospecto y la próxima dosis queda marcada en el mismo gráfico. La dosis aparece como una banda bajo tu peso, así que se ve con qué dosis se movió qué.",
-    "meds.aside": "Semaglutida, tirzepatida, liraglutida y dulaglutida, en inyección y en pastilla. El registro de dosis es gratis: es una historia médica, no un rehén.",
-
-    "privacy.eyebrow": "Dónde vive todo esto",
-    "privacy.title": "En tu teléfono. En tu iCloud. En ningún sitio más.",
-    "privacy.body": "No hace falta crear cuenta. Ni tus medidas ni tu ciclo ni tus dosis pasan por un servidor nuestro. Todo se cifra en el teléfono y va a tu propio iCloud con una clave que nunca vemos; un móvil nuevo se restaura con un toque y dos iPhones se mantienen al día, ediciones y borrados incluidos.",
-    "privacy.aside": "Al lado se guardan una semana de copias diarias y un mes de semanales, listadas por fecha, para que un error que descubres el jueves no esté ya en la única copia. La analítica está apagada hasta que tú la enciendas.",
-
+    "photo.eyebrow": "Fotos de seguimiento",
+    "photo.title": "Haz fotos de seguimiento fáciles de comparar.",
+    "photo.body": "La foto anterior superpuesta, la cuadrícula, el nivel y el temporizador te ayudan a repetir la postura y la posición de la cámara. Importa fotos de tu galería y Formora te sugiere el ángulo: frente, perfil o espalda. Compara dos imágenes en paralelo o, con Formora Pro, con un deslizador.",
+    "photo.aside": "Antes de compartir una tarjeta de antes y después, puedes pixelar tu rostro. Tus fotos guardadas no se modifican.",
+    "meds.eyebrow": "Si tomas un medicamento GLP-1",
+    "meds.title": "Consulta tu historial de medicación junto a tu peso.",
+    "meds.body": "Registra las dosis y consúltalas junto a tu peso y tus medidas. Formora puede mostrar una estimación de cuánto medicamento sigue activo, basada en datos publicados sobre su semivida, además de la fecha de la próxima dosis programada. Es una estimación matemática, no una medición de la concentración en sangre ni una recomendación sobre la dosis.",
+    "meds.aside": "Compatible con semaglutida (inyección o pastilla), tirzepatida, liraglutida y dulaglutida. El registro de medicación es gratuito; la curva estimada y el análisis de dosis forman parte de Formora Pro.",
+    "privacy.eyebrow": "Privacidad",
+    "privacy.title": "Tus datos de salud, bajo tu control.",
+    "privacy.body": "Formora guarda tus medidas, fotos y otros registros en tu iPhone. La copia de seguridad cifrada en tu propio iCloud está activada por defecto y mantiene sincronizados tus iPhone, sin crear una cuenta de Formora. Para restaurar en un iPhone nuevo necesitas el llavero de iCloud.",
+    "privacy.aside": "Se conservan hasta siete copias diarias y cuatro semanales para recuperar versiones anteriores si lo necesitas. Puedes desactivar las estadísticas de uso anónimas en los ajustes. La política de privacidad explica las copias, la analítica, las compras y la eliminación de datos.",
     "faq.title": "Antes de descargarla",
     "faq.q1": "¿Es gratis?",
-    "faq.a1": "Gratis tienes 5 medidas, 90 días de historial, fotos, gráficos y fases del ciclo. Pro abre todo tu historial, medidas y fotos sin límite, grasa corporal y las métricas avanzadas, correlaciones, el análisis del ciclo y la exportación a CSV y PDF. No hay muro de pago antes de tu primera medida.",
-    "faq.q2": "¿Tengo que llevar el ciclo?",
-    "faq.a2": "No. Di que no en la configuración inicial y la app no vuelve a sacar el tema. Todo lo demás funciona igual, y por eso también sirve para hombres.",
+    "faq.a1": "Puedes empezar gratis. El plan gratuito incluye hasta 5 tipos de medidas a la vez, los registros de los últimos 90 días, fotos de seguimiento (3 al empezar y luego 2 cada 30 días), gráficos y fases del ciclo. Formora Pro desbloquea todo tu historial, medidas y fotos sin límite, grasa corporal y métricas avanzadas, correlaciones, el análisis del ciclo, la curva estimada de medicación y la exportación a CSV y PDF. El registro de medicación es gratuito.",
+    "faq.q2": "¿Tengo que hacer el seguimiento del ciclo?",
+    "faq.a2": "No. El seguimiento del ciclo es opcional y está desactivado hasta que lo actives. Puedes usar el resto de funciones sin él y cambiarlo cuando quieras en los ajustes.",
     "faq.q3": "¿Qué pasa con mis datos?",
-    "faq.a3": "Se quedan en tu iPhone y, si activas las copias, en tu propio iCloud, cifrados con una clave que no tenemos. Sin cuenta y sin servidores nuestros. Puedes exportarlo todo en CSV o PDF, o borrarlo entero, cuando quieras.",
-    "faq.q4": "¿Y si mido mal?",
-    "faq.a4": "Entonces mide mal siempre igual. Repetir la medida de la misma manera importa más que clavarla: la app solo te compara contigo. Cada medida lleva tres líneas sobre por dónde pasa la cinta, y los valores imposibles se detectan al guardar.",
+    "faq.a3": "Tus registros se guardan en tu iPhone y se envía una copia cifrada a tu propio iCloud, salvo que desactives la copia de seguridad. No hay cuenta de Formora y ningún servidor de Formora guarda tus registros. Con Formora Pro puedes exportar tus medidas a CSV o PDF; el plan gratuito permite guardar un archivo de copia de tus medidas. Borrar los datos del iPhone y de iCloud son pasos distintos, descritos en la política de privacidad.",
+    "faq.q4": "¿Cómo puedo medir de forma consistente?",
+    "faq.a4": "Utiliza la misma técnica cada vez. Formora incluye guías ilustradas y puede avisarte si detecta un valor inusual.",
     "faq.q5": "¿Hay versión para Android?",
-    "faq.a5": "No, solo iPhone, iOS 17 o posterior. La capa del ciclo, los widgets y Apple Salud son la base de la app, y no merece la pena publicar media versión de eso.",
+    "faq.a5": "Por ahora, Formora solo está disponible para iPhone con iOS 17.6 o posterior. No hay versión para Android.",
     "faq.q6": "¿Esto es consejo médico?",
-    "faq.a6": "No. La curva «cantidad estimada en acción» se construye con la vida media publicada y no muestra el nivel del fármaco en sangre. Consulta con tu médico la dosis y la pauta. Donde la app afirma algo sobre salud —un rango de IMC, un umbral de cintura-cadera— nombra a quien lo publicó y enlaza el documento.",
-
-    "final.title": "Hecha por una sola persona, que contesta ella misma los correos de soporte.",
-    "final.body": "Si algo está roto, le escribes directamente a quien lo rompió.",
-
+    "faq.a6": "No. Formora está pensada para el seguimiento personal, no para el diagnóstico ni el tratamiento. Las estimaciones y tendencias no son mediciones clínicas, y la curva estimada de medicación no muestra el nivel del fármaco en sangre. Consulta las decisiones sobre medicación con tu profesional sanitario. Cuando la app indica un dato de salud, como una categoría de IMC o un umbral de cintura-cadera, cita la fuente y enlaza el documento.",
+    "final.title": "Una app creada por una desarrolladora independiente.",
+    "final.body": "Soy Kristina, la creadora de Formora. La hice para entender mejor los cambios en mi propio cuerpo. Leo personalmente los comentarios y respondo a las consultas de soporte.",
+    "final.about": "Sobre la desarrolladora",
     "foot.privacy": "Privacidad",
     "foot.terms": "Términos",
-    "nav.tools": "Herramientas",
-    "nav.guides": "Guías",
+    "nav.tools": "Herramientas (EN)",
+    "nav.guides": "Guías (EN)",
     "foot.tools": "Herramientas gratis (en inglés)",
     "foot.guides": "Guías (en inglés)",
     "foot.support": "Soporte",
@@ -404,6 +377,20 @@ function applyLang(lang) {
     if (value != null) el.setAttribute("alt", value);
   }
 
+  for (const el of document.querySelectorAll("[data-i18n-label]")) {
+    const value = dict[el.dataset.i18nLabel];
+    if (value != null) el.setAttribute("aria-label", value);
+  }
+
+  /* The developer's own page speaks the same three languages. */
+  for (const el of document.querySelectorAll("[data-about]")) {
+    el.setAttribute("href", "https://krispo95.github.io/?lang=" + lang);
+  }
+
+  /* The tape readout is a number on the page, so it takes the decimal
+     comma in Russian and Spanish like the copy around it. */
+  if (counter) counter.textContent = formatTape(parseFloat(counter.dataset.countTo));
+
   const description = document.querySelector('meta[name="description"]');
   if (description && dict["doc.description"]) {
     description.setAttribute("content", dict["doc.description"]);
@@ -459,6 +446,13 @@ function buildLangSwitch() {
     });
     nav.appendChild(btn);
   }
+}
+
+const counter = document.querySelector("[data-count-to]");
+
+function formatTape(value) {
+  const text = value.toFixed(1);
+  return document.documentElement.lang === "en" ? text : text.replace(".", ",");
 }
 
 buildLangSwitch();
@@ -559,23 +553,21 @@ frame();
 
 /* ── the measurement settling ──────────────────────────────────── */
 
-const counter = document.querySelector("[data-count-to]");
-
 if (counter) {
   const from = parseFloat(counter.dataset.countFrom);
   const to = parseFloat(counter.dataset.countTo);
   const strip = document.querySelector(".tape__strip");
 
   const run = () => {
-    if (reduced) { counter.textContent = to.toFixed(1); return; }
+    if (reduced) { counter.textContent = formatTape(to); return; }
     const started = performance.now();
     const span = 1400;
-    counter.textContent = from.toFixed(1);
+    counter.textContent = formatTape(from);
 
     const step = (now) => {
       const t = Math.min(1, (now - started) / span);
       const eased = 1 - Math.pow(1 - t, 3);
-      counter.textContent = (from + (to - from) * eased).toFixed(1);
+      counter.textContent = formatTape(from + (to - from) * eased);
       if (strip) strip.style.setProperty("--tape", eased.toFixed(3));
       if (t < 1) requestAnimationFrame(step);
     };

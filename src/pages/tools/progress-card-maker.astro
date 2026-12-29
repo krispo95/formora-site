@@ -17,18 +17,18 @@ const defaults = ['waist', 'hips', 'chest'];
 const faq = [
   {
     q: 'Do I need photos?',
-    a: 'No. This card is made from numbers only — useful when you would rather not share a photo. For photos, use the before-and-after photo maker.',
+    a: 'No. This card is made from numbers only, which is useful when you would rather not share a photo. For photos, use the Before and After Photo Maker.',
   },
   {
     q: 'Why does the card not say how many calories I burned?',
-    a: 'Because you did not type that in, and the card only shows what you typed or the difference between two numbers you typed. An estimate made up from steps or workouts would look precise and be anything but.',
+    a: 'The card only shows what you enter, or the difference between two numbers you entered. A calorie estimate based on steps or workouts would look precise without being accurate, so the tool does not make one.',
   },
   {
-    q: 'Why are losses and gains the same colour?',
+    q: 'Why are losses and gains the same color?',
     a: 'Whether a number going down is good news depends on your goal, which the card does not know. It shows the change and leaves the meaning to you.',
   },
   {
-    q: 'Can I hide a number after I have typed it?',
+    q: 'Can I hide a number after I have entered it?',
     a: 'Yes. Untick "Show on card" next to it and it disappears from the preview and from every download.',
   },
 ];
@@ -55,7 +55,7 @@ const jsonLd = [{
 >
   <div data-tool-id={entry.id}>
     <h1>{entry.title}</h1>
-    <p class="intro">Turn a month of numbers into one clean image — weight, measurements, steps, workouts and a line of your own. No photos needed, and nothing leaves your device.</p>
+    <p class="intro">Turn the numbers from a month, or any dates you choose, into one clean image: weight, measurements, steps, workouts and an optional note. No photos needed, and nothing leaves your device.</p>
 
     <div class="pc" data-pc>
       <form class="tool card pc__form" novalidate data-pc-form>
@@ -117,8 +117,8 @@ const jsonLd = [{
         </div>
 
         <fieldset class="field pc__metric" data-metric="note">
-          <legend class="field__label">A line of your own</legend>
-          <textarea class="input pc__note" rows="3" maxlength={NOTE_MAX} data-value aria-label="A line of your own" placeholder="Optional"></textarea>
+          <legend class="field__label">Optional note</legend>
+          <textarea class="input pc__note" rows="3" maxlength={NOTE_MAX} data-value aria-label="Optional note" placeholder="Optional"></textarea>
           <span class="field__hint" data-note-count>0 / {NOTE_MAX}</span>
           <label class="check"><input type="checkbox" data-show checked> Show on card</label>
         </fieldset>
@@ -128,7 +128,7 @@ const jsonLd = [{
           <button type="button" class="btn--quiet" data-action="sample">Use sample numbers</button>
           <button type="button" class="btn--quiet" data-action="clear">Clear</button>
         </div>
-        <PrivacyNote what="Everything you type" />
+        <PrivacyNote what="Your entries" />
       </form>
 
       <section class="card pc__preview" aria-labelledby="pc-preview-title">
@@ -143,7 +143,7 @@ const jsonLd = [{
           </label>
           <ThemeSwatches name="pc-theme" />
         </div>
-        <label class="check"><input type="checkbox" data-pc-signature checked> Small Formora mark</label>
+        <label class="check"><input type="checkbox" data-pc-signature checked> Include Formora logo</label>
         <div class="btn-row">
           <button type="button" class="btn" data-export="png">Download PNG</button>
           <button type="button" class="btn--quiet" data-export="jpeg">Download JPEG</button>
@@ -156,16 +156,16 @@ const jsonLd = [{
     <AppStoreCta
       campaign="site_tool_t15"
       placement="after_result"
-      line="Formora keeps your weight, measurements and progress photos with their dates, so next month’s card is a quick look away — on your iPhone, with no account."
+      line="Formora keeps your weight, measurements and progress photos with their dates on your iPhone, with no account, so next month’s numbers are ready when you need them."
       hidden
     />
 
     <section class="prose">
       <h2>What goes on the card</h2>
-      <p>Only what you type. A change is the end value minus the start value, shown with both numbers so anyone reading it can check. Steps and workouts appear exactly as entered. Nothing is estimated, and nothing is judged: a number going up and a number going down look the same.</p>
-      <p>Leave a field empty and it is not on the card. Untick "Show on card" to hide a number you typed without deleting it — hidden numbers are left out of every download, not just the preview.</p>
+      <p>Only what you enter. A change is the end value minus the start value, shown with both numbers so anyone reading it can check. Steps and workouts appear exactly as entered. Nothing is estimated, and increases and decreases are shown the same way.</p>
+      <p>Leave a field empty and it is not on the card. Untick "Show on card" to hide a number without deleting it. Hidden numbers are left out of the preview and every download.</p>
       <h2>Sizes</h2>
-      <p>Portrait 4:5 suits a feed post, square suits most places, and the 9:16 story size keeps the text clear of the parts of the screen that story apps cover. The printable PDF puts the card on an A4 or US Letter page.</p>
+      <p>Portrait 4:5 suits a feed post, square suits most places, and the 9:16 story size keeps the text clear of the parts of the screen that story apps cover. The printable PDF puts the card on a US Letter page if your browser language is set to the US or Canada, and on an A4 page otherwise.</p>
     </section>
 
     <Faq items={faq} />
@@ -179,7 +179,7 @@ const jsonLd = [{
     <AppStoreCta
       campaign="site_tool_t15_footer"
       placement="page_footer"
-      line="Measurements, weight and progress photos in one private place on your iPhone."
+      line="Track your weight, measurements and progress photos together in Formora for iPhone."
     />
   </div>
 </Base>

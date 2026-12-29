@@ -82,7 +82,7 @@ export function mountBeforeAfter(root: HTMLElement): void {
     savedLabel.hidden = !sliding;
     savedLabel.textContent = `Saved as: ${state.layout === 'side' ? 'side by side' : 'stacked'}`;
     $<HTMLElement>('[data-stage-hint]').textContent = sliding
-      ? 'The slider is for the screen. What gets downloaded is the image above — pick Side by side or Stacked to change it.'
+      ? 'The slider works on screen only. The download uses the layout above: choose Side by side or Stacked to change it.'
       : 'Drag a photo in the preview to move it, or use the controls below.';
 
     if (view === 'slider') {

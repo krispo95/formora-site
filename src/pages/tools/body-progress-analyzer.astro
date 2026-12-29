@@ -18,15 +18,15 @@ const faq = [
   },
   {
     q: 'Can it tell me whether I lost fat or gained muscle?',
-    a: 'No. A scale and a tape measure cannot separate fat, muscle and water, so it never says which changed or why. It says what moved, by how much, between which dates.',
+    a: 'No. Weight and tape measurements cannot separate fat, muscle and water, so it never says which changed or why. It reports what changed, by how much, and between which dates.',
   },
   {
     q: 'Why does it say "relatively stable" when my weight changed a little?',
-    a: `Two 7-day averages within ${WEIGHT_STABLE_FRACTION * 100}% of each other are read as stable — about 0.35 kg at 70 kg. Daily weight moves by more than that for ordinary reasons, so a smaller difference is not treated as a change.`,
+    a: `Two 7-day averages within ${WEIGHT_STABLE_FRACTION * 100}% of each other are read as stable — about 0.35 kg at 70 kg. Daily weight often varies by more than that, so a smaller difference is not treated as a change.`,
   },
   {
     q: 'I don’t log workouts or steps. Does that matter?',
-    a: 'No. Without them, nothing is said about activity at all — a missing log is never read as zero workouts.',
+    a: 'No. Without them, the results say nothing about activity. A missing log is never read as zero workouts.',
   },
   {
     q: 'Where does my data go?',
@@ -56,7 +56,7 @@ const jsonLd = [{
 >
   <div data-tool-id={entry.id} data-progress-analyzer>
     <h1>{entry.title}</h1>
-    <p class="intro">Put your weight next to your waist and other measurements and see, in plain sentences, what moved together and what didn’t — with the dates and numbers behind every line. Fixed rules, no AI, nothing uploaded.</p>
+    <p class="intro">Compare your weight and measurements over time and see the observed changes in plain sentences, with the dates and values behind each one. Calculated with fixed rules in your browser; nothing is uploaded.</p>
 
     <section class="tool card" aria-labelledby="pa-input-title">
       <div class="mc-head">
@@ -132,14 +132,14 @@ const jsonLd = [{
         <span class="sample-badge" data-sample-badge hidden>Sample data</span>
       </div>
       <div data-insights></div>
-      <p class="result__note">Worked out from the numbers above by fixed rules. Not a medical assessment, and not a judgement of any number as good or bad.</p>
+      <p class="result__note">Worked out from the numbers above by fixed rules. Not a medical assessment, and not a judgment of any number as good or bad.</p>
 
       <h3>Keep a copy</h3>
       <div class="mc-card">
         <canvas class="mc-card__preview" data-report-preview width="1080" height="1350" aria-label="Preview of the image that will be downloaded"></canvas>
         <div class="mc-card__options">
           <ThemeSwatches name="pa-theme" />
-          <label class="check"><input type="checkbox" data-signature checked> Small Formora mark</label>
+          <label class="check"><input type="checkbox" data-signature checked> Include Formora logo</label>
           <label class="field"><span class="field__label">PDF paper</span>
             <select class="select" data-paper><option value="a4">A4</option><option value="letter">US Letter</option></select>
           </label>
@@ -156,7 +156,7 @@ const jsonLd = [{
     <AppStoreCta
       campaign="site_tool_t07"
       placement="after_result"
-      line="On your iPhone, Formora notices these patterns as you log — weight, measurements and photos together, kept on the device."
+      line="Formora shows insights like these on your iPhone as you log, such as a weight plateau or a smaller waist at a stable weight. Most say how many records they are based on."
       hidden
     />
 
@@ -164,12 +164,12 @@ const jsonLd = [{
       <h2>How it decides what to say</h2>
       <p>Each measurement is compared over the dates it was actually taken. Weight is paired with a tape measurement only when there are weigh-ins near both tape dates; if the dates don’t line up, it says so instead of comparing different months.</p>
       <ul>
-        <li><strong>Weight</strong> is compared as two 7-day averages — each needs at least 3 weighed days, and the two windows must not overlap. With only single weigh-ins, the result is a plain difference between two dates, and it is labelled as that, not as a trend.</li>
-        <li>Weight is <strong>relatively stable</strong> when the two averages are within {WEIGHT_STABLE_FRACTION * 100}% of each other. A tape measurement has <strong>changed</strong> at {SITE_CHANGE_CM} cm (0.4 in) or more. These are starting rules for home measurements, not clinical thresholds.</li>
-        <li>Workouts and steps are counted only over the same period and only if you gave any. A day without a log is left out, never counted as zero.</li>
+        <li><strong>Weight</strong> is compared as two 7-day averages. Each needs entries on at least 3 days, and the two windows must not overlap. With only single weigh-ins, the result is a plain difference between two dates and is labeled as such.</li>
+        <li>Weight is <strong>relatively stable</strong> when the two averages are within {WEIGHT_STABLE_FRACTION * 100}% of each other. The tool flags a <strong>change</strong> in a circumference of at least {SITE_CHANGE_CM} cm (0.4 in). Both are rules of this tool for reading home measurements, not clinical or universal thresholds.</li>
+        <li>Workouts and steps are counted only over the same period and only if you entered any. A day without a log is left out, never counted as zero.</li>
         <li>Results are ranked by how much evidence stands behind them and how many measurements they connect — never by how big a loss or gain is.</li>
       </ul>
-      <p>It does not look for correlations, predict anything, or name causes. "Your waist changed while your weight held steady" can happen for many reasons — <a href={href('guides/losing-inches-not-weight/')}>losing inches but not weight</a> goes through what it can and can’t mean, and <a href={href('guides/track-body-recomposition/')}>tracking body recomposition</a> covers how to measure so the comparison is fair.</p>
+      <p>It does not look for correlations, predict anything, or name causes. "Your waist changed while your weight held steady" can happen for many reasons. The guide to <a href={href('guides/losing-inches-not-weight/')}>losing inches but not weight</a> covers what it can and can’t mean, and <a href={href('guides/track-body-recomposition/')}>tracking body recomposition</a> covers how to measure consistently.</p>
     </section>
 
     <Faq items={faq} />
@@ -183,7 +183,7 @@ const jsonLd = [{
     <AppStoreCta
       campaign="site_tool_t07_footer"
       placement="page_footer"
-      line="Weight, measurements and progress photos in one private place on your iPhone."
+      line="Track your weight, measurements and progress photos together in Formora for iPhone."
     />
   </div>
 </Base>

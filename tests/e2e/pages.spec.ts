@@ -73,12 +73,12 @@ for (const path of PAGES) {
 
 test('the landing page loads, with Tools and Guides in its header in every language', async ({ page }) => {
   await page.goto('');
-  await expect(page.locator('h1')).toContainText('The scale is a poor narrator');
+  await expect(page.locator('h1')).toContainText('See your progress beyond the scale');
   const nav = page.locator('header .top__nav');
   await expect(nav.getByRole('link', { name: 'Tools', exact: true })).toBeVisible();
   await page.goto('?lang=ru');
-  await expect(nav.getByRole('link', { name: 'Статьи', exact: true })).toBeVisible();
-  await nav.getByRole('link', { name: 'Инструменты', exact: true }).click();
+  await expect(nav.getByRole('link', { name: 'Статьи (EN)', exact: true })).toBeVisible();
+  await nav.getByRole('link', { name: 'Инструменты (EN)', exact: true }).click();
   await expect(page).toHaveURL(/\/tools\/$/);
   await expect(page.locator('h1')).toHaveText('Free body progress tools');
 });

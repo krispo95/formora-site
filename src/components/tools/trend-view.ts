@@ -40,8 +40,8 @@ export function trendSentence(trend: WeightTrend, units: UnitSystem): string {
     return `Your 7-day average went from ${weightText(from.kg, units)} on ${formatDate(from.date)} to ${weightText(to.kg, units)} on ${formatDate(to.date)}: ${formatChange(fromCanonical(kg, 'mass', units))} ${unitLabel('mass', units)}.`;
   }
   const valid = trend.lines[7].filter((p) => p.kg !== null).length;
-  if (valid === 0) return `Not enough weigh-ins for a 7-day average yet: it needs at least ${WINDOWS[7]} weighed days within 7 days.`;
-  return 'There is a 7-day average, but not yet two of them a week or more apart — so no trend is claimed. Keep weighing.';
+  if (valid === 0) return `Not enough entries for a 7-day average yet. Add weight entries on at least ${WINDOWS[7]} different days within a 7-day period.`;
+  return 'Not enough entries to calculate a trend yet. A change is shown once there are two 7-day averages at least 7 days apart.';
 }
 
 function chart(trend: WeightTrend, options: TrendViewOptions, width: number): SVGSVGElement {
@@ -95,7 +95,7 @@ function chart(trend: WeightTrend, options: TrendViewOptions, width: number): SV
   drawLine(trend.lines[7], 'wt-line wt-line--7');
 
   const valid = trend.lines[7].filter((p) => p.kg !== null).length;
-  svg.setAttribute('aria-label', `Chart of ${days.length} weighed days from ${formatDate(days[0]!.date)} to ${formatDate(days[days.length - 1]!.date)} in ${unitLabel('mass', options.units)}, with a 7-day average at ${valid} of them. The same numbers are in the tables below.`);
+  svg.setAttribute('aria-label', `Chart of ${days.length} days with weight entries from ${formatDate(days[0]!.date)} to ${formatDate(days[days.length - 1]!.date)} in ${unitLabel('mass', options.units)}, with a 7-day average at ${valid} of them. The same numbers are in the tables below.`);
   return svg;
 }
 
@@ -153,7 +153,7 @@ export function renderTrend(container: HTMLElement, trend: WeightTrend, options:
     facts.append(li);
   };
   fact('Period', `${formatDate(c.first)} – ${formatDate(c.last)} (${c.span} ${c.span === 1 ? 'day' : 'days'})`);
-  fact('Weighed days', `${c.weighed} of ${c.span} (${Math.round((c.weighed / c.span) * 100)}%)`);
+  fact('Days with entries', `${c.weighed} of ${c.span} (${Math.round((c.weighed / c.span) * 100)}%)`);
   fact('Readings', String(c.readings));
   if (c.longestGap > 0) fact('Longest gap', `${c.longestGap} ${c.longestGap === 1 ? 'day' : 'days'}`);
   if (trend.min && trend.max) {
@@ -165,7 +165,7 @@ export function renderTrend(container: HTMLElement, trend: WeightTrend, options:
 
   container.append(h('h3', undefined, 'By month'));
   container.append(table(
-    ['Month', `Mean (${unit})`, 'Weighed days', `Lowest (${unit})`, `Highest (${unit})`],
+    ['Month', `Mean (${unit})`, 'Days with entries', `Lowest (${unit})`, `Highest (${unit})`],
     trend.months.map((m) => [
       monthName(m.month),
       String(roundForDisplay(fromCanonical(m.mean, 'mass', options.units))),
@@ -173,11 +173,11 @@ export function renderTrend(container: HTMLElement, trend: WeightTrend, options:
       m.min === null ? '—' : String(roundForDisplay(fromCanonical(m.min, 'mass', options.units))),
       m.max === null ? '—' : String(roundForDisplay(fromCanonical(m.max, 'mass', options.units))),
     ]),
-    'Monthly statistics over weighed days',
+    'Monthly statistics over days with entries',
   ));
 
   const details = h('details', 'wt-days');
-  details.append(h('summary', undefined, `Every weighed day (${trend.days.length})`));
+  details.append(h('summary', undefined, `Every day with an entry (${trend.days.length})`));
   const lines = options.lines;
   const n = (p: TrendPoint | undefined) => (p && p.kg !== null ? String(roundForDisplay(fromCanonical(p.kg, 'mass', options.units))) : '—');
   details.append(table(

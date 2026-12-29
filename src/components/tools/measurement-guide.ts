@@ -343,7 +343,7 @@ export function mountMeasurementGuide(root: HTMLElement): void {
     for (const link of links) link.classList.toggle('is-active', link.dataset.zoneLink === current);
     hint.hidden = all || current !== null;
     whole.hidden = current === null;
-    showAll.textContent = all ? 'Show one area at a time' : 'Show every area as one list';
+    showAll.textContent = all ? 'Show one area at a time' : 'View all measurement instructions';
   }
 
   function select(id: string | null, focus: boolean): void {

@@ -16,6 +16,10 @@ const TOOL: Record<CalculatorKind, string> = { whr: 'T11', whtr: 'T12', bodyfat:
 const RANGE: Record<string, [number, number]> = {
   waist: [40, 250], hip: [50, 250], neck: [20, 70], height: [120, 230], weight: [30, 350],
 };
+/** How each field is named in messages; "Enter your hip." reads like a typo. */
+const NAME: Record<string, string> = {
+  waist: 'waist measurement', hip: 'hip measurement', neck: 'neck measurement', height: 'height', weight: 'weight',
+};
 
 export function mountCalculator(root: HTMLElement, kind: CalculatorKind): void {
   const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
@@ -63,8 +67,8 @@ export function mountCalculator(root: HTMLElement, kind: CalculatorKind): void {
       const ok = v !== null && Number.isFinite(v) && v >= lo && v <= hi;
       const fields = name === 'height' ? (units === 'us' ? ['height-ft', 'height-in'] : ['height-cm']) : [name];
       for (const f of fields) input(f)?.setAttribute('aria-invalid', String(!ok));
-      if (v === null) problems.push(`Enter your ${name}.`);
-      else if (!ok) problems.push(`Check your ${name}: it is outside what an adult measurement would be.`);
+      if (v === null) problems.push(`Enter your ${NAME[name]}.`);
+      else if (!ok) problems.push(`Check your ${NAME[name]}: it is outside the range expected for an adult. Make sure the number and the units are right.`);
     }
     return problems;
   }
@@ -139,12 +143,12 @@ export function mountCalculator(root: HTMLElement, kind: CalculatorKind): void {
       const v = navyBodyFat({ equation, heightCm: height!, neckCm: neck!, waistCm: waist!, ...(equation === 'female' ? { hipCm: hip! } : {}) });
       if (v === null || v < NAVY_PLAUSIBLE.min || v > NAVY_PLAUSIBLE.max) {
         fail([v === null
-          ? 'These measurements can’t go into the equation (the neck must be smaller than the waist). Check them.'
-          : 'These measurements give a result outside the range the equation was built for, so it is not shown. Check where the tape went.']);
+          ? 'These measurements can’t be used in the equation: the neck must be smaller than the waist. Check the values.'
+          : `These measurements give a result below ${NAVY_PLAUSIBLE.min}% or above ${NAVY_PLAUSIBLE.max}%, so it is not shown. Check the values and where the tape was placed.`]);
         return;
       }
       show(`${v.toFixed(1)}%`, null, [
-        `An estimate: in the original study it differed from underwater weighing by about ${NAVY_SEE[equation]} percentage points (one standard error).`,
+        `An estimate. In the original study, its standard error against underwater weighing was about ${NAVY_SEE[equation]} percentage points.`,
         `${equation === 'male' ? 'Men’s' : 'Women’s'} equation, Hodgdon & Beckett (1984), as given in DoD Instruction 1308.3.`,
       ]);
     }

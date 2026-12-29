@@ -17,19 +17,19 @@ const faq = [
   },
   {
     q: 'Does the exported image keep the location or camera details?',
-    a: 'No. The image is drawn fresh, so it carries none of the original files’ metadata — no location, no camera, no original timestamp.',
+    a: 'No. The image is drawn from scratch and any remaining metadata is removed from the PNG or JPEG file, so it carries no location, camera details or original timestamp.',
   },
   {
     q: 'Can it make the photos look different?',
-    a: 'Only in position and size. You can move and zoom each photo to line them up; nothing is retouched, reshaped or generated.',
+    a: 'Only in position and size. You can move and zoom each photo to line them up. Nothing is retouched, reshaped or generated, but zooming and cropping can still change how the two photos compare, so line them up by something that stays the same, such as your shoulders or a door frame.',
   },
   {
     q: 'Why does the slider not download?',
-    a: 'A slider needs someone to drag it, which a picture cannot offer. It is for looking at the two photos on screen; the download is side by side or stacked.',
+    a: 'A slider only works on screen, where you can drag it. The downloaded image uses the side-by-side or stacked layout.',
   },
   {
-    q: 'Can I remove the Formora mark?',
-    a: 'Yes. Untick “Add a small Formora mark” before downloading.',
+    q: 'Can I remove the Formora logo?',
+    a: 'Yes. Untick “Include Formora logo” before downloading.',
   },
 ];
 const jsonLd = [{
@@ -55,7 +55,7 @@ const jsonLd = [{
 >
   <div data-tool-id={entry.id}>
     <h1>{entry.title}</h1>
-    <p class="intro">Put two progress photos side by side, line them up, add dates or labels, and download one image sized for a post or a story.</p>
+    <p class="intro">Create a side-by-side progress photo comparison. Adjust the alignment, add dates or labels, then download one image sized for a post or a story.</p>
 
     <div class="tool card" data-ba>
       <div class="ba-slots">
@@ -113,7 +113,7 @@ const jsonLd = [{
           <select class="select" data-captions>
             <option value="before-after">Before / After</option>
             <option value="dates">Dates</option>
-            <option value="custom">My own words</option>
+            <option value="custom">Custom labels</option>
             <option value="none">None</option>
           </select>
         </label>
@@ -130,7 +130,7 @@ const jsonLd = [{
               <input class="input" type="date" data-date={i}>
             </label>
             <label class="field" data-show-for="custom">
-              <span class="field__hint">Caption</span>
+              <span class="field__hint">Label</span>
               <input class="input" type="text" maxlength="40" autocomplete="off" data-custom={i}>
             </label>
             <label class="field">
@@ -144,7 +144,7 @@ const jsonLd = [{
       <div class="ba-adjust">
         {[0, 1].map((i) => (
           <fieldset>
-            <legend>{i === 0 ? 'First photo' : 'Second photo'}: position</legend>
+            <legend>{i === 0 ? 'First photo' : 'Second photo'} alignment</legend>
             <label class="field"><span class="field__hint">Zoom</span>
               <input type="range" min="1" max="3" step="0.01" value="1" data-adjust="zoom" data-index={i}></label>
             <label class="field"><span class="field__hint">Left – right</span>
@@ -156,7 +156,7 @@ const jsonLd = [{
         ))}
       </div>
 
-      <label class="check"><input type="checkbox" checked data-signature> Add a small Formora mark</label>
+      <label class="check"><input type="checkbox" checked data-signature> Include Formora logo</label>
 
       <div class="btn-row">
         <button type="button" class="btn" data-export="png" disabled>Download PNG</button>
@@ -171,24 +171,24 @@ const jsonLd = [{
     <AppStoreCta
       campaign="site_tool_t01"
       placement="after_result"
-      line="Formora keeps progress photos with their dates and measurements, and lines up any two dates for you — privately, on your iPhone."
+      line="Formora keeps progress photos on your iPhone with their dates and measurements, and shows any two side by side. A photo overlay helps you match the pose when you take the next one."
       hidden
     />
 
     <section class="prose">
-      <h2>What this tool does — and does not do</h2>
-      <p>It places two photos you choose next to each other, crops both to the same shape, and writes your captions on them. You decide where each photo sits and how close it is. It never changes a body, smooths skin, or adjusts proportions; the only edits are position and size.</p>
-      <p>The image is drawn by your browser. The photos are not uploaded, not stored, and gone when you close the tab or press Start over. The downloaded file is made from scratch, so it carries none of the original photos’ metadata.</p>
+      <h2>What this tool does</h2>
+      <p>It places two photos you choose next to each other, crops both to the same shape, and adds your labels. You decide where each photo sits and how much it is zoomed. The tool does not retouch the body, smooth skin or reshape anything. The only edits are position and size, although zoom and cropping can still affect how the two photos compare.</p>
+      <p>The image is drawn by your browser. The photos are not uploaded or stored, and they are cleared when you close the tab or press Start over. The downloaded file is made from scratch and carries none of the original photos’ metadata. Once downloaded, the image stays on your device until you delete it.</p>
 
-      <h2>Getting a fair comparison</h2>
-      <p>A before-and-after only means something when the two photos were taken the same way: the same place, light, distance, camera height and pose. Different light alone can make the same body look different. The guide below goes through what to keep the same.</p>
-      <p>When lining photos up, match something that does not change between the dates — the top of the head, the line of the shoulders, a door frame behind you — rather than the part of the body you are looking at.</p>
+      <h2>Getting a reliable comparison</h2>
+      <p>Comparisons are more reliable when photos are taken in similar conditions: the same place, lighting, distance, camera height and pose. Lighting alone can change how a body appears in a photo. The guide below covers what to keep the same.</p>
+      <p>When lining photos up, match something that does not change between the dates, such as the top of your head, the line of your shoulders or a door frame behind you. Avoid aligning on the part of the body you want to compare.</p>
     </section>
 
     <Faq items={faq} />
 
     <Related links={[
-      { path: 'guides/take-progress-photos/', title: 'How to Take Consistent Progress Photos', note: 'Light, distance, pose and timing — what to keep the same.' },
+      { path: 'guides/take-progress-photos/', title: 'How to Take Consistent Progress Photos', note: 'Lighting, distance, pose and timing: what to keep the same.' },
       { path: 'guides/compare-progress-pictures/', title: 'How to Compare Progress Pictures', note: 'Lining photos up, and what a photo can and cannot show.' },
       { path: 'tools/body-measurement-comparison/', title: 'Body Measurement Comparison', note: 'Put numbers next to the photos: compare two sets of measurements.' },
     ]} />
@@ -196,7 +196,7 @@ const jsonLd = [{
     <AppStoreCta
       campaign="site_tool_t01_footer"
       placement="page_footer"
-      line="Progress photos, measurements and weight in one private place on your iPhone."
+      line="Keep progress photos and compare them over time, alongside your weight and measurements, in Formora for iPhone."
     />
   </div>
 </Base>

@@ -133,7 +133,7 @@ export function mountMeasurementComparison(form: HTMLFormElement): void {
   function render(): void {
     const invalid = inputs.filter((i) => i.getAttribute('aria-invalid') === 'true');
     formError.hidden = invalid.length === 0;
-    formError.textContent = invalid.length === 0 ? '' : `Check ${invalid.length === 1 ? 'one value' : `${invalid.length} values`}: numbers only, within a plausible range for an adult.`;
+    formError.textContent = invalid.length === 0 ? '' : `Check ${invalid.length === 1 ? 'one value' : `${invalid.length} values`}: enter numbers only, within a realistic range for an adult.`;
 
     const comparison = compareSnapshots(snapshot('a'), snapshot('b'), SITES);
     const compared = comparison.rows.filter((r) => r.status === 'compared');
@@ -151,7 +151,7 @@ export function mountMeasurementComparison(form: HTMLFormElement): void {
       : 'between the two sets';
     result.querySelector('[data-summary]')!.textContent =
       `${compared.length} of ${SITES.length} measurements compared ${span}.` +
-      (comparison.reversed ? ' The "earlier" date is after the "later" one — changes are shown from the first column to the second.' : '');
+      (comparison.reversed ? ' The "earlier" date is after the "later" one. Changes are shown from the first column to the second.' : '');
     result.querySelector('[data-caption]')!.textContent = isSample ? 'Sample data, not a real person’s measurements.' : `Units: ${unitLabel('mass', units)}, ${unitLabel('length', units)}`;
 
     const tbody = result.querySelector<HTMLElement>('[data-rows]')!;

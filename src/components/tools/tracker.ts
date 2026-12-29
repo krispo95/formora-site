@@ -410,7 +410,7 @@ export function mountTracker(root: HTMLElement): void {
       li(`Measurements: ${report.columns.map((c) => `${siteOf(c.site).label} in ${unitLabel(c.quantity, c.unit)}${c.assumedUnit ? ' (no unit in the header, so the units chosen above were used)' : ''}`).join('; ')}.`),
       ...(report.labelColumn ? [li(`Labels from "${report.labelColumn}".`)] : []),
       ...(report.unused.length ? [li(`Not used by this tool: ${report.unused.join(', ')}.`)] : []),
-      ...(report.unknown.length ? [li(`Not recognised, ignored: ${report.unknown.join(', ')}.`)] : []),
+      ...(report.unknown.length ? [li(`Not recognized, ignored: ${report.unknown.join(', ')}.`)] : []),
       ...(clashes ? [li(`${clashes} of these dates are already in your history.`)] : []),
     );
 

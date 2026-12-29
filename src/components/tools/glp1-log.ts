@@ -18,9 +18,9 @@ export const store = optInStore<Glp1Data>('formora-glp1-log', 'formora.glp1.reme
 const MESSAGES: Record<FieldError, string> = {
   date: 'Pick the date of the injection.',
   time: 'Use a time like 08:30, or leave it empty.',
-  dose: 'Enter the dose you injected as a number (for example 0.25) — the amount on your prescription or the pen’s dose counter, not the total printed on a multi-dose pen.',
+  dose: 'Enter the dose you injected as a number, for example 0.25. Use the amount on your prescription or the pen’s dose counter, not the total printed on a multi-dose pen.',
   unit: 'Choose the unit of the dose you injected, as on your prescription or pen.',
-  site: 'Choose a site from the list, or leave it empty.',
+  site: 'Choose an injection site from the list, or leave it empty.',
 };
 
 export function mountGlp1Log(root: HTMLElement): void {
@@ -231,7 +231,7 @@ export function mountGlp1Log(root: HTMLElement): void {
       status.textContent = 'This log is now kept in this browser on this device.';
     } else {
       await store.stop();
-      status.textContent = 'Nothing is kept on this device any more.';
+      status.textContent = 'Nothing is kept on this device anymore.';
     }
   });
 

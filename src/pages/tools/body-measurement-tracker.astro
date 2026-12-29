@@ -13,7 +13,7 @@ const path = toolPath(entry);
 const faq = [
   {
     q: 'Where is my data kept?',
-    a: 'In this browser tab, and nowhere else, until you tick "Remember on this device". Then it is kept in this browser’s own storage on this device. It is never uploaded, and there is no account, so there is no copy anywhere else.',
+    a: 'In this browser tab only, unless you tick "Remember on this device". Then your entries are also kept in this browser’s own storage on this device. Unticking it deletes that stored copy, and your entries stay in the tab until you close it. Nothing is uploaded, and there is no account, so there is no copy anywhere else.',
   },
   {
     q: 'Will it sync to my phone?',
@@ -25,7 +25,7 @@ const faq = [
   },
   {
     q: 'Which CSV files can I import?',
-    a: 'Any CSV with a date column and measurement columns named like weight_kg, waist_cm or "Waist (in)". Comma or semicolon separated, with either decimal mark. You see what was recognised and every problem before anything changes.',
+    a: 'Any CSV with a date column and measurement columns named like weight_kg, waist_cm or "Waist (in)". Comma or semicolon separated, with either decimal mark. You see what was recognized and every problem before anything changes.',
   },
 ];
 const jsonLd = [{
@@ -51,7 +51,7 @@ const jsonLd = [{
 >
   <div data-tool-id={entry.id} data-tracker>
     <h1>{entry.title}</h1>
-    <p class="intro">Keep every measuring day in one table, see each area on a chart, and compare any two dates. It runs in your browser, with no account.</p>
+    <p class="intro">Record each measurement date as an entry, see each measurement area on a chart, and compare any two entries. It runs in your browser, with no account.</p>
 
     <form class="tool card" data-entry-form novalidate>
       <div class="mc-head">
@@ -183,7 +183,7 @@ const jsonLd = [{
     <section class="card tool" aria-labelledby="tr-keep-title">
       <h2 class="tr-h" id="tr-keep-title">Keep on this device</h2>
       <label class="check"><input type="checkbox" data-remember> Remember on this device</label>
-      <p class="field__hint">Off by default: closing the tab clears everything. When on, your entries are kept in this browser on this device only — there is no sync and no account, clearing the browser’s data deletes them, and anyone using this browser can see them. Don’t turn it on on a shared computer. Download the CSV now and then as a backup.</p>
+      <p class="field__hint">Off by default: closing the tab clears your entries. When on, your entries are kept in this browser on this device only. There is no sync and no account. Clearing the browser’s data deletes them, and anyone using this browser can see them. Keep it off on a shared device. Turning it off deletes the stored copy. Export a CSV regularly if you want to keep a backup.</p>
       <div class="btn-row">
         <button type="button" class="btn--quiet" data-action="clear-all" disabled>Delete all entries</button>
       </div>
@@ -199,14 +199,14 @@ const jsonLd = [{
     <AppStoreCta
       campaign="site_tool_t05"
       placement="after_result"
-      line="Formora keeps this history on your iPhone with a chart for every area, progress photos beside the numbers, and nothing to upload."
+      line="Formora keeps this history on your iPhone, with a chart for each measurement and your progress photos alongside. No account needed."
       hidden
     />
 
     <section class="prose">
       <h2>How the tracker works</h2>
-      <p>Each entry is one measuring day: a date, an optional label, and whichever areas you measured. Values are stored in centimetres and kilograms and converted for display, so switching units never changes a number.</p>
-      <p>The chart shows one area at a time over the range you choose. The baseline is the entry everything is compared against — the first one in the range unless you pick another — and the table shows each entry’s change from it. To see every area between two days at once, use "Compare two entries".</p>
+      <p>Each entry is one measurement date: a date, an optional label, and whichever areas you measured. Values are stored in centimeters and kilograms. Switching units converts the displayed values without altering the stored measurements.</p>
+      <p>The chart shows one area at a time over the range you choose. The baseline is the entry the others are compared against. It is the first entry in the range unless you pick another, and the table shows each entry’s change from it. To see every area between two days at once, use "Compare two entries".</p>
       <p>Not sure your numbers are comparable? The <a href={href('tools/body-measurement-guide/')}>measurement guide</a> shows where the tape goes, and a <a href={href('tools/body-measurement-chart/')}>printable chart</a> is handy to fill in by the mirror and type in later.</p>
     </section>
 
@@ -215,13 +215,13 @@ const jsonLd = [{
     <Related links={[
       { path: 'tools/body-measurement-chart/', title: 'Printable Body Measurement Chart', note: 'Fill it in by hand, type it in here later.' },
       { path: 'tools/body-measurement-comparison/', title: 'Body Measurement Comparison', note: 'A quick one-off comparison of two dates.' },
-      { path: 'guides/how-often-take-body-measurements/', title: 'How Often to Take Body Measurements', note: 'Enough entries to see a trend, not so many that noise wins.' },
+      { path: 'guides/how-often-take-body-measurements/', title: 'How Often to Take Body Measurements', note: 'Choosing a measuring schedule that suits you.' },
     ]} />
 
     <AppStoreCta
       campaign="site_tool_t05_footer"
       placement="page_footer"
-      line="Measurements, weight and progress photos in one private place on your iPhone."
+      line="Track your weight, measurements and progress photos together in Formora for iPhone."
     />
   </div>
 </Base>

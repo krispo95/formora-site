@@ -13,7 +13,7 @@ const who = source('who-waist-annex');
 const entry = tool('T11');
 const path = toolPath(entry);
 const faq = [
-  { q: 'Do I use centimetres or inches?', a: 'Either, as long as both measurements use the same one: the ratio is the same.' },
+  { q: 'Do I use centimeters or inches?', a: 'Either, as long as both measurements use the same unit. The ratio comes out the same.' },
   { q: 'Why is the comparison optional?', a: 'The 0.90 / 0.85 values differ by sex and are not WHO’s own recommendation, and risk at a given ratio varies between populations. You can see the ratio without them.' },
   { q: 'Is my data sent anywhere?', a: 'No. The calculation runs in your browser; nothing is uploaded or stored.' },
 ];
@@ -40,30 +40,30 @@ const jsonLd = [{
 >
   <div data-tool-id={entry.id} data-calculator="whr">
     <h1>{entry.title}</h1>
-    <p class="intro">Divide your waist by your hips — with both measured the way the WHO protocol describes — and see the ratio, the working and what the commonly cited values mean.</p>
+    <p class="intro">Divide your waist circumference by your hip circumference, both measured using the WHO protocol. The page shows the working and explains the commonly cited reference values.</p>
     <CalcShell title={entry.title}>
       <Length name="waist" label="Waist" hint="Midway between your lowest rib and the top of your hip bone." />
       <Length name="hip" label="Hips" hint="Around the widest part of your buttocks." />
       <fieldset class="field">
-        <legend class="field__label">Compare with the value listed for (optional)</legend>
+        <legend class="field__label">Compare with reference values (optional)</legend>
         <label class="check"><input type="radio" name="whr-sex" value="male"> Men (0.90)</label>
         <label class="check"><input type="radio" name="whr-sex" value="female"> Women (0.85)</label>
         <label class="check"><input type="radio" name="whr-sex" value="" checked> Just show the ratio</label>
       </fieldset>
     </CalcShell>
 
-    <AppStoreCta campaign="site_tool_t11" placement="after_result" line="Formora keeps your waist and hip measurements over time on your iPhone, so you can see the ratio change — not just one number." hidden />
+    <AppStoreCta campaign="site_tool_t11" placement="after_result" line="Formora keeps your waist and hip measurements with their dates on your iPhone. Formora Pro also calculates your waist-to-hip ratio." hidden />
 
     <section class="prose">
       <h2>How to measure for this ratio</h2>
       <ul>
         <li><strong>Waist:</strong> find your lowest rib and the top of your hip bone at the side, and measure midway between them, at the end of a normal breath out (WHO protocol).</li>
         <li><strong>Hips:</strong> around the widest part of the buttocks, tape level all the way round.</li>
-        <li>Use the same unit for both; the ratio has no unit, so centimetres and inches give the same answer.</li>
+        <li>Use the same unit for both. The ratio has no unit, so centimeters and inches give the same answer.</li>
       </ul>
-      <h2>What the numbers mean — and don’t</h2>
+      <h2>What the reference values mean</h2>
       <p>The values 0.90 for men and 0.85 for women are widely quoted for "substantially increased risk of metabolic complications". In the 2011 WHO expert consultation they appear in an annex as values <em>often attributed</em> to WHO; the consultation itself did not set new cut-offs, noted that risk at a given ratio differs between populations, and preferred waist circumference on its own because it is easier to measure (<a href={who.url} rel="noopener">WHO, 2011</a>).</p>
-      <p>So the comparison is shown only if you ask for it, and the ratio is not a diagnosis. It is meant for adults. Tracked over time and measured the same way, the ratio — and the two measurements behind it — tell you more than any single reading. See also <a href={href('guides/measure-your-waist/')}>how to measure your waist consistently</a>.</p>
+      <p>That is why the comparison appears only if you choose it. The ratio is not a diagnosis, and it is meant for adults. Measured the same way over time, the ratio and the two measurements behind it tell you more than any single reading. See also <a href={href('guides/measure-your-waist/')}>how to measure your waist consistently</a>.</p>
     </section>
 
     <Faq items={faq} />
@@ -75,7 +75,7 @@ const jsonLd = [{
 
     <Sources ids={['who-waist-annex']} />
 
-    <AppStoreCta campaign="site_tool_t11_footer" placement="page_footer" line="Weight, measurements and progress photos in one private place on your iPhone." />
+    <AppStoreCta campaign="site_tool_t11_footer" placement="page_footer" line="Track your weight, measurements and progress photos together in Formora for iPhone." />
   </div>
 </Base>
 

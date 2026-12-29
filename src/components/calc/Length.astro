@@ -7,8 +7,8 @@ const { name, label, hint, hidden } = Astro.props;
   <div class="calc__height">
     <label class="field" data-metric-only><span class="field__label">{label} (cm)</span><input class="input input--num" inputmode="decimal" autocomplete="off" data-in="height-cm"></label>
     <div class="calc__ftin" data-us-only hidden>
-      <label class="field"><span class="field__label">{label} (ft)</span><input class="input input--num" inputmode="numeric" autocomplete="off" data-in="height-ft"></label>
-      <label class="field"><span class="field__label">(in)</span><input class="input input--num" inputmode="decimal" autocomplete="off" data-in="height-in"></label>
+      <label class="field"><span class="field__label">{label} (feet)</span><input class="input input--num" inputmode="numeric" autocomplete="off" data-in="height-ft"></label>
+      <label class="field"><span class="field__label">{label} (inches)</span><input class="input input--num" inputmode="decimal" autocomplete="off" data-in="height-in"></label>
     </div>
   </div>
 ) : (

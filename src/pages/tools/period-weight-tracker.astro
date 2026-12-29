@@ -12,7 +12,7 @@ const path = toolPath(entry);
 const faq = [
   {
     q: 'How is the cycle day counted?',
-    a: 'Day 1 is a first day of a period that you recorded. Every later date counts on from there until the next recorded start, which becomes day 1 again. A weigh-in before your first recorded start has no cycle day.',
+    a: 'Day 1 is the recorded start date of a period. Every later date counts on from there until the next recorded start, which becomes day 1 again. A weigh-in before your first recorded start has no cycle day.',
   },
   {
     q: 'Does it predict my period or ovulation?',
@@ -50,7 +50,7 @@ const jsonLd = [{
 >
   <div data-tool-id={entry.id} data-cycle-tracker>
     <h1>{entry.title}</h1>
-    <p class="intro">Record your weigh-ins and the days your period started, and see your weight lined up by cycle day, cycle over cycle. Observed patterns from your own dates — no predictions, nothing uploaded.</p>
+    <p class="intro">Record your weigh-ins and the days your period started, then compare your weight across recorded cycles, aligned by cycle day. The page shows observed patterns from the dates you enter. It makes no predictions and uploads nothing.</p>
 
     <section class="tool card" aria-labelledby="cy-input-title">
       <div class="mc-head">
@@ -153,7 +153,7 @@ const jsonLd = [{
 
       <h3>Timeline</h3>
       <div class="tr-chart" data-timeline></div>
-      <p class="field__hint">Dots are weighed days; vertical lines are the period starts you recorded.</p>
+      <p class="field__hint">Dots are days with weight entries; vertical lines are the period starts you recorded.</p>
 
       <h3>Cycles</h3>
       <div class="table-wrap">
@@ -180,25 +180,25 @@ const jsonLd = [{
     <section class="prose">
       <h2>How it works</h2>
       <ul>
-        <li><strong>Day 1</strong> is a first day of a period you recorded; the count runs to the day before the next recorded start. Only dates you entered are used.</li>
+        <li><strong>Day 1</strong> is the recorded start date of a period. The count runs to the day before the next recorded start. Only dates you entered are used.</li>
         <li>A cycle is <strong>complete</strong> once the next start is recorded. Up to six of the latest complete cycles are drawn on top of one another.</li>
-        <li>Several weigh-ins on one day become that day’s mean. Days you didn’t weigh are gaps — never filled in.</li>
+        <li>Several weigh-ins on one day become that day’s mean. Days without a weigh-in are left as gaps and never filled in.</li>
         <li>Days are compared across cycles only with at least {MIN_CYCLES_TO_COMPARE} complete cycles of {MIN_POINTS_PER_CYCLE} or more weigh-ins. When cycle lengths differ a lot, the same day number means a different point in each cycle, and the page says so.</li>
       </ul>
-      <p>It does not estimate ovulation or fertile days, predict a period, or say anything about hormones, pregnancy or health. A pattern here is a description of your own numbers — and the absence of one isn’t a finding either. <a href={href('guides/weight-fluctuations-before-period/')}>Why weight can fluctuate around a period</a> and <a href={href('guides/weighing-and-menstrual-cycle/')}>tracking weight across your cycle</a> explain what is known.</p>
+      <p>It does not estimate ovulation or fertile days, predict a period, or say anything about hormones, pregnancy or health. A pattern here describes your own numbers, and no clear pattern is not a medical conclusion. <a href={href('guides/weight-fluctuations-before-period/')}>Why weight can fluctuate around a period</a> and <a href={href('guides/weighing-and-menstrual-cycle/')}>tracking weight across your cycle</a> explain what is known.</p>
     </section>
 
     <Faq items={faq} />
 
     <Related links={[
-      { path: 'guides/weighing-and-menstrual-cycle/', title: 'Tracking Weight Across Your Cycle', note: 'How to weigh so cycle-to-cycle comparisons are fair.' },
+      { path: 'guides/weighing-and-menstrual-cycle/', title: 'Tracking Weight Across Your Cycle', note: 'How to weigh so your cycles are easier to compare.' },
       { path: 'tools/weight-trend-calculator/', title: 'Weight Trend Calculator', note: 'The 7-day average, which evens out the swings.' },
     ]} />
 
     <AppStoreCta
       campaign="site_tool_t09_footer"
       placement="page_footer"
-      line="Formora can show your cycle phases on your weight and measurement charts — from Apple Health or entered by hand. Context, not predictions."
+      line="Track your weight, measurements and progress photos together in Formora for iPhone. Optional cycle tracking uses Apple Health or the cycle days you enter, and its phases are estimates."
     />
   </div>
 </Base>

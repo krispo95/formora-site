@@ -21,7 +21,7 @@ const label = (title: string, spot: string) => `${title} (${spot.endsWith('_left
 const faq = [
   {
     q: 'What kind of tape should I use?',
-    a: 'A soft tape that does not stretch — the kind used for sewing. A metal tape measure for DIY cannot follow the body, and an old cloth tape can stretch by several millimetres over the years.',
+    a: 'A soft tape that does not stretch, like the kind used for sewing. A metal DIY tape measure cannot follow the body, and an old cloth tape can stretch by several millimeters over the years.',
   },
   {
     q: 'Should I measure over clothes?',
@@ -29,7 +29,7 @@ const faq = [
   },
   {
     q: 'How tight should the tape be?',
-    a: 'Snug on the skin without pressing in: the tape should not leave a mark or move when you breathe normally. Pull it the same way every time — that matters more than the exact tension.',
+    a: 'Snug on the skin without pressing in: the tape should not leave a mark or move when you breathe normally. Pulling it the same way every time matters more than the exact tension.',
   },
   {
     q: 'Can I measure myself, or do I need help?',
@@ -60,7 +60,7 @@ const variant = (line: Line) => line.male
 >
   <div data-tool-id={entry.id}>
     <h1>{entry.title}</h1>
-    <p class="intro">Where the tape goes for each area, how to stand, and the mistake that most often spoils the number. Pick an area on the figure or in the list to see the tape on it.</p>
+    <p class="intro">Illustrated instructions for measuring your neck, chest, waist, hips, arms and legs consistently: where the tape goes, how to stand, and common measurement errors. Pick an area on the figure or in the list to see where the tape goes.</p>
 
     <div class="mg card" data-mg>
       <div class="mg__figure">
@@ -132,7 +132,7 @@ const variant = (line: Line) => line.male
           </section>
         ))}
 
-        <button type="button" class="btn--quiet" data-show-all hidden>Show every area as one list</button>
+        <button type="button" class="btn--quiet" data-show-all hidden>View all measurement instructions</button>
       </div>
     </div>
 
@@ -140,15 +140,15 @@ const variant = (line: Line) => line.male
       <h2>Before you start</h2>
       <ul>
         <li>Use a soft tape that does not stretch, and a mirror so you can check the tape is level at the back.</li>
-        <li>Measure in the morning, before eating, on bare skin or thin underwear — and keep those conditions the same next time.</li>
+        <li>Measure in the morning, before eating, on bare skin or thin underwear, and keep those conditions the same next time.</li>
         <li>Go in the order above: the scale first, then the tape from the neck down. A fixed order means nothing gets skipped or measured twice.</li>
         <li>Pull the tape the same way every time: snug on the skin, not pressing in. Read the number at eye level in the mirror rather than bending to look down.</li>
-        <li>If two readings of the same area differ by more than half a centimetre (a quarter inch), take a third and keep the two that agree.</li>
+        <li>If two readings of the same area differ by more than half a centimeter (a quarter inch), take a third and keep the two readings that are closest to each other.</li>
       </ul>
 
-      <h2>There is no single right way — there is a consistent one</h2>
-      <p>Different methods put the tape in slightly different places, and none of them is the one true standard for every purpose. What makes measurements useful for tracking is that each area is found the same way each time. The steps above are the protocol the Formora app teaches; if you already use another one, keep it.</p>
-      <p>The exception is a formula built on a specific method. A ratio or an estimate that was worked out with the waist at one landmark only means what it says when the waist is taken at that landmark — so use the method it names for that number, even if you track a different one. The WHO protocol, for example, places the waist midway between the lowest rib and the top of the hip bone, and the hips at the widest part of the buttocks.</p>
+      <h2>Consistency matters more than the method</h2>
+      <p>Different methods put the tape in slightly different places, and no single method is the standard for every purpose. For personal tracking, what matters is that each area is found the same way each time. The steps above follow the measuring tips in the Formora app. If you already use another method, keep it.</p>
+      <p>Clinical formulas and reference values may require a particular protocol. A ratio or an estimate developed with the waist at one landmark applies only when the waist is measured at that landmark, so use the method it names for that number, even if you track a different one. The WHO protocol, for example, places the waist midway between the lowest rib and the top of the hip bone, and the hips at the widest part of the buttocks.</p>
       <p class="source">Source: <a href={who.url} rel="noopener">{who.title}</a>, {who.publisher}, {who.year}.</p>
 
       <h2>Then write them down</h2>
@@ -166,7 +166,7 @@ const variant = (line: Line) => line.male
     <AppStoreCta
       campaign="site_tool_t03_footer"
       placement="page_footer"
-      line="In the Formora app, a tap on any measurement shows the same drawing with an animated tape — and keeps every number with its date, on your iPhone."
+      line="Track your weight, measurements and progress photos together in Formora for iPhone, with an illustrated how-to-measure guide for every built-in measurement."
     />
   </div>
 </Base>

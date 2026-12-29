@@ -127,8 +127,8 @@ export function mountHealthAnalyzer(root: HTMLElement): void {
     const kind = await sniff(file);
     if (kind === null) { fail('This file is not a ZIP, XML or CSV file. Use the ZIP the Health app makes, the XML inside it, or a CSV.', 'file_type_unsupported'); return; }
     if (kind === 'csv') { await readCsv(file); return; }
-    if (kind === 'zip' && file.size > MAX_ZIP_BYTES) { fail(`This ZIP is ${Math.round(file.size / 1e6)} MB; the analyzer reads exports up to ${Math.round(MAX_ZIP_BYTES / 1e6)} MB. Exports with years of Apple Watch data get large quickly — see "If your export is too large" below.`, 'file_too_large'); return; }
-    if (kind === 'xml' && file.size > MAX_XML_BYTES) { fail(`This file is ${Math.round(file.size / 1e6)} MB; the analyzer reads up to ${Math.round(MAX_XML_BYTES / 1e6)} MB of XML. See "If your export is too large" below.`, 'file_too_large'); return; }
+    if (kind === 'zip' && file.size > MAX_ZIP_BYTES) { fail(`This ZIP is ${Math.round(file.size / 1024 / 1024)} MB; the analyzer reads exports up to ${Math.round(MAX_ZIP_BYTES / 1024 / 1024)} MB. Exports with years of Apple Watch data get large quickly. See "If your export is too large" below.`, 'file_too_large'); return; }
+    if (kind === 'xml' && file.size > MAX_XML_BYTES) { fail(`This file is ${Math.round(file.size / 1024 / 1024)} MB; the analyzer reads up to ${Math.round(MAX_XML_BYTES / 1024 / 1024)} MB of XML. See "If your export is too large" below.`, 'file_too_large'); return; }
 
     progressBox.hidden = false;
     bar.value = 0;
@@ -197,7 +197,7 @@ export function mountHealthAnalyzer(root: HTMLElement): void {
       box.checked = !box.disabled;
     }
     const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
-    $('[data-not-read]').textContent = `Not read: ${plural(health.otherRecords, 'record', 'records')} of other kinds (heart rate, sleep, energy and the rest) and ${plural(health.otherElements, 'other entry', 'other entries')} (your profile, activity rings, routes, clinical records). They were skipped as the file streamed past and are not kept.`;
+    $('[data-not-read]').textContent = `Not included: ${plural(health.otherRecords, 'record', 'records')} of other kinds (heart rate, sleep, energy and the rest) and ${plural(health.otherElements, 'other entry', 'other entries')} (your profile, activity rings, routes, clinical records). They were skipped while the file was read and are not kept.`;
     const note = $('[data-bodyfat-note]');
     note.hidden = !health.bodyFatNote;
     note.textContent = health.bodyFatNote ?? '';

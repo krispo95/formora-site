@@ -118,7 +118,7 @@ export function mountProgressCard(root: HTMLElement): void {
       frame = 0;
       const { card, invalid } = data();
       errorEl.hidden = invalid === 0;
-      errorEl.textContent = invalid === 0 ? '' : `Check ${invalid === 1 ? 'one value' : `${invalid} values`}: numbers only, within a plausible range.`;
+      errorEl.textContent = invalid === 0 ? '' : `Check ${invalid === 1 ? 'one value' : `${invalid} values`}: enter numbers only, within a realistic range.`;
       const f = format();
       if (canvas.width !== f.width || canvas.height !== f.height) { canvas.width = f.width; canvas.height = f.height; }
       drawProgressCard(canvas.getContext('2d')!, card, style());
